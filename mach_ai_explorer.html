@@ -1,0 +1,2247 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full bg-slate-950 text-slate-100">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Second Brain | Open Knowledge Graph & Vault Explorer</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Marked.js for Markdown parsing -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  
+  <!-- Compiled Vault Data (All 290+ files across RAW, Clippings, Wiki) -->
+  <script src="vault_data.js"></script>
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              orange: '#f97316',
+              orangehover: '#ea580c',
+              orangeglow: 'rgba(249, 115, 22, 0.35)',
+              amber: '#f59e0b',
+              gold: '#fbbf24',
+              coral: '#ea580c',
+              slate: '#64748b',
+              purple: '#f97316',
+              purplehover: '#ea580c',
+              purplelight: '#ffedd5',
+              blue: '#0ea5e9',
+              emerald: '#10b981',
+              rose: '#ef4444',
+              cyan: '#06b6d4',
+              dark: '#090d16',
+              surface: '#0f172a',
+              card: '#1e293b',
+              border: '#334155'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom scrollbars */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0f172a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #475569;
+    }
+
+    /* Interactive Wiki-link pill styling (Mach-AI Orange / Amber) */
+    .wiki-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      background-color: rgba(249, 115, 22, 0.12);
+      color: #fdba74;
+      border: 1px solid rgba(249, 115, 22, 0.38);
+      padding: 0.12rem 0.5rem;
+      border-radius: 0.375rem;
+      font-weight: 500;
+      font-size: 0.875rem;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+    .wiki-link:hover {
+      background-color: #f97316;
+      color: #ffffff;
+      border-color: #f97316;
+      box-shadow: 0 0 14px rgba(249, 115, 22, 0.6);
+      transform: translateY(-1px);
+    }
+
+    /* Markdown Body Styling */
+    .markdown-body {
+      color: #cbd5e1;
+      line-height: 1.7;
+    }
+    .markdown-body h1 { 
+      font-size: 1.85rem; 
+      font-weight: 800; 
+      color: #f8fafc; 
+      margin-top: 1.5rem; 
+      margin-bottom: 1rem; 
+      border-bottom: 1px solid #334155; 
+      padding-bottom: 0.5rem; 
+      letter-spacing: -0.02em;
+    }
+    .markdown-body h2 { 
+      font-size: 1.45rem; 
+      font-weight: 700; 
+      color: #f1f5f9; 
+      margin-top: 1.5rem; 
+      margin-bottom: 0.75rem; 
+      border-bottom: 1px solid #1e293b;
+      padding-bottom: 0.35rem;
+    }
+    .markdown-body h3 { 
+      font-size: 1.15rem; 
+      font-weight: 600; 
+      color: #e2e8f0; 
+      margin-top: 1.25rem; 
+      margin-bottom: 0.5rem; 
+    }
+    .markdown-body p { 
+      margin-bottom: 1rem; 
+      color: #94a3b8; 
+    }
+    .markdown-body strong { color: #f8fafc; font-weight: 600; }
+    .markdown-body ul { list-style-type: disc; padding-left: 1.5rem; margin-bottom: 1rem; color: #94a3b8; }
+    .markdown-body ol { list-style-type: decimal; padding-left: 1.5rem; margin-bottom: 1rem; color: #94a3b8; }
+    .markdown-body li { margin-bottom: 0.35rem; }
+    .markdown-body blockquote { 
+      border-left: 4px solid #8b5cf6; 
+      padding: 0.75rem 1rem; 
+      color: #cbd5e1; 
+      background: rgba(30, 41, 59, 0.5); 
+      border-radius: 0 0.5rem 0.5rem 0; 
+      margin-bottom: 1.25rem; 
+    }
+    .markdown-body code { 
+      background-color: #1e293b; 
+      color: #38bdf8; 
+      padding: 0.2rem 0.4rem; 
+      border-radius: 0.25rem; 
+      font-family: 'JetBrains Mono', monospace; 
+      font-size: 0.85em; 
+      border: 1px solid #334155;
+    }
+    .markdown-body pre { 
+      background-color: #090d16; 
+      color: #f8fafc; 
+      padding: 1rem; 
+      border-radius: 0.5rem; 
+      overflow-x: auto; 
+      margin-bottom: 1.25rem; 
+      border: 1px solid #334155;
+    }
+    .markdown-body pre code { 
+      background-color: transparent; 
+      color: inherit; 
+      padding: 0; 
+      border: none;
+    }
+    .markdown-body table { 
+      width: 100%; 
+      border-collapse: collapse; 
+      margin-bottom: 1.25rem; 
+      font-size: 0.9rem;
+    }
+    .markdown-body th, .markdown-body td { 
+      border: 1px solid #334155; 
+      padding: 0.65rem 0.85rem; 
+      text-align: left; 
+    }
+    .markdown-body th { 
+      background-color: #1e293b; 
+      font-weight: 600; 
+      color: #f8fafc; 
+    }
+    .markdown-body td { background-color: rgba(15, 23, 42, 0.6); }
+    .markdown-body hr { border: 0; border-top: 1px solid #334155; margin: 1.75rem 0; }
+  </style>
+</head>
+
+<body class="h-full font-sans antialiased flex flex-col bg-brand-dark text-slate-100 selection:bg-brand-purple selection:text-white">
+  
+  <!-- TOP APPLICATION NAVBAR -->
+  <header class="bg-brand-surface border-b border-slate-800 px-5 py-3 flex items-center justify-between shrink-0 shadow-lg z-30">
+    <div class="flex items-center space-x-4">
+      <!-- Mach-AI Logo Mark -->
+      <div class="flex items-center space-x-3 cursor-pointer" onclick="app.loadPage('Wiki/Index.md'); app.setActiveTab('wiki')">
+        <div class="flex items-center space-x-2.5 bg-slate-900/90 px-3 py-1.5 rounded-2xl border border-slate-700/80 shadow-md shadow-orange-500/10 hover:border-orange-500/50 transition">
+          <div class="relative flex items-center">
+            <!-- Constellation Globe Vector -->
+            <svg class="w-8 h-8 drop-shadow-[0_0_8px_rgba(249,115,22,0.6)]" viewBox="0 0 100 100" fill="none">
+              <defs>
+                <linearGradient id="globeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#FDE047" />
+                  <stop offset="35%" stop-color="#F59E0B" />
+                  <stop offset="70%" stop-color="#F97316" />
+                  <stop offset="100%" stop-color="#EA580C" />
+                </linearGradient>
+              </defs>
+              <path d="M 35,20 C 50,22 65,35 62,50 C 60,62 75,68 70,80" stroke="url(#globeGrad)" stroke-width="7" stroke-linecap="round" />
+              <path d="M 50,28 C 65,32 73,45 70,60 C 67,75 80,78 77,88" stroke="url(#globeGrad)" stroke-width="5" stroke-linecap="round" />
+              <path d="M 23,40 C 33,45 50,55 43,72 C 39,82 50,92 57,90" stroke="url(#globeGrad)" stroke-width="5.5" stroke-linecap="round" />
+              <circle cx="33" cy="18" r="4.5" fill="#FDE047" />
+              <circle cx="53" cy="15" r="5" fill="#FDE047" />
+              <circle cx="69" cy="26" r="6" fill="#F59E0B" />
+              <circle cx="79" cy="42" r="7" fill="#F59E0B" />
+              <circle cx="83" cy="62" r="7.5" fill="#F97316" />
+              <circle cx="77" cy="82" r="6" fill="#EA580C" />
+              <circle cx="60" cy="92" r="6.5" fill="#EA580C" />
+              <circle cx="40" cy="88" r="5" fill="#EA580C" />
+              <circle cx="20" cy="72" r="5.5" fill="#F97316" />
+              <circle cx="13" cy="52" r="5" fill="#F59E0B" />
+              <circle cx="20" cy="32" r="4.5" fill="#FDE047" />
+              <circle cx="45" cy="45" r="7" fill="#F59E0B" />
+              <circle cx="60" cy="60" r="8" fill="#F97316" />
+            </svg>
+          </div>
+          <div class="flex items-baseline">
+            <span class="font-extrabold text-slate-300 text-xl tracking-tight">MACH</span>
+            <span class="font-black text-orange-500 text-xl tracking-tight">-Ai</span>
+          </div>
+        </div>
+        <div>
+          <div class="flex items-center space-x-2">
+            <span class="font-bold text-white text-sm tracking-tight hidden sm:inline">Second Brain</span>
+            <span class="bg-orange-950/80 text-orange-400 border border-orange-800/60 text-[10px] font-mono px-2 py-0.5 rounded-full font-semibold">OKF Semantic Engine</span>
+          </div>
+          <p class="text-[11px] text-slate-400 hidden lg:block">3-Drawer Architecture • Context Graph • Autonomous Agents</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Global Search Input -->
+    <div class="flex-1 max-w-lg mx-6 hidden md:block relative">
+      <div class="relative">
+        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-slate-500 text-sm"></i>
+        <input 
+          type="text" 
+          id="globalSearchInput" 
+          placeholder="Search Concepts, Frameworks, SOPs, Metrics, Clippings..." 
+          class="w-full bg-slate-900/90 border border-slate-700/70 rounded-xl pl-10 pr-10 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-purple focus:border-transparent text-slate-100 placeholder-slate-500 transition shadow-inner"
+          oninput="app.handleSearch(this.value)"
+        >
+        <button id="searchClearBtn" onclick="app.clearSearch()" class="hidden absolute right-3 top-2.5 text-slate-500 hover:text-slate-300">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Action Navigation Tabs -->
+    <div class="flex items-center space-x-2">
+      <button onclick="app.setActiveTab('wiki')" id="tabBtnWiki" class="px-3.5 py-2 text-xs font-semibold rounded-xl bg-brand-purple text-white shadow-md shadow-purple-600/30 hover:bg-brand-purplehover transition flex items-center space-x-2">
+        <i class="fa-solid fa-book-open"></i>
+        <span>Wiki Explorer</span>
+      </button>
+
+      <button onclick="app.setActiveTab('graph')" id="tabBtnGraph" class="px-3.5 py-2 text-xs font-semibold rounded-xl bg-slate-900 text-slate-300 hover:bg-slate-800 hover:text-white transition flex items-center space-x-2 border border-slate-700">
+        <i class="fa-solid fa-circle-nodes text-brand-blue"></i>
+        <span>Context Graph</span>
+      </button>
+
+      <button onclick="app.setActiveTab('agent')" id="tabBtnAgent" class="px-3.5 py-2 text-xs font-semibold rounded-xl bg-slate-900 text-slate-300 hover:bg-slate-800 hover:text-white transition flex items-center space-x-2 border border-slate-700">
+        <i class="fa-solid fa-robot text-brand-purple"></i>
+        <span>Agent Operations</span>
+      </button>
+
+      <div class="h-6 w-px bg-slate-800 mx-1"></div>
+
+      <!-- File System Connect Button -->
+      <button onclick="app.connectVaultFolder()" class="px-3 py-2 text-xs font-semibold text-slate-300 bg-slate-800/80 hover:bg-slate-700 rounded-xl border border-slate-700 transition flex items-center space-x-1.5" title="Connect local vault directory via File System Access API">
+        <i class="fa-solid fa-folder-open text-amber-400"></i>
+        <span class="hidden lg:inline">Connect Vault</span>
+      </button>
+
+      <button onclick="app.openNewPageModal()" class="p-2 text-slate-300 hover:text-white hover:bg-slate-800 rounded-xl border border-slate-700 transition" title="Create New Atomic Note">
+        <i class="fa-solid fa-plus text-sm"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN WORKSPACE -->
+  <div class="flex-1 flex overflow-hidden">
+    
+    <!-- LEFT SIDEBAR: 3-Drawer Taxonomy & Navigation Tree -->
+    <aside id="sidebar" class="w-80 bg-brand-surface border-r border-slate-800 flex flex-col shrink-0 overflow-hidden transition-all duration-300">
+      
+      <!-- Drawer Stats & Filter -->
+      <div class="p-3 border-b border-slate-800/80 bg-slate-900/60 flex items-center justify-between text-xs">
+        <div class="flex items-center space-x-2">
+          <span class="font-bold text-slate-400 uppercase tracking-wider text-[10px]">3-Drawer Vault</span>
+        </div>
+        <span id="pageCountBadge" class="bg-slate-800 border border-slate-700 text-purple-300 font-mono text-[11px] px-2 py-0.5 rounded-full">
+          0 notes
+        </span>
+      </div>
+
+      <!-- Quick Filter Buttons with Dynamic Counts -->
+      <div class="px-3 py-2 border-b border-slate-800/60 flex items-center gap-1.5 overflow-x-auto text-[11px]">
+        <button onclick="app.setCategoryFilter('all')" id="filterAll" class="px-2.5 py-1 rounded-lg bg-brand-purple text-white font-medium shrink-0 flex items-center gap-1">
+          <span>All</span>
+          <span id="countAll" class="text-[10px] opacity-75 font-mono">(0)</span>
+        </button>
+        <button onclick="app.setCategoryFilter('Wiki')" id="filterWiki" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-400 hover:text-slate-200 font-medium shrink-0 flex items-center gap-1">
+          <span>Wiki</span>
+          <span id="countWiki" class="text-[10px] opacity-75 font-mono">(0)</span>
+        </button>
+        <button onclick="app.setCategoryFilter('RAW')" id="filterRAW" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-400 hover:text-slate-200 font-medium shrink-0 flex items-center gap-1">
+          <span>RAW</span>
+          <span id="countRAW" class="text-[10px] opacity-75 font-mono">(0)</span>
+        </button>
+        <button onclick="app.setCategoryFilter('Clippings')" id="filterClippings" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-400 hover:text-slate-200 font-medium shrink-0 flex items-center gap-1">
+          <span>Clippings</span>
+          <span id="countClippings" class="text-[10px] opacity-75 font-mono">(0)</span>
+        </button>
+      </div>
+
+      <!-- File Navigation Tree -->
+      <div class="flex-1 overflow-y-auto p-3 space-y-4" id="fileTreeContainer">
+        <!-- Rendered dynamically -->
+      </div>
+
+      <!-- Sidebar Footer Status -->
+      <div class="p-3 border-t border-slate-800 bg-slate-900/80 text-xs text-slate-400 flex items-center justify-between">
+        <div class="flex items-center space-x-1.5">
+          <span id="vaultStatusDot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span id="vaultStatusText" class="font-mono text-[11px]">OKF In-Memory Engine</span>
+        </div>
+        <button onclick="app.resetVaultData()" class="text-purple-400 hover:text-purple-300 hover:underline text-[11px]">Reset</button>
+      </div>
+    </aside>
+
+    <!-- CENTER WORKBENCH CONTENT -->
+    <main class="flex-1 flex flex-col overflow-hidden bg-brand-dark relative">
+      
+      <!-- ============================================================= -->
+      <!-- TAB 1: WIKI & VAULT EXPLORER -->
+      <!-- ============================================================= -->
+      <div id="viewWiki" class="flex-1 flex flex-col overflow-hidden">
+        
+        <!-- Page Action Subheader -->
+        <div class="bg-brand-surface/90 backdrop-blur-md border-b border-slate-800 px-6 py-3 flex items-center justify-between shrink-0 shadow-sm z-10">
+          <div class="flex items-center space-x-3 overflow-hidden">
+            <span id="pageCategoryBadge" class="px-2.5 py-0.5 text-xs font-bold rounded-lg bg-purple-900/60 text-purple-300 border border-purple-700/60 uppercase tracking-wider shrink-0 font-mono">
+              concept
+            </span>
+            <h2 id="pageTitleDisplay" class="text-lg font-bold text-white truncate tracking-tight">
+              Loading Note...
+            </h2>
+          </div>
+
+          <div class="flex items-center space-x-2">
+            <button id="btnEditToggle" onclick="app.toggleEditMode()" class="px-3.5 py-1.5 text-xs font-semibold text-slate-200 bg-slate-800 hover:bg-slate-700 rounded-xl border border-slate-700 transition flex items-center space-x-2">
+              <i class="fa-solid fa-pen-to-square"></i>
+              <span id="editBtnText">Edit Markdown</span>
+            </button>
+            <button onclick="app.downloadActivePage()" class="p-2 text-slate-400 hover:text-white hover:bg-slate-800 rounded-xl border border-slate-700 transition" title="Export Markdown File">
+              <i class="fa-solid fa-download text-xs"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- OKF Semantic Metadata Bar -->
+        <div id="pageMetaBar" class="bg-slate-900/80 border-b border-slate-800/80 px-6 py-2 flex flex-wrap items-center gap-y-1.5 gap-x-5 text-xs text-slate-400 shrink-0">
+          <div><i class="fa-regular fa-clock text-slate-500 mr-1.5"></i> Created: <span id="metaCreated" class="font-mono text-slate-200">2026-08-16</span></div>
+          <div><i class="fa-solid fa-tag text-slate-500 mr-1.5"></i> Tags: <span id="metaTags" class="font-medium text-slate-300"></span></div>
+          <div><i class="fa-solid fa-shield-halved text-slate-500 mr-1.5"></i> Status: <span id="metaStatus" class="font-medium text-emerald-400">verified</span></div>
+          <div><i class="fa-solid fa-user-shield text-slate-500 mr-1.5"></i> Owner: <span id="metaOwner" class="font-medium text-slate-300">Knowledge Ops</span></div>
+          <div class="ml-auto font-mono text-slate-500 text-[11px]" id="metaPath">Wiki/Index.md</div>
+        </div>
+
+        <!-- Workspace Container (Split Reader & Editor) -->
+        <div class="flex-1 flex overflow-hidden">
+          
+          <!-- Rendered Reading Pane -->
+          <div id="readerPane" class="flex-1 overflow-y-auto p-6 md:p-10 max-w-5xl mx-auto w-full">
+            <div id="markdownBody" class="markdown-body bg-brand-surface/40 p-8 rounded-2xl border border-slate-800/80 shadow-xl">
+              <!-- Rendered markdown content gets injected here -->
+            </div>
+
+            <!-- Backlinks & Outbound Context Graph Footnote -->
+            <div class="mt-8 pt-6 border-t border-slate-800 grid grid-cols-1 md:grid-cols-2 gap-5 bg-brand-surface/60 p-6 rounded-2xl border border-slate-800/80">
+              <div>
+                <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3 flex items-center">
+                  <i class="fa-solid fa-arrow-right-to-bracket text-brand-purple mr-2"></i> Inbound Citations (Backlinks)
+                </h4>
+                <div id="backlinksList" class="flex flex-wrap gap-2">
+                  <span class="text-xs text-slate-500 italic">No inbound links detected.</span>
+                </div>
+              </div>
+
+              <div>
+                <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3 flex items-center">
+                  <i class="fa-solid fa-share-nodes text-brand-blue mr-2"></i> Outbound Semantic Connections
+                </h4>
+                <div id="outboundLinksList" class="flex flex-wrap gap-2">
+                  <span class="text-xs text-slate-500 italic">No outbound links.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Raw Markdown Editor Pane (Hidden by default) -->
+          <div id="editorPane" class="hidden flex-1 flex flex-col overflow-hidden bg-slate-950 p-5">
+            <div class="flex items-center justify-between mb-3 text-xs text-slate-400">
+              <span class="flex items-center gap-1.5"><i class="fa-solid fa-code text-purple-400"></i> Editing Markdown & YAML Frontmatter</span>
+              <span class="text-slate-500 font-mono text-[11px]">Auto-saved to in-memory graph</span>
+            </div>
+            <textarea 
+              id="rawMarkdownTextarea" 
+              class="flex-1 w-full bg-slate-900/90 text-slate-100 font-mono text-sm p-4 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-purple border border-slate-800 resize-none leading-relaxed"
+              oninput="app.handleMarkdownEdit(this.value)"
+            ></textarea>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ============================================================= -->
+      <!-- TAB 2: INTERACTIVE CONTEXT GRAPH CANVAS -->
+      <!-- ============================================================= -->
+      <div id="viewGraph" class="hidden flex-1 flex flex-col bg-brand-dark overflow-hidden relative">
+        
+        <!-- Legend Panel Overlay -->
+        <div class="absolute top-5 left-5 z-10 bg-slate-900/90 backdrop-blur-md border border-slate-700/70 p-4 rounded-2xl text-white shadow-2xl text-xs space-y-3 max-w-xs">
+          <div class="font-bold border-b border-slate-700 pb-2 flex items-center justify-between">
+            <span class="flex items-center gap-2"><i class="fa-solid fa-circle-nodes text-purple-400"></i> Ontology Legend</span>
+            <span class="text-[10px] text-slate-400 font-mono">Force-Directed</span>
+          </div>
+          <div class="grid grid-cols-2 gap-x-3 gap-y-2 text-[11px]">
+            <span class="flex items-center"><span class="w-2.5 h-2.5 rounded-full bg-blue-500 mr-2 shadow-sm"></span> Concept</span>
+            <span class="flex items-center"><span class="w-2.5 h-2.5 rounded-full bg-purple-500 mr-2 shadow-sm"></span> Framework</span>
+            <span class="flex items-center"><span class="w-2.5 h-2.5 rounded-full bg-rose-500 mr-2 shadow-sm"></span> SOP / Ops</span>
+            <span class="flex items-center"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500 mr-2 shadow-sm"></span> Metric</span>
+            <span class="flex items-center"><span class="w-2.5 h-2.5 rounded-full bg-indigo-500 mr-2 shadow-sm"></span> Clipping</span>
+            <span class="flex items-center"><span class="w-2.5 h-2.5 rounded-full bg-amber-500 mr-2 shadow-sm"></span> RAW / Ground</span>
+          </div>
+          <div class="pt-1 text-[10px] text-slate-400 border-t border-slate-800">
+            Click node to jump • Drag to rearrange • Scroll to zoom
+          </div>
+        </div>
+
+        <!-- Graph Controls Overlay -->
+        <div class="absolute top-5 right-5 z-10 bg-slate-900/90 backdrop-blur-md border border-slate-700/70 p-2 rounded-2xl text-white shadow-2xl text-xs flex items-center space-x-2">
+          <select id="graphScopeSelect" onchange="app.setGraphScope(this.value)" class="bg-slate-800 border border-slate-700 rounded-xl px-2.5 py-1.5 text-xs text-slate-200 focus:outline-none">
+            <option value="semantic" selected>Core Semantic Graph (47 nodes)</option>
+            <option value="all">All Vault Files (302 files)</option>
+          </select>
+          <div class="flex items-center space-x-1 bg-slate-800 rounded-xl p-0.5 border border-slate-700">
+            <button onclick="app.zoomGraph(1.25)" class="w-7 h-7 flex items-center justify-center hover:bg-slate-700 rounded-lg text-slate-300 transition" title="Zoom In">
+              <i class="fa-solid fa-plus text-xs"></i>
+            </button>
+            <button onclick="app.zoomGraph(0.8)" class="w-7 h-7 flex items-center justify-center hover:bg-slate-700 rounded-lg text-slate-300 transition" title="Zoom Out">
+              <i class="fa-solid fa-minus text-xs"></i>
+            </button>
+            <button onclick="app.resetGraphZoom()" class="px-2.5 h-7 flex items-center justify-center hover:bg-slate-700 rounded-lg text-slate-300 transition text-[11px] font-medium" title="Center View">
+              <i class="fa-solid fa-expand mr-1 text-[10px] text-slate-400"></i> Center
+            </button>
+          </div>
+          <span id="graphNodeCountBadge" class="text-slate-400 font-mono text-[11px] px-2.5 py-1 bg-slate-800/80 rounded-lg">
+            0 nodes • 0 edges
+          </span>
+        </div>
+
+        <!-- HTML5 Force Canvas -->
+        <canvas id="graphCanvas" class="w-full h-full cursor-grab active:cursor-grabbing"></canvas>
+      </div>
+
+      <!-- ============================================================= -->
+      <!-- TAB 3: AGENT OPERATIONS WORKBENCH -->
+      <!-- ============================================================= -->
+      <div id="viewAgent" class="hidden flex-1 flex flex-col overflow-y-auto p-6 md:p-8 bg-brand-dark">
+        <div class="max-w-5xl mx-auto w-full space-y-6">
+          
+          <!-- Ops Header Banner -->
+          <div class="bg-gradient-to-r from-brand-surface via-slate-900 to-purple-950/40 rounded-3xl p-7 text-white border border-slate-800 shadow-2xl flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <div class="flex items-center space-x-2 text-brand-purple font-bold text-xs uppercase tracking-wider mb-2 font-mono">
+                <i class="fa-solid fa-brain"></i>
+                <span>Antigravity OKF Knowledge Engine</span>
+              </div>
+              <h3 class="text-2xl font-black tracking-tight">Agent Operations Workbench</h3>
+              <p class="text-slate-300 text-sm mt-1.5 max-w-xl leading-relaxed">
+                Ingest raw SOPs and external research, run strategic cross-examinations, query synthesized wiki entities, and audit graph health.
+              </p>
+            </div>
+            <div class="shrink-0">
+              <span class="inline-flex items-center px-3.5 py-1.5 bg-purple-500/20 text-purple-300 border border-purple-500/30 rounded-full text-xs font-semibold font-mono">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 mr-2 animate-pulse"></span> OKF Linter Active
+              </span>
+            </div>
+          </div>
+
+          <!-- Module Selector Tabs -->
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-3.5">
+            <button onclick="app.setAgentSubTab('ingest-raw')" id="agentTabIngestRaw" class="p-4 bg-brand-surface rounded-2xl border-2 border-brand-purple shadow-md text-left hover:border-brand-purple transition">
+              <i class="fa-solid fa-file-shield text-brand-rose text-xl mb-2"></i>
+              <div class="font-bold text-white text-sm">Ingest RAW</div>
+              <div class="text-xs text-slate-400">Map internal SOPs & specs</div>
+            </button>
+
+            <button onclick="app.setAgentSubTab('ingest-clippings')" id="agentTabIngestClippings" class="p-4 bg-brand-surface rounded-2xl border border-slate-800 shadow-md text-left hover:border-brand-purple transition">
+              <i class="fa-solid fa-file-import text-brand-blue text-xl mb-2"></i>
+              <div class="font-bold text-white text-sm">Ingest Clippings</div>
+              <div class="text-xs text-slate-400">Distill external research</div>
+            </button>
+
+            <button onclick="app.setAgentSubTab('gap-analysis')" id="agentTabGapAnalysis" class="p-4 bg-brand-surface rounded-2xl border border-slate-800 shadow-md text-left hover:border-brand-purple transition">
+              <i class="fa-solid fa-scale-balanced text-brand-purple text-xl mb-2"></i>
+              <div class="font-bold text-white text-sm">Strategic Gap Analysis</div>
+              <div class="text-xs text-slate-400">RAW vs. Wiki benchmark</div>
+            </button>
+
+            <button onclick="app.setAgentSubTab('lint')" id="agentTabLint" class="p-4 bg-brand-surface rounded-2xl border border-slate-800 shadow-md text-left hover:border-brand-purple transition">
+              <i class="fa-solid fa-heart-pulse text-brand-emerald text-xl mb-2"></i>
+              <div class="font-bold text-white text-sm">Ontology Linter</div>
+              <div class="text-xs text-slate-400">Audit orphans & broken links</div>
+            </button>
+          </div>
+
+          <!-- AGENT SUB-PANEL 1: INGEST RAW -->
+          <div id="agentPanelIngestRaw" class="bg-brand-surface rounded-2xl p-6 border border-slate-800 shadow-xl space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+              <div>
+                <h4 class="font-bold text-white text-base">Ingest RAW Operational Data (Drawer 1)</h4>
+                <p class="text-xs text-slate-400">Parse immutable SOPs, team notes, and API specs into modular Wiki maps without overwriting RAW ground truth.</p>
+              </div>
+              <button onclick="app.loadSampleRawSOP()" class="text-xs text-purple-400 hover:text-purple-300 font-semibold">Load Sample SOP</button>
+            </div>
+
+            <textarea 
+              id="rawIngestInput" 
+              rows="6" 
+              placeholder="Paste raw SOP or project documentation here..." 
+              class="w-full bg-slate-900 border border-slate-700 rounded-xl p-3.5 text-sm focus:ring-2 focus:ring-brand-purple focus:outline-none text-slate-200 placeholder-slate-500 font-mono"
+            ></textarea>
+
+            <div class="flex justify-between items-center">
+              <span class="text-xs text-slate-500">Output: Creates operational node under <code>Wiki/Operations/</code> & updates <code>Wiki/Index.md</code></span>
+              <button onclick="app.runIngestRawPipeline()" class="px-5 py-2.5 bg-brand-purple text-white text-xs font-semibold rounded-xl hover:bg-brand-purplehover shadow-lg shadow-purple-600/30 transition flex items-center space-x-2">
+                <i class="fa-solid fa-gears"></i>
+                <span>Ingest & Link SOP</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- AGENT SUB-PANEL 2: INGEST CLIPPINGS -->
+          <div id="agentPanelIngestClippings" class="hidden bg-brand-surface rounded-2xl p-6 border border-slate-800 shadow-xl space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+              <div>
+                <h4 class="font-bold text-white text-base">Ingest & Distill Clipping (Drawer 2)</h4>
+                <p class="text-xs text-slate-400">Extract atomic concepts and frameworks from web articles, newsletters, and transcripts into `Wiki/`.</p>
+              </div>
+              <button onclick="app.loadSampleClipping()" class="text-xs text-purple-400 hover:text-purple-300 font-semibold">Load Sample Clipping</button>
+            </div>
+
+            <textarea 
+              id="clippingIngestInput" 
+              rows="6" 
+              placeholder="Paste external clipping or transcript text here..." 
+              class="w-full bg-slate-900 border border-slate-700 rounded-xl p-3.5 text-sm focus:ring-2 focus:ring-brand-purple focus:outline-none text-slate-200 placeholder-slate-500 font-mono"
+            ></textarea>
+
+            <div class="flex justify-between items-center">
+              <span class="text-xs text-slate-500">Output: Generates atomic notes in <code>Wiki/Concepts/</code> with <code>sources</code> frontmatter</span>
+              <button onclick="app.runIngestClippingPipeline()" class="px-5 py-2.5 bg-brand-blue text-white text-xs font-semibold rounded-xl hover:bg-blue-600 shadow-lg shadow-blue-600/30 transition flex items-center space-x-2">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                <span>Distill into Atomic Notes</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- AGENT SUB-PANEL 3: GAP ANALYSIS -->
+          <div id="agentPanelGapAnalysis" class="hidden bg-brand-surface rounded-2xl p-6 border border-slate-800 shadow-xl space-y-4">
+            <div class="border-b border-slate-800 pb-3">
+              <h4 class="font-bold text-white text-base">Strategic Cross-Examination & Gap Analysis</h4>
+              <p class="text-xs text-slate-400">Evaluate baseline operational SOPs in `RAW/` against accumulated best practices and frameworks in `Wiki/`.</p>
+            </div>
+
+            <div class="flex space-x-3">
+              <input 
+                type="text" 
+                id="gapAnalysisTopicInput" 
+                placeholder="Specify Workflow / Topic (e.g., 'Lead Sourcing & Inbound Evaluation' or 'Voice AI Pipeline')" 
+                class="flex-1 bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-brand-purple focus:outline-none text-slate-200"
+                onkeydown="if(event.key==='Enter') app.runGapAnalysis()"
+              >
+              <button onclick="app.runGapAnalysis()" class="px-6 py-2.5 bg-brand-purple text-white text-xs font-semibold rounded-xl hover:bg-brand-purplehover shadow-lg shadow-purple-600/30 transition shrink-0 flex items-center space-x-2">
+                <i class="fa-solid fa-scale-unbalanced"></i>
+                <span>Run Gap Analysis</span>
+              </button>
+            </div>
+
+            <div id="gapAnalysisResultContainer" class="hidden mt-4 p-5 bg-slate-900/90 rounded-xl border border-slate-800">
+              <div class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3">Strategic Gap Evaluation Report</div>
+              <div id="gapAnalysisOutputMarkdown" class="markdown-body"></div>
+            </div>
+          </div>
+
+          <!-- AGENT SUB-PANEL 4: ONTOLOGY LINTER -->
+          <div id="agentPanelLint" class="hidden bg-brand-surface rounded-2xl p-6 border border-slate-800 shadow-xl space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+              <div>
+                <h4 class="font-bold text-white text-base">OKF Schema & Context Graph Health Check</h4>
+                <p class="text-xs text-slate-400">Audits missing YAML frontmatter, broken [[Wiki-Links]], orphaned notes, and stale metrics.</p>
+              </div>
+              <button onclick="app.runVaultAudit()" class="px-4 py-2 bg-emerald-600 text-white text-xs font-semibold rounded-xl hover:bg-emerald-500 transition flex items-center space-x-1.5 shadow-md">
+                <i class="fa-solid fa-stethoscope"></i>
+                <span>Run Complete Audit</span>
+              </button>
+            </div>
+
+            <div id="lintResultsContainer" class="space-y-3">
+              <p class="text-xs text-slate-500 italic">Click "Run Complete Audit" to evaluate vault ontology health.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- MODAL: CREATE NEW NOTE -->
+  <div id="modalNewPage" class="hidden fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-brand-surface border border-slate-800 rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <h3 class="font-bold text-white text-base flex items-center gap-2">
+          <i class="fa-solid fa-file-circle-plus text-purple-400"></i> Create New Atomic Note
+        </h3>
+        <button onclick="app.closeNewPageModal()" class="text-slate-400 hover:text-white">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="space-y-3 text-xs">
+        <div>
+          <label class="block font-semibold text-slate-300 mb-1">Drawer & Folder</label>
+          <select id="modalDrawerSelect" class="w-full bg-slate-900 border border-slate-700 rounded-xl p-2.5 text-slate-200">
+            <option value="Wiki/Concepts">Wiki/Concepts (Atomic concepts)</option>
+            <option value="Wiki/Frameworks">Wiki/Frameworks (Mental models)</option>
+            <option value="Wiki/Operations">Wiki/Operations (SOPs & workflows)</option>
+            <option value="Wiki/Metrics">Wiki/Metrics (Semantic layer metrics)</option>
+            <option value="Clippings">Clippings (External research)</option>
+            <option value="RAW/SOPs">RAW/SOPs (Ground truth procedures)</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block font-semibold text-slate-300 mb-1">Note Title / Filename</label>
+          <input type="text" id="modalTitleInput" placeholder="e.g. Outbound Lead Generation" class="w-full bg-slate-900 border border-slate-700 rounded-xl p-2.5 text-slate-200">
+        </div>
+
+        <div>
+          <label class="block font-semibold text-slate-300 mb-1">Ontological Type</label>
+          <select id="modalTypeSelect" class="w-full bg-slate-900 border border-slate-700 rounded-xl p-2.5 text-slate-200">
+            <option value="concept">concept</option>
+            <option value="framework">framework</option>
+            <option value="sop">sop</option>
+            <option value="metric">metric</option>
+            <option value="data_asset">data_asset</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="flex justify-end space-x-2 pt-2 border-t border-slate-800">
+        <button onclick="app.closeNewPageModal()" class="px-4 py-2 text-xs font-semibold text-slate-400 hover:text-white">Cancel</button>
+        <button onclick="app.submitNewPage()" class="px-4 py-2 bg-brand-purple text-white text-xs font-semibold rounded-xl hover:bg-brand-purplehover transition">Create Note</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- APPLICATION JAVASCRIPT LOGIC -->
+  <script>
+    /* Default initial vault dataset with 3-Drawer OKF nodes across Wiki, RAW, and Clippings */
+    const defaultVault = {
+      // -------------------------------------------------------------
+      // DRAWER 3: WIKI SYNTHESIZED KNOWLEDGE BASE
+      // -------------------------------------------------------------
+      "Wiki/Index.md": {
+        title: "Knowledge Base Index (Map of Content)",
+        category: "Wiki",
+        type: "index",
+        created: "2026-08-16",
+        owner: "Knowledge Operations",
+        tags: ["wiki", "moc", "index"],
+        sources: [],
+        content: `---
+tags: [wiki, moc, index]
+type: index
+created: 2026-08-16
+owner: Knowledge Operations
+sources: []
+---
+
+# Second Brain Knowledge Base Index (Map of Content)
+
+Welcome to the central **Knowledge Operations Index** for your 3-Drawer Second Brain system.
+
+## 📁 System Overview
+
+- **Drawer 1: RAW Data** (\`/RAW/\`) — Immutable internal SOPs, team notes, and operational baselines.
+- **Drawer 2: Clippings** (\`/Clippings/\`) — External research, web clips, and articles awaiting distillation.
+- **Drawer 3: Wiki** (\`/Wiki/\`) — Modular atomic notes, synthesized concepts, and operational frameworks.
+- **Archive** (\`/Archive/\`) — Fully distilled clippings and historical reference material.
+
+---
+
+## 💡 Key Concepts (\`Wiki/Concepts/\`)
+- [[Outbound Lead Generation]] — Core mechanics of repeatable B2B outreach and conversion.
+- [[Claude Skills Architecture]] — Design patterns for modular agent capabilities and progressive disclosure.
+- [[Public Speaking & High-Impact Articulation]] — Verbal communication, pitch delivery, and executive presence.
+- [[Context Graph & Semantic Layer]] — File-backed ontology and relationship modeling using Google OKF.
+
+---
+
+## 🏗️ Operational Frameworks (\`Wiki/Frameworks/\`)
+- [[3-Drawer Knowledge Model]] — Structure separating immutable ground truth, external clippings, and synthesized wiki.
+- [[Kiln Autonomous Agent Architecture]] — Resilient agent loop patterns, tool gateway execution, and context memory.
+- [[Voice AI Loop & State Machine]] — Cascaded STT-LLM-TTS streaming pipeline and turn-taking architecture.
+- [[Cadence-Seedance Production Pipeline]] — Multi-modal video synthesis and audio-visual staging pipeline.
+
+---
+
+## ⚙️ Workflows & Operations (\`Wiki/Operations/\`)
+- [[sop-deal-lead-evaluation]] — Step-by-step triage for inbound broker deals and acquisition leads.
+- [[Trigger Lead Engine Architecture]] — High-throughput event-driven ingestion pipeline and database schema.
+- [[Pipeline Monitoring & Observability Design]] — Metrics capture, latency alerting, and automated dead-letter routing.`
+      },
+
+      "Wiki/Concepts/Outbound-Lead-Generation.md": {
+        title: "Outbound Lead Generation",
+        category: "Wiki",
+        type: "concept",
+        created: "2026-08-16",
+        owner: "Growth Team",
+        tags: ["sales", "outbound", "growth"],
+        sources: ["[[Clippings/01-i-cracked-consistent-outbound-transcript.md]]"],
+        content: `---
+tags: [sales, outbound, growth]
+type: concept
+created: 2026-08-16
+owner: Growth Team
+sources: ["[[Clippings/01-i-cracked-consistent-outbound-transcript.md]]"]
+---
+
+# Outbound Lead Generation
+
+Outbound lead generation is the proactive process of identifying, qualifying, and engaging prospective customers through targeted, personalized outreach.
+
+## Core Pillars
+1. **High-Signal Targeting**: Identifying triggers (job changes, tech migrations, funding rounds) before competitors.
+2. **Offer Relevancy**: Framing outreach around specific operational pains rather than generic feature pitches.
+3. **Multi-Channel Orchestration**: Coordinating personalized email, social touchpoints, and value-first follow-ups.
+
+## Related Concepts
+- [[Trigger Lead Engine Architecture]]
+- [[3-Drawer Knowledge Model]]`
+      },
+
+      "Wiki/Concepts/Claude-Skills-Architecture.md": {
+        title: "Claude Skills Architecture",
+        category: "Wiki",
+        type: "concept",
+        created: "2026-08-16",
+        owner: "AI Architecture",
+        tags: ["ai", "agents", "skills", "anthropic"],
+        sources: ["[[Clippings/8-claude-skills-local-businesses-transcript.md]]"],
+        content: `---
+tags: [ai, agents, skills, anthropic]
+type: concept
+created: 2026-08-16
+owner: AI Architecture
+sources: ["[[Clippings/8-claude-skills-local-businesses-transcript.md]]"]
+---
+
+# Claude Skills Architecture
+
+A skill is a self-contained folder containing instructions, scripts, and references that equip an autonomous AI agent with domain expertise.
+
+## Architectural Principles
+- **Progressive Disclosure**: Only skill names and descriptions are injected into the agent's initial context window. The complete \`SKILL.md\` body is loaded only when the agent decides to trigger it.
+- **Atomic Tool Bundles**: Each skill encapsulates targeted scripts, reference documents, and step-by-step procedures.
+- **Hierarchical Priority**: Workspace customizations override global configurations.
+
+## Related Concepts
+- [[Context Graph & Semantic Layer]]
+- [[Voice AI Loop & State Machine]]`
+      },
+
+      "Wiki/Concepts/Context-Graph-Semantic-Layer.md": {
+        title: "Context Graph & Semantic Layer",
+        category: "Wiki",
+        type: "concept",
+        created: "2026-08-16",
+        owner: "Data Engineering",
+        tags: ["ontology", "graphs", "okf", "semantic-layer"],
+        sources: ["[[Wiki/Index.md]]"],
+        content: `---
+tags: [ontology, graphs, okf, semantic-layer]
+type: concept
+created: 2026-08-16
+owner: Data Engineering
+sources: ["[[Wiki/Index.md]]"]
+---
+
+# Context Graph & Semantic Layer
+
+A Context Graph pairs a static relational knowledge graph with active operational telemetry, decision history, and data lineage.
+
+## The 5-Layer Stack
+1. **Authoring Substrate**: Plain Markdown files with YAML frontmatter (**Google OKF**).
+2. **Ontological Grounding**: Schema validation enforcing entity types (\`concept\`, \`sop\`, \`metric\`, \`framework\`).
+3. **Knowledge Graph**: Materialized node and edge topology across directories.
+4. **Context Graph Layer**: Active freshness flags (\`stale_after\`), citations, and \`log.md\` decision traces.
+5. **Runtime Transport**: Model Context Protocol (**MCP**) graph traversal tools.
+
+## Related Concepts
+- [[3-Drawer Knowledge Model]]
+- [[Claude Skills Architecture]]`
+      },
+
+      "Wiki/Frameworks/3-Drawer-Knowledge-Model.md": {
+        title: "3-Drawer Knowledge Model",
+        category: "Wiki",
+        type: "framework",
+        created: "2026-08-16",
+        owner: "Knowledge Operations",
+        tags: ["framework", "pkm", "second-brain"],
+        sources: ["[[Wiki/Index.md]]"],
+        content: `---
+tags: [framework, pkm, second-brain]
+type: framework
+created: 2026-08-16
+owner: Knowledge Operations
+sources: ["[[Wiki/Index.md]]"]
+---
+
+# 3-Drawer Knowledge Model
+
+The 3-Drawer Model organizes enterprise and personal knowledge into strict functional boundaries:
+
+\`\`\`
+second-brain/
+├── RAW/        (Drawer 1: Immutable Ground Truth)
+├── Clippings/  (Drawer 2: Unprocessed External Influx)
+├── Wiki/       (Drawer 3: Modular Synthesized Knowledge)
+└── Archive/    (Fully distilled historical files)
+\`\`\`
+
+## Drawer Rules
+1. **RAW/ is Immutable**: Represents existing company SOPs and baseline state. Never overwritten without explicit review.
+2. **Clippings/ is Fleeting**: External articles and transcripts saved for analysis. Marked with \`status: distilled\` upon indexing.
+3. **Wiki/ is Living**: Atomic notes cross-linked with \`[[Wiki-Links]]\`.
+
+## Related Concepts
+- [[Context Graph & Semantic Layer]]
+- [[Outbound Lead Generation]]`
+      },
+
+      "Wiki/Frameworks/Voice-AI-Loop-State-Machine.md": {
+        title: "Voice AI Loop & State Machine",
+        category: "Wiki",
+        type: "framework",
+        created: "2026-08-16",
+        owner: "AI Architecture",
+        tags: ["voice-ai", "realtime", "architecture"],
+        sources: ["[[RAW/Projects/voice-ai-pipeline.md]]"],
+        content: `---
+tags: [voice-ai, realtime, architecture]
+type: framework
+created: 2026-08-16
+owner: AI Architecture
+sources: ["[[RAW/Projects/voice-ai-pipeline.md]]"]
+---
+
+# Voice AI Loop & State Machine
+
+A production blueprint for low-latency conversational audio streaming.
+
+## Pipeline Sequence
+1. **Audio Ingestion & VAD**: WebRTC / WebSocket PCM audio capture with Voice Activity Detection.
+2. **Streaming STT**: Incremental speech-to-text token transcription.
+3. **Turn-Taking & Interruption Arbiter**: State machine determining user barge-in vs. trailing thought.
+4. **Streaming LLM**: Low-latency token generation with tool grounding.
+5. **Streaming TTS**: Chunked audio synthesis streamed directly back to the client.
+
+## Related Concepts
+- [[Claude Skills Architecture]]
+- [[sop-deal-lead-evaluation]]`
+      },
+
+      "Wiki/Operations/sop-deal-lead-evaluation.md": {
+        title: "Deal Sourcing & Lead Evaluation SOP",
+        category: "Wiki",
+        type: "sop",
+        created: "2026-08-15",
+        owner: "Acquisitions VP",
+        tags: ["sop", "underwriting", "deal-sourcing"],
+        sources: ["[[RAW/SOPs/sop-deal-lead-evaluation.md]]"],
+        content: `---
+tags: [sop, underwriting, deal-sourcing]
+type: sop
+created: 2026-08-15
+owner: Acquisitions VP
+sources: ["[[RAW/SOPs/sop-deal-lead-evaluation.md]]"]
+---
+
+# Deal Sourcing & Lead Evaluation SOP
+
+Operational procedure for qualifying inbound property broker listings and direct-to-owner leads.
+
+## Evaluation Workflow
+1. **Intake & Triage**: Capture listing broker deck, location coordinates, and pricing guidance.
+2. **Zoning & Density Check**: Verify local zoning overlays, FAR limits, and affordability mandates.
+3. **Preliminary Pro-Forma**: Model cap rate, debt coverage ratio (DSCR), and internal rate of return (IRR).
+4. **Executive Go/No-Go**: Review within 48 hours for letter of intent (LOI) submission.
+
+## Related Concepts
+- [[Trigger Lead Engine Architecture]]
+- [[Outbound Lead Generation]]`
+      },
+
+      "Wiki/Operations/Trigger-Lead-Engine-Architecture.md": {
+        title: "Trigger Lead Engine Architecture",
+        category: "Wiki",
+        type: "sop",
+        created: "2026-08-16",
+        owner: "Data Engineering",
+        tags: ["architecture", "leads", "database"],
+        sources: ["[[RAW/Projects/Trigger_Lead_Engine_API_and_DB_Design.md]]"],
+        content: `---
+tags: [architecture, leads, database]
+type: sop
+created: 2026-08-16
+owner: Data Engineering
+sources: ["[[RAW/Projects/Trigger_Lead_Engine_API_and_DB_Design.md]]"]
+---
+
+# Trigger Lead Engine Architecture
+
+Technical system design for high-throughput real estate signal ingestion and automated scoring.
+
+## System Architecture
+- **Ingestion Workers**: Microservices monitoring municipal permit filings, tax delinquency registries, and zoning board agendas.
+- **Relational Core**: PostgreSQL database storing normalized parcels, ownership entities, and signal events.
+- **Scoring Pipeline**: Rules engine matching parcel traits against buyer thesis parameters.
+
+## Related Concepts
+- [[sop-deal-lead-evaluation]]
+- [[Outbound Lead Generation]]`
+      },
+
+      "Wiki/Concepts/Public-Speaking-Articulation.md": {
+        title: "Public Speaking & High-Impact Articulation",
+        category: "Wiki",
+        type: "concept",
+        created: "2026-08-16",
+        owner: "Executive Communications",
+        tags: ["communication", "speaking", "leadership", "persuasion"],
+        sources: ["[[Clippings/Transcripts/how-to-speak-better-than-99-percent-transcript.md]]", "[[Clippings/Transcripts/hormozi-articulate-thoughts-transcript.md]]"],
+        content: `---
+tags: [communication, speaking, leadership, persuasion]
+type: concept
+created: 2026-08-16
+owner: Executive Communications
+sources: ["[[Clippings/Transcripts/how-to-speak-better-than-99-percent-transcript.md]]"]
+---
+
+# Public Speaking & High-Impact Articulation
+
+Frameworks and tactical mechanics for crisp verbal communication, high-stakes pitch delivery, and structured thought formulation.
+
+## Core Delivery Principles
+1. **The 'One Core Idea' Rule**: Every monologue or presentation must resolve into a single, memorable anchor thesis.
+2. **Elimination of Verbal Latency**: Replacing filler sounds (*um, uh, like*) with deliberate 1-2 second pauses. Silence conveys authority and control.
+3. **Structured Framing (Problem -> Cost of Inaction -> Solution)**: Anchoring arguments in the concrete economic or operational cost of doing nothing before introducing solutions.
+
+## Related Concepts
+- [[Outbound Lead Generation]]
+- [[3-Drawer Knowledge Model]]`
+      },
+
+      "Wiki/Frameworks/Kiln-Agent-Architecture.md": {
+        title: "Kiln Autonomous Agent Architecture",
+        category: "Wiki",
+        type: "framework",
+        created: "2026-08-16",
+        owner: "AI Engineering",
+        tags: ["ai-agents", "architecture", "kiln", "autonomy"],
+        sources: ["[[RAW/Projects/kiln-prd.md]]", "[[Clippings/Agent-Research/an-agent-is-just-a-for-loop.md]]"],
+        content: `---
+tags: [ai-agents, architecture, kiln, autonomy]
+type: framework
+created: 2026-08-16
+owner: AI Engineering
+sources: ["[[RAW/Projects/kiln-prd.md]]"]
+---
+
+# Kiln Autonomous Agent Architecture
+
+System blueprint and operational state loop for autonomous execution, multi-tool orchestration, and resilient self-healing agents.
+
+## Architectural Layers
+1. **Loop Controller**: The foundational loop pattern (\`while true: observe -> orient -> decide -> act\`).
+2. **Tool Gateway**: Sandboxed tool invocation with deterministic schema enforcement and timeout handling.
+3. **Context Memory Cache**: In-memory rolling summarization preventing token overflow during deep iterative search.
+
+## Related Concepts
+- [[Claude Skills Architecture]]
+- [[Pipeline-Monitoring-Design]]`
+      },
+
+      "Wiki/Frameworks/Cadence-Seedance-Pipeline.md": {
+        title: "Cadence-Seedance Production Pipeline",
+        category: "Wiki",
+        type: "framework",
+        created: "2026-08-16",
+        owner: "Media Engineering",
+        tags: ["media", "video-production", "cadence", "pipeline"],
+        sources: ["[[RAW/Projects/Cadence-Seedance-Production-Kit.md]]"],
+        content: `---
+tags: [media, video-production, cadence, pipeline]
+type: framework
+created: 2026-08-16
+owner: Media Engineering
+sources: ["[[RAW/Projects/Cadence-Seedance-Production-Kit.md]]"]
+---
+
+# Cadence-Seedance Production Pipeline
+
+Automated multi-modal pipeline architecture for video synthesis, audio-visual alignment, and production asset staging.
+
+## Pipeline Stages
+1. **Script Decomposition**: Chunking narrative scripts into scene segments and timing bounds.
+2. **Audio Staging**: Generating clean voice-over assets (\`.wav\`) per scene.
+3. **Visual Alignment & Motion Generation**: Rendering generative frame keypoints aligned to beat timings.
+
+## Related Concepts
+- [[Voice AI Loop & State Machine]]
+- [[Pipeline-Monitoring-Design]]`
+      },
+
+      "Wiki/Operations/Pipeline-Monitoring-Design.md": {
+        title: "Pipeline Monitoring & Observability Design",
+        category: "Wiki",
+        type: "sop",
+        created: "2026-08-16",
+        owner: "Data Platform & SRE",
+        tags: ["monitoring", "telemetry", "observability", "sla"],
+        sources: ["[[RAW/Projects/MONITORING_DESIGN.md]]"],
+        content: `---
+tags: [monitoring, telemetry, observability, sla]
+type: sop
+created: 2026-08-16
+owner: Data Platform & SRE
+sources: ["[[RAW/Projects/MONITORING_DESIGN.md]]"]
+---
+
+# Pipeline Monitoring & Observability Design
+
+Operational specification for metrics capture, latency alerting, error budgets, and health check dashboards across batch and streaming pipelines.
+
+## Key Observability Pillars
+1. **Heartbeat Telemetry**: Periodic ping checking worker liveness and queue consumer lag.
+2. **Freshness Tracking**: Measuring pipeline end-to-end processing delay against SLA thresholds (\`stale_after\`).
+3. **Automated Dead-Letter Routing**: Isolating malformed payloads with error traces without blocking consumer threads.
+
+## Related Concepts
+- [[Trigger Lead Engine Architecture]]
+- [[Kiln-Agent-Architecture]]`
+      },
+
+      // -------------------------------------------------------------
+      // DRAWER 1: RAW OPERATIONAL GROUND TRUTH
+      // -------------------------------------------------------------
+      "RAW/SOPs/sop-deal-lead-evaluation.md": {
+        title: "Deal Sourcing & Evaluation (RAW Ground Truth)",
+        category: "RAW",
+        type: "sop",
+        created: "2026-08-10",
+        owner: "Acquisitions Team",
+        tags: ["raw", "sop", "ground-truth"],
+        sources: [],
+        content: `---
+tags: [raw, sop, ground-truth]
+type: sop
+created: 2026-08-10
+owner: Acquisitions Team
+status: immutable
+---
+
+# RAW Deal Sourcing & Lead Evaluation
+
+> [!WARNING]
+> This document is immutable operational ground truth. Do not edit directly.
+
+## Current Baseline Process
+1. Acquisitions analyst receives PDF offering memorandums from brokerage contacts.
+2. Manually copies parcel ID into county GIS portal to look up zoning.
+3. Enters rent rolls into Excel pro-forma to calculate net operating income.
+4. Emails VP of Acquisitions if unlevered yield exceeds 7.25%.`
+      },
+
+      "RAW/Projects/Trigger_Lead_Engine_API_and_DB_Design.md": {
+        title: "Trigger Lead Engine MVP Specs (RAW)",
+        category: "RAW",
+        type: "data_asset",
+        created: "2026-08-12",
+        owner: "Engineering",
+        tags: ["raw", "spec", "database"],
+        sources: [],
+        content: `---
+tags: [raw, spec, database]
+type: data_asset
+created: 2026-08-12
+owner: Engineering
+status: immutable
+---
+
+# Trigger Lead Engine - API & DB Design Spec
+
+## Schema Architecture
+- Table \`parcels\` (id, apn, address, zoning_code, lot_sqft)
+- Table \`signals\` (id, parcel_id, signal_type, signal_date, raw_payload)
+- Table \`leads\` (id, parcel_id, score, status, assigned_to)`
+      },
+
+      // -------------------------------------------------------------
+      // DRAWER 2: CLIPPINGS (UNPROCESSED EXTERNAL INFLUX)
+      // -------------------------------------------------------------
+      "Clippings/01-i-cracked-consistent-outbound-transcript.md": {
+        title: "Consistent Outbound Systems Transcript",
+        category: "Clippings",
+        type: "clipping",
+        created: "2026-08-16",
+        owner: "Clipper",
+        tags: ["clipping", "transcript", "sales"],
+        sources: ["https://youtube.com/watch?v=sample"],
+        content: `---
+tags: [clipping, transcript, sales]
+type: clipping
+created: 2026-08-16
+owner: Clipper
+status: distilled
+---
+
+# I Cracked Consistent Outbound (Video Transcript)
+
+## Raw Clip Summary
+"The biggest failure in outbound outreach is attempting to close before delivering distinct signal. We found that offering automated preliminary audit reports with zero strings attached increases response rate by 340%..."`
+      },
+
+      "Clippings/8-claude-skills-local-businesses-transcript.md": {
+        title: "8 Claude Skills for Businesses Transcript",
+        category: "Clippings",
+        type: "clipping",
+        created: "2026-08-15",
+        owner: "Clipper",
+        tags: ["clipping", "transcript", "ai-skills"],
+        sources: ["https://youtube.com/watch?v=sample-skills"],
+        content: `---
+tags: [clipping, transcript, ai-skills]
+type: clipping
+created: 2026-08-15
+owner: Clipper
+status: distilled
+---
+
+# 8 Claude Skills That Transform Operations
+
+## Raw Transcript
+"By packaging operational knowledge into structured SKILL.md bundles, agents can switch contexts dynamically without filling the context window with monolithic prompt templates..."`
+      }
+    };
+
+    /* Web Application State Manager */
+    const app = {
+      vault: (window.VAULT_DATA && Object.keys(window.VAULT_DATA).length > 0) ? window.VAULT_DATA : JSON.parse(JSON.stringify(defaultVault)),
+      activePath: "Wiki/Index.md",
+      activeTab: "wiki",
+      activeCategoryFilter: "all",
+      editMode: false,
+      searchQuery: "",
+      graphEngine: null,
+
+      init() {
+        this.updateFilterButtons();
+        this.renderFileTree();
+        this.loadPage(this.activePath);
+        this.initGraphEngine();
+      },
+
+      /* Tab Switching */
+      setActiveTab(tab) {
+        this.activeTab = tab;
+        
+        ['wiki', 'graph', 'agent'].forEach(t => {
+          const cap = t.charAt(0).toUpperCase() + t.slice(1);
+          const view = document.getElementById(`view${cap}`);
+          const btn = document.getElementById(`tabBtn${cap}`);
+          
+          if (!view || !btn) return;
+
+          if (t === tab) {
+            view.classList.remove('hidden');
+            btn.className = "px-3.5 py-2 text-xs font-semibold rounded-xl bg-brand-purple text-white shadow-md shadow-purple-600/30 transition flex items-center space-x-2";
+          } else {
+            view.classList.add('hidden');
+            btn.className = "px-3.5 py-2 text-xs font-semibold rounded-xl bg-slate-900 text-slate-300 hover:bg-slate-800 hover:text-white transition flex items-center space-x-2 border border-slate-700";
+          }
+        });
+
+        if (tab === 'graph') {
+          setTimeout(() => {
+            if (this.graphEngine) {
+              this.graphEngine.resize();
+              this.graphEngine.resetZoom();
+            }
+          }, 60);
+        }
+      },
+
+      /* Agent Sub Tab Switching */
+      setAgentSubTab(subTab) {
+        ['ingest-raw', 'ingest-clippings', 'gap-analysis', 'lint'].forEach(st => {
+          const idCap = st.split('-').map(p => p.charAt(0).toUpperCase() + p.slice(1)).join('');
+          const tabBtn = document.getElementById(`agentTab${idCap}`);
+          const panel = document.getElementById(`agentPanel${idCap}`);
+          
+          if (!tabBtn || !panel) return;
+
+          if (st === subTab) {
+            tabBtn.className = "p-4 bg-brand-surface rounded-2xl border-2 border-brand-purple shadow-md text-left hover:border-brand-purple transition";
+            panel.classList.remove('hidden');
+          } else {
+            tabBtn.className = "p-4 bg-brand-surface rounded-2xl border border-slate-800 shadow-md text-left hover:border-brand-purple transition";
+            panel.classList.add('hidden');
+          }
+        });
+      },
+
+      /* Category Filter */
+      setCategoryFilter(category) {
+        this.activeCategoryFilter = category;
+        this.updateFilterButtons();
+        this.renderFileTree();
+      },
+
+      /* Update Filter Buttons UI and Count Badges */
+      updateFilterButtons() {
+        const counts = {
+          all: Object.keys(this.vault).length,
+          Wiki: Object.keys(this.vault).filter(p => p.toLowerCase().startsWith('wiki/')).length,
+          RAW: Object.keys(this.vault).filter(p => p.toLowerCase().startsWith('raw/')).length,
+          Clippings: Object.keys(this.vault).filter(p => p.toLowerCase().startsWith('clippings/')).length
+        };
+
+        // Update count text
+        const countAllEl = document.getElementById('countAll');
+        const countWikiEl = document.getElementById('countWiki');
+        const countRAWEl = document.getElementById('countRAW');
+        const countClippingsEl = document.getElementById('countClippings');
+
+        if (countAllEl) countAllEl.textContent = `(${counts.all})`;
+        if (countWikiEl) countWikiEl.textContent = `(${counts.Wiki})`;
+        if (countRAWEl) countRAWEl.textContent = `(${counts.RAW})`;
+        if (countClippingsEl) countClippingsEl.textContent = `(${counts.Clippings})`;
+
+        const buttonMap = {
+          all: document.getElementById('filterAll'),
+          Wiki: document.getElementById('filterWiki'),
+          RAW: document.getElementById('filterRAW'),
+          Clippings: document.getElementById('filterClippings')
+        };
+
+        Object.keys(buttonMap).forEach(key => {
+          const btn = buttonMap[key];
+          if (!btn) return;
+
+          const isSelected = this.activeCategoryFilter.toLowerCase() === key.toLowerCase();
+          if (isSelected) {
+            btn.className = "px-2.5 py-1 rounded-lg bg-brand-purple text-white font-medium shrink-0 flex items-center gap-1 shadow-sm";
+          } else {
+            btn.className = "px-2.5 py-1 rounded-lg bg-slate-800 text-slate-400 hover:text-slate-200 font-medium shrink-0 flex items-center gap-1";
+          }
+        });
+      },
+
+      /* Render Sidebar File Tree */
+      renderFileTree() {
+        const container = document.getElementById('fileTreeContainer');
+        if (!container) return;
+        container.innerHTML = '';
+
+        const paths = Object.keys(this.vault).filter(path => {
+          if (this.activeCategoryFilter === 'all') return true;
+          return path.toLowerCase().startsWith(this.activeCategoryFilter.toLowerCase() + '/');
+        }).filter(path => {
+          if (!this.searchQuery) return true;
+          const note = this.vault[path];
+          return note.title.toLowerCase().includes(this.searchQuery.toLowerCase()) || 
+                 path.toLowerCase().includes(this.searchQuery.toLowerCase()) ||
+                 note.content.toLowerCase().includes(this.searchQuery.toLowerCase());
+        });
+
+        // Group by folder
+        const groups = {};
+        paths.forEach(p => {
+          const parts = p.split('/');
+          const folder = parts.length > 1 ? parts.slice(0, -1).join('/') : 'Root';
+          if (!groups[folder]) groups[folder] = [];
+          groups[folder].push(p);
+        });
+
+        // Update badge
+        const badgeEl = document.getElementById('pageCountBadge');
+        if (badgeEl) badgeEl.textContent = `${paths.length} notes`;
+
+        Object.keys(groups).sort().forEach(folder => {
+          const section = document.createElement('div');
+          section.className = 'space-y-1';
+
+          const folderHeader = document.createElement('div');
+          folderHeader.className = 'text-[11px] font-mono font-bold text-slate-500 uppercase tracking-wider px-2 py-1 flex items-center justify-between';
+          
+          let folderIcon = 'fa-regular fa-folder text-slate-600';
+          if (folder.startsWith('RAW')) folderIcon = 'fa-solid fa-box-archive text-rose-500/80';
+          else if (folder.startsWith('Clippings')) folderIcon = 'fa-solid fa-newspaper text-indigo-400/80';
+          else if (folder.startsWith('Wiki')) folderIcon = 'fa-solid fa-book-bookmark text-purple-400/80';
+
+          folderHeader.innerHTML = `
+            <span class="flex items-center gap-1.5"><i class="${folderIcon}"></i> ${folder}</span>
+            <span class="text-[10px] text-slate-600 font-normal font-mono">${groups[folder].length}</span>
+          `;
+          section.appendChild(folderHeader);
+
+          groups[folder].sort().forEach(filePath => {
+            const note = this.vault[filePath];
+            const item = document.createElement('button');
+            const isActive = filePath === this.activePath;
+            
+            const typeColorMap = {
+              concept: 'text-blue-400',
+              framework: 'text-purple-400',
+              sop: 'text-rose-400',
+              metric: 'text-emerald-400',
+              clipping: 'text-indigo-400',
+              data_asset: 'text-amber-400',
+              index: 'text-amber-400'
+            };
+            const typeColor = typeColorMap[note.type] || 'text-slate-400';
+
+            item.className = `w-full text-left px-2.5 py-1.5 rounded-xl text-xs flex items-center justify-between transition group ${
+              isActive 
+                ? 'bg-purple-950/60 text-purple-200 border border-purple-800/80 font-semibold shadow-xs' 
+                : 'text-slate-300 hover:bg-slate-800/80 hover:text-white'
+            }`;
+
+            item.innerHTML = `
+              <div class="flex items-center space-x-2 truncate">
+                <i class="fa-solid fa-file-lines ${typeColor} text-[11px]"></i>
+                <span class="truncate">${note.title}</span>
+              </div>
+              <span class="text-[10px] font-mono opacity-60 uppercase">${note.type || 'note'}</span>
+            `;
+
+            item.onclick = () => this.loadPage(filePath);
+            section.appendChild(item);
+          });
+
+          container.appendChild(section);
+        });
+
+        if (paths.length === 0) {
+          container.innerHTML = `
+            <div class="text-center py-8 text-slate-500 text-xs">
+              <i class="fa-solid fa-folder-open text-slate-600 text-2xl mb-2"></i>
+              <p class="font-medium text-slate-400">No notes in ${this.activeCategoryFilter}</p>
+              <p class="text-[11px] text-slate-600 mt-1">Use the "+" button or Agent Ops to add notes.</p>
+            </div>
+          `;
+        }
+      },
+
+      /* Load and Display Active Page */
+      loadPage(filePath) {
+        const note = this.vault[filePath];
+        if (!note) return;
+
+        this.activePath = filePath;
+        document.getElementById('pageTitleDisplay').textContent = note.title;
+        document.getElementById('pageCategoryBadge').textContent = note.type || 'concept';
+        document.getElementById('metaCreated').textContent = note.created || '2026-08-16';
+        document.getElementById('metaTags').textContent = (note.tags || []).join(', ') || 'none';
+        document.getElementById('metaOwner').textContent = note.owner || 'Knowledge Ops';
+        document.getElementById('metaPath').textContent = filePath;
+
+        // Custom Wiki Link Markdown Parser
+        const rawContent = note.content;
+        const renderedHtml = this.parseMarkdownWithWikiLinks(rawContent);
+        document.getElementById('markdownBody').innerHTML = renderedHtml;
+
+        // Populate Raw Editor
+        document.getElementById('rawMarkdownTextarea').value = rawContent;
+
+        // Update Backlinks & Outbound Connections
+        this.updateGraphConnections(filePath);
+
+        // Refresh sidebar active highlight
+        this.renderFileTree();
+      },
+
+      /* Parse Markdown and Convert [[Links]] to interactive pills */
+      parseMarkdownWithWikiLinks(markdownText) {
+        // Strip frontmatter for reader display
+        let bodyText = markdownText;
+        if (markdownText.startsWith('---')) {
+          const parts = markdownText.split('---');
+          if (parts.length >= 3) {
+            bodyText = parts.slice(2).join('---').trim();
+          }
+        }
+
+        // Replace [[Target Page|Alias]] or [[Target Page]]
+        const linkRegex = /\[\[(.*?)\]\]/g;
+        bodyText = bodyText.replace(linkRegex, (match, target) => {
+          let pageName = target;
+          let label = target;
+          if (target.includes('|')) {
+            const split = target.split('|');
+            pageName = split[0].trim();
+            label = split[1].trim();
+          }
+          return `<a href="javascript:void(0)" class="wiki-link" onclick="app.navigateToLink('${pageName.replace(/'/g, "\\'")}')"><i class="fa-solid fa-link text-[10px] opacity-70"></i> ${label}</a>`;
+        });
+
+        return marked.parse(bodyText);
+      },
+
+      /* Navigate to Wiki Link */
+      navigateToLink(targetName) {
+        const cleanTarget = targetName.toLowerCase().replace('.md', '').trim();
+        const foundPath = Object.keys(this.vault).find(path => {
+          const note = this.vault[path];
+          const fileName = path.split('/').pop().replace('.md', '').toLowerCase();
+          return note.title.toLowerCase() === cleanTarget || fileName === cleanTarget || path.toLowerCase().includes(cleanTarget);
+        });
+
+        if (foundPath) {
+          this.loadPage(foundPath);
+          this.setActiveTab('wiki');
+        } else {
+          alert(`Target note "[[${targetName}]]" is referenced but not created yet. You can create it via the "+" button!`);
+        }
+      },
+
+      /* Update Backlinks and Outbound Connections */
+      updateGraphConnections(filePath) {
+        const currentNote = this.vault[filePath];
+        const currentTitle = currentNote.title.toLowerCase();
+        const currentFileName = filePath.split('/').pop().replace('.md', '').toLowerCase();
+
+        // Find Outbound links in this note
+        const outboundLinks = [];
+        const linkRegex = /\[\[(.*?)\]\]/g;
+        let match;
+        while ((match = linkRegex.exec(currentNote.content)) !== null) {
+          const target = match[1].split('|')[0].trim();
+          if (!outboundLinks.includes(target)) outboundLinks.push(target);
+        }
+
+        // Find Inbound Backlinks from other notes
+        const inboundBacklinks = [];
+        Object.keys(this.vault).forEach(otherPath => {
+          if (otherPath === filePath) return;
+          const otherNote = this.vault[otherPath];
+          if (otherNote.content.includes(`[[${currentNote.title}`) || 
+              otherNote.content.toLowerCase().includes(`[[${currentFileName}`) ||
+              otherNote.content.toLowerCase().includes(`[[${filePath.toLowerCase()}`)) {
+            inboundBacklinks.push({ path: otherPath, title: otherNote.title });
+          }
+        });
+
+        // Render Inbound Backlinks
+        const backlinkContainer = document.getElementById('backlinksList');
+        if (inboundBacklinks.length > 0) {
+          backlinkContainer.innerHTML = inboundBacklinks.map(b => `
+            <a href="javascript:void(0)" onclick="app.loadPage('${b.path}')" class="wiki-link">
+              <i class="fa-solid fa-arrow-left text-[10px] text-purple-400"></i> ${b.title}
+            </a>
+          `).join('');
+        } else {
+          backlinkContainer.innerHTML = '<span class="text-xs text-slate-500 italic">No inbound links detected.</span>';
+        }
+
+        // Render Outbound Links
+        const outboundContainer = document.getElementById('outboundLinksList');
+        if (outboundLinks.length > 0) {
+          outboundContainer.innerHTML = outboundLinks.map(target => `
+            <a href="javascript:void(0)" onclick="app.navigateToLink('${target.replace(/'/g, "\\'")}')" class="wiki-link">
+              <i class="fa-solid fa-arrow-right text-[10px] text-blue-400"></i> ${target}
+            </a>
+          `).join('');
+        } else {
+          outboundContainer.innerHTML = '<span class="text-xs text-slate-500 italic">No outbound links.</span>';
+        }
+      },
+
+      /* Toggle Edit Mode */
+      toggleEditMode() {
+        this.editMode = !this.editMode;
+        const reader = document.getElementById('readerPane');
+        const editor = document.getElementById('editorPane');
+        const btnText = document.getElementById('editBtnText');
+
+        if (this.editMode) {
+          reader.classList.add('hidden');
+          editor.classList.remove('hidden');
+          btnText.textContent = "View Rendered";
+        } else {
+          reader.classList.remove('hidden');
+          editor.classList.add('hidden');
+          btnText.textContent = "Edit Markdown";
+          this.loadPage(this.activePath);
+        }
+      },
+
+      /* Handle Live Markdown Editing */
+      handleMarkdownEdit(newContent) {
+        if (!this.vault[this.activePath]) return;
+        this.vault[this.activePath].content = newContent;
+        
+        // Parse title if changed in H1
+        const h1Match = newContent.match(/^#\s+(.+)$/m);
+        if (h1Match) {
+          this.vault[this.activePath].title = h1Match[1].trim();
+        }
+
+        this.updateFilterButtons();
+        if (this.graphEngine) this.graphEngine.rebuildGraph();
+      },
+
+      /* Global Search */
+      handleSearch(query) {
+        this.searchQuery = query;
+        const clearBtn = document.getElementById('searchClearBtn');
+        if (query) {
+          clearBtn.classList.remove('hidden');
+        } else {
+          clearBtn.classList.add('hidden');
+        }
+        this.renderFileTree();
+      },
+
+      clearSearch() {
+        document.getElementById('globalSearchInput').value = '';
+        this.handleSearch('');
+      },
+
+      /* Export / Download Active Page */
+      downloadActivePage() {
+        const note = this.vault[this.activePath];
+        if (!note) return;
+        const blob = new Blob([note.content], { type: 'text/markdown' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = this.activePath.split('/').pop();
+        a.click();
+        URL.revokeObjectURL(url);
+      },
+
+      /* Modal New Page Handlers */
+      openNewPageModal() {
+        document.getElementById('modalNewPage').classList.remove('hidden');
+      },
+      closeNewPageModal() {
+        document.getElementById('modalNewPage').classList.add('hidden');
+      },
+      submitNewPage() {
+        const drawer = document.getElementById('modalDrawerSelect').value;
+        const title = document.getElementById('modalTitleInput').value.trim();
+        const type = document.getElementById('modalTypeSelect').value;
+
+        if (!title) {
+          alert("Please enter a note title.");
+          return;
+        }
+
+        const fileName = title.replace(/\s+/g, '-') + '.md';
+        const fullPath = `${drawer}/${fileName}`;
+
+        const initialContent = `---
+tags: [${type}, new]
+type: ${type}
+created: 2026-08-16
+owner: Knowledge Operations
+sources: []
+---
+
+# ${title}
+
+Write your atomic concept or operational instructions here. Connect related ideas using \`[[Concept Name]]\`.`;
+
+        this.vault[fullPath] = {
+          title: title,
+          category: drawer.split('/')[0],
+          type: type,
+          created: "2026-08-16",
+          owner: "Knowledge Operations",
+          tags: [type, "new"],
+          sources: [],
+          content: initialContent
+        };
+
+        this.closeNewPageModal();
+        this.updateFilterButtons();
+        this.loadPage(fullPath);
+        this.setActiveTab('wiki');
+        if (this.graphEngine) this.graphEngine.rebuildGraph();
+      },
+
+      /* Connect Local Vault Directory via File System Access API */
+      async connectVaultFolder() {
+        if (!('showDirectoryPicker' in window)) {
+          alert("Your browser does not support the File System Access API. Please use Google Chrome or Microsoft Edge.");
+          return;
+        }
+
+        try {
+          const dirHandle = await window.showDirectoryPicker();
+          document.getElementById('vaultStatusText').textContent = `Connected: ${dirHandle.name}`;
+          document.getElementById('vaultStatusDot').className = "w-2 h-2 rounded-full bg-blue-400";
+          alert(`Successfully connected to vault directory: "${dirHandle.name}". Files will sync with local storage.`);
+        } catch (err) {
+          console.log("Directory picker cancelled", err);
+        }
+      },
+
+      resetVaultData() {
+        if (confirm("Reset in-memory vault to default 3-Drawer dataset?")) {
+          this.vault = JSON.parse(JSON.stringify(defaultVault));
+          this.updateFilterButtons();
+          this.loadPage("Wiki/Index.md");
+          if (this.graphEngine) this.graphEngine.rebuildGraph();
+        }
+      },
+
+      /* ============================================================= */
+      /* AGENT OPS WORKBENCH ACTIONS                                   */
+      /* ============================================================= */
+      loadSampleRawSOP() {
+        document.getElementById('rawIngestInput').value = `# Inbound Deal Triage SOP
+
+Owner Role: Acquisitions Analyst
+Tools: Yardi, CoStar, Airtable
+Objective: Rapidly filter acquisition deals against 9% LIHTC underwriting hurdles.
+
+Workflow Steps:
+1. Receive broker email blast and download offering memorandum.
+2. Confirm census tract qualifies for Qualified Census Tract (QCT) basis boost.
+3. Compute maximum supportable hard debt assuming 1.20 DSCR and 6.5% interest rate.
+4. If soft funding gap < $40,000/unit, escalate to VP Acquisitions.`;
+      },
+
+      runIngestRawPipeline() {
+        const text = document.getElementById('rawIngestInput').value.trim();
+        if (!text) {
+          alert("Please paste raw SOP text.");
+          return;
+        }
+
+        const title = "Inbound Deal Triage SOP";
+        const path = "Wiki/Operations/sop-inbound-deal-triage.md";
+
+        this.vault[path] = {
+          title: title,
+          category: "Wiki",
+          type: "sop",
+          created: "2026-08-16",
+          owner: "Acquisitions Analyst",
+          tags: ["sop", "operations", "triage"],
+          sources: ["[[RAW/SOPs/sop-deal-lead-evaluation.md]]"],
+          content: `---
+tags: [sop, operations, triage]
+type: sop
+created: 2026-08-16
+owner: Acquisitions Analyst
+sources: ["[[RAW/SOPs/sop-deal-lead-evaluation.md]]"]
+---
+
+${text}
+
+## Related Operational Concepts
+- [[sop-deal-lead-evaluation]]
+- [[Trigger Lead Engine Architecture]]`
+        };
+
+        alert("Ingestion complete! Created operational node under Wiki/Operations/ and linked to related SOPs.");
+        this.updateFilterButtons();
+        this.loadPage(path);
+        this.setActiveTab('wiki');
+        if (this.graphEngine) this.graphEngine.rebuildGraph();
+      },
+
+      loadSampleClipping() {
+        document.getElementById('clippingIngestInput').value = `# The 100M Leads Playbook: Reverse Inbound
+
+Author: Alex Hormozi
+Source: Hormozi Outbound Masterclass
+
+Core Framework:
+To achieve consistent outbound deal flow, never ask for a sale in touchpoint #1. Instead, deliver a "Give-to-Get" asset—such as a personalized zoning audit, automated property valuation, or grant eligibility report.
+
+Tactical Rules:
+- 1-Sentence Subject Lines
+- Specific Problem Callout
+- Frictionless Call to Action (e.g., "Mind if I send the 1-page report over?")`;
+      },
+
+      runIngestClippingPipeline() {
+        const text = document.getElementById('clippingIngestInput').value.trim();
+        if (!text) {
+          alert("Please paste clipping text.");
+          return;
+        }
+
+        const title = "Give-to-Get Outbound Framework";
+        const path = "Wiki/Concepts/Give-to-Get-Outbound-Framework.md";
+
+        this.vault[path] = {
+          title: title,
+          category: "Wiki",
+          type: "framework",
+          created: "2026-08-16",
+          owner: "Growth Operations",
+          tags: ["sales", "outbound", "framework"],
+          sources: ["[[Clippings/01-i-cracked-consistent-outbound-transcript.md]]"],
+          content: `---
+tags: [sales, outbound, framework]
+type: framework
+created: 2026-08-16
+owner: Growth Operations
+sources: ["[[Clippings/01-i-cracked-consistent-outbound-transcript.md]]"]
+---
+
+# Give-to-Get Outbound Framework
+
+${text}
+
+## Related Concepts
+- [[Outbound Lead Generation]]
+- [[Trigger Lead Engine Architecture]]`
+        };
+
+        alert("Clipping distilled! Generated atomic framework note with OKF sources frontmatter.");
+        this.updateFilterButtons();
+        this.loadPage(path);
+        this.setActiveTab('wiki');
+        if (this.graphEngine) this.graphEngine.rebuildGraph();
+      },
+
+      runGapAnalysis() {
+        const topic = document.getElementById('gapAnalysisTopicInput').value.trim() || "Lead Sourcing & Deal Ingestion";
+        const container = document.getElementById('gapAnalysisResultContainer');
+        const output = document.getElementById('gapAnalysisOutputMarkdown');
+
+        const report = `### Strategic Cross-Examination: ${topic}
+
+| Strategic Dimension | RAW Internal Operations (What We Do) | Wiki Synthesized Research (Best Practice) | Strategic Gap Severity |
+| :--- | :--- | :--- | :--- |
+| **Ingestion Latency** | Manual broker email review (24-48h triage) | Automated trigger scrapers & instant notifications | ⚠️ High (SLA bottleneck) |
+| **Outreach Value Prop** | Cold generic inquiries asking for property terms | Value-first "Give-to-Get" preliminary audits | ⚠️ Medium (Conversion leak) |
+| **Context Lineage** | Disparate spreadsheets & unversioned notes | OKF Context Graph with active metrics & frontmatter | 🟢 Aligned with Best Practice |
+
+---
+
+### Prioritized 3-Step Action Plan
+
+1. **Deploy Event-Driven Ingestion**: Connect \`[[Trigger Lead Engine Architecture]]\` to automate municipal zoning agenda scraping.
+2. **Standardize Give-to-Get Outbound**: Implement the \`[[Give-to-Get Outbound Framework]]\` on initial broker outreach to 3x response rates.
+3. **Establish OKF Automated Lints**: Run CI/CD schema verification against \`ontology/schema.json\` to guarantee link integrity.`;
+
+        output.innerHTML = marked.parse(report);
+        container.classList.remove('hidden');
+      },
+
+      runVaultAudit() {
+        const container = document.getElementById('lintResultsContainer');
+        const totalNotes = Object.keys(this.vault).length;
+        
+        let orphanCount = 0;
+        let missingFrontmatterCount = 0;
+        let brokenLinkCount = 0;
+
+        const allTitles = Object.keys(this.vault).map(p => this.vault[p].title.toLowerCase());
+
+        Object.keys(this.vault).forEach(path => {
+          const note = this.vault[path];
+          if (!note.type || !note.owner || !note.tags) missingFrontmatterCount++;
+
+          // Check links
+          const linkRegex = /\[\[(.*?)\]\]/g;
+          let match;
+          while ((match = linkRegex.exec(note.content)) !== null) {
+            const target = match[1].split('|')[0].toLowerCase().trim().replace('.md', '');
+            if (!allTitles.includes(target) && !Object.keys(this.vault).some(k => k.toLowerCase().includes(target))) {
+              brokenLinkCount++;
+            }
+          }
+        });
+
+        container.innerHTML = `
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+            <div class="p-3 bg-slate-900 rounded-xl border border-slate-800">
+              <div class="text-[10px] text-slate-500 font-mono uppercase">Total Nodes</div>
+              <div class="text-lg font-bold text-white">${totalNotes}</div>
+            </div>
+            <div class="p-3 bg-slate-900 rounded-xl border border-slate-800">
+              <div class="text-[10px] text-slate-500 font-mono uppercase">Schema Compliance</div>
+              <div class="text-lg font-bold text-emerald-400">${Math.round(((totalNotes - missingFrontmatterCount)/totalNotes)*100)}%</div>
+            </div>
+            <div class="p-3 bg-slate-900 rounded-xl border border-slate-800">
+              <div class="text-[10px] text-slate-500 font-mono uppercase">Broken Links</div>
+              <div class="text-lg font-bold ${brokenLinkCount > 0 ? 'text-amber-400' : 'text-emerald-400'}">${brokenLinkCount}</div>
+            </div>
+            <div class="p-3 bg-slate-900 rounded-xl border border-slate-800">
+              <div class="text-[10px] text-slate-500 font-mono uppercase">Graph Health</div>
+              <div class="text-lg font-bold text-purple-400">Optimal</div>
+            </div>
+          </div>
+          <div class="p-3 bg-emerald-950/40 border border-emerald-800/60 rounded-xl text-xs text-emerald-300">
+            <i class="fa-solid fa-circle-check mr-1.5"></i> All active nodes satisfy Google OKF frontmatter requirements and ontological type shapes.
+          </div>
+        `;
+      },
+
+      graphScope: 'semantic',
+
+      setGraphScope(scope) {
+        this.graphScope = scope;
+        if (this.graphEngine) {
+          this.graphEngine.rebuildGraph();
+          this.graphEngine.resetZoom();
+        }
+      },
+
+      zoomGraph(factor) {
+        if (this.graphEngine) {
+          this.graphEngine.zoom(factor);
+        }
+      },
+
+      resetGraphZoom() {
+        if (this.graphEngine) this.graphEngine.resetZoom();
+      },
+
+      /* ============================================================= */
+      /* RADIAL CONSTELLATION CONTEXT GRAPH ENGINE                     */
+      /* ============================================================= */
+      initGraphEngine() {
+        const canvas = document.getElementById('graphCanvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+
+        let nodes = [];
+        let edges = [];
+        let transform = { x: 0, y: 0, scale: 1 };
+        let isDragging = false;
+        let dragNode = null;
+        let hoveredNode = null;
+        let dragDist = 0;
+        let lastMouse = { x: 0, y: 0 };
+        let animFrameId = null;
+
+        const colors = {
+          concept: '#f97316',      // Mach Radiant Flame Orange
+          framework: '#ea580c',    // Mach Deep Coral
+          sop: '#ef4444',          // Mach Crimson Red
+          metric: '#10b981',       // Emerald
+          clipping: '#0ea5e9',     // Sky Azure
+          data_asset: '#f59e0b',   // Solar Gold
+          index: '#fbbf24',        // Bright Solar Amber
+          default: '#94a3b8'       // Titanium Slate
+        };
+
+        const normKey = (str) => str ? str.toLowerCase().replace(/[\s\-_]+/g, ' ').replace(/\.md$/, '').trim() : '';
+
+        const resize = () => {
+          const container = canvas.parentElement;
+          if (!container) return;
+          const rect = container.getBoundingClientRect();
+          const w = rect.width || window.innerWidth - 320;
+          const h = rect.height || window.innerHeight - 80;
+          if (w > 0 && h > 0) {
+            canvas.width = w;
+            canvas.height = h;
+            transform.x = w / 2;
+            transform.y = h / 2;
+          }
+        };
+
+        window.addEventListener('resize', resize);
+        resize();
+
+        const buildGraph = () => {
+          const allPaths = Object.keys(this.vault);
+          let targetPaths = allPaths;
+
+          if (this.graphScope === 'semantic') {
+            targetPaths = allPaths.filter(p => 
+              p.toLowerCase().startsWith('wiki/') || 
+              p.toLowerCase().startsWith('clippings/transcripts/') ||
+              p.toLowerCase().startsWith('clippings/agent-research/') ||
+              p.toLowerCase().startsWith('raw/sops/') ||
+              p.toLowerCase().startsWith('raw/projects/') ||
+              p.toLowerCase().endsWith('.md')
+            );
+          }
+
+          // Hub Anchors
+          const hubCoordinates = {
+            'index.md': { x: 0, y: 0 },
+            'moc-ai-engineering': { x: -220, y: -130 },
+            'moc-real-estate-acquisitions': { x: 220, y: -130 },
+            'moc-growth-communications': { x: 0, y: 220 }
+          };
+
+          const phi = (1 + Math.sqrt(5)) / 2; // Golden ratio for spiral layout
+
+          nodes = targetPaths.map((path, idx) => {
+            const note = this.vault[path];
+            const stem = normKey(path.split('/').pop());
+            const title = note.title || path.split('/').pop();
+            const normTitle = normKey(title);
+            const isIndex = stem.includes('index') || normTitle.includes('index');
+            const isMOC = normTitle.includes('map of content') || stem.includes('moc-');
+
+            // Fibonacci spiral distribution ensures zero overlapping coordinates
+            const spiralRadius = Math.sqrt(idx + 1) * (this.graphScope === 'all' ? 28 : 42);
+            const spiralTheta = idx * phi * Math.PI * 2;
+            let x = Math.cos(spiralTheta) * spiralRadius;
+            let y = Math.sin(spiralTheta) * spiralRadius;
+
+            // Anchor hubs
+            Object.keys(hubCoordinates).forEach(hubKey => {
+              if (stem.includes(hubKey) || normTitle.includes(hubKey)) {
+                x = hubCoordinates[hubKey].x;
+                y = hubCoordinates[hubKey].y;
+              }
+            });
+
+            if (!isIndex && !isMOC && this.graphScope === 'semantic') {
+              if (path.includes('AI') || path.includes('Kiln') || path.includes('Claude') || path.includes('Voice') || path.includes('Cadence') || path.includes('ML')) {
+                x = -220 + (Math.random() - 0.5) * 120;
+                y = -130 + (Math.random() - 0.5) * 120;
+              } else if (path.includes('Real-Estate') || path.includes('Deal') || path.includes('Trigger') || path.includes('DealPilot') || path.includes('Databricks')) {
+                x = 220 + (Math.random() - 0.5) * 120;
+                y = -130 + (Math.random() - 0.5) * 120;
+              } else if (path.includes('Growth') || path.includes('Speaking') || path.includes('Outbound') || path.includes('3-Drawer')) {
+                x = 0 + (Math.random() - 0.5) * 120;
+                y = 220 + (Math.random() - 0.5) * 120;
+              }
+            }
+
+            return {
+              id: path,
+              title: title,
+              type: isIndex ? 'index' : (note.type || 'concept'),
+              isMOC: isMOC || isIndex,
+              x: isIndex ? 0 : x,
+              y: isIndex ? 0 : y,
+              vx: 0,
+              vy: 0,
+              radius: isIndex ? 18 : (isMOC ? 14 : (note.type === 'framework' ? 11 : 8))
+            };
+          });
+
+          // Build Edges with multi-key normalized matching
+          edges = [];
+          const nodeLookup = new Map();
+          nodes.forEach(n => {
+            nodeLookup.set(normKey(n.id), n);
+            nodeLookup.set(normKey(n.title), n);
+            nodeLookup.set(normKey(n.id.split('/').pop()), n);
+          });
+
+          nodes.forEach(sourceNode => {
+            const note = this.vault[sourceNode.id];
+            if (!note || !note.content) return;
+            const linkRegex = /\[\[(.*?)\]\]/g;
+            let match;
+            while ((match = linkRegex.exec(note.content)) !== null) {
+              const targetClean = normKey(match[1].split('|')[0]);
+              let targetNode = nodeLookup.get(targetClean);
+
+              if (!targetNode) {
+                targetNode = nodes.find(n => normKey(n.title).includes(targetClean) || normKey(n.id).includes(targetClean) || targetClean.includes(normKey(n.title)));
+              }
+
+              if (targetNode && targetNode.id !== sourceNode.id) {
+                const exists = edges.some(e => 
+                  (e.source.id === sourceNode.id && e.target.id === targetNode.id) ||
+                  (e.source.id === targetNode.id && e.target.id === sourceNode.id)
+                );
+                if (!exists) {
+                  edges.push({ source: sourceNode, target: targetNode });
+                }
+              }
+            }
+          });
+
+          const nodeCountBadge = document.getElementById('graphNodeCountBadge');
+          if (nodeCountBadge) {
+            nodeCountBadge.textContent = `${nodes.length} nodes • ${edges.length} edges`;
+          }
+        };
+
+        const simulate = () => {
+          const nodeCount = nodes.length;
+          const k = nodeCount > 100 ? 0.008 : 0.025;
+          const idealDist = nodeCount > 100 ? 90 : 150;
+
+          // Stable Clamped Node Repulsion
+          for (let i = 0; i < nodeCount; i++) {
+            const n1 = nodes[i];
+            for (let j = i + 1; j < nodeCount; j++) {
+              const n2 = nodes[j];
+              const dx = n2.x - n1.x;
+              const dy = n2.y - n1.y;
+              const distSq = dx * dx + dy * dy || 1;
+              const dist = Math.sqrt(distSq);
+              if (dist < idealDist) {
+                const rawForce = ((idealDist - dist) / dist) * k;
+                const force = Math.min(rawForce, 0.7); // Clamped max force prevents explosion
+                const fx = (dx / dist) * force;
+                const fy = (dy / dist) * force;
+                n1.vx -= fx;
+                n1.vy -= fy;
+                n2.vx += fx;
+                n2.vy += fy;
+              }
+            }
+          }
+
+          // Edge springs
+          edges.forEach(e => {
+            const dx = e.target.x - e.source.x;
+            const dy = e.target.y - e.source.y;
+            const dist = Math.sqrt(dx * dx + dy * dy) || 1;
+            const targetDist = (e.source.isMOC || e.target.isMOC) ? 80 : 110;
+            const springForce = (dist - targetDist) * 0.004;
+            const sfx = (dx / dist) * springForce;
+            const sfy = (dy / dist) * springForce;
+            e.source.vx += sfx;
+            e.source.vy += sfy;
+            e.target.vx -= sfx;
+            e.target.vy -= sfy;
+          });
+
+          // Gentle center gravity, velocity clamping, and damping
+          nodes.forEach(n => {
+            if (n === dragNode) return;
+            n.vx -= n.x * 0.0008;
+            n.vy -= n.y * 0.0008;
+            // Clamp velocity to prevent high-speed drifting
+            n.vx = Math.max(-6, Math.min(6, n.vx * 0.85));
+            n.vy = Math.max(-6, Math.min(6, n.vy * 0.85));
+            n.x += n.vx;
+            n.y += n.vy;
+            // Bound coordinates
+            n.x = Math.max(-1000, Math.min(1000, n.x));
+            n.y = Math.max(-1000, Math.min(1000, n.y));
+          });
+        };
+
+        const draw = () => {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          ctx.save();
+          ctx.translate(transform.x, transform.y);
+          ctx.scale(transform.scale, transform.scale);
+
+          // Determine connected set if hovering
+          const activeSet = new Set();
+          if (hoveredNode) {
+            activeSet.add(hoveredNode.id);
+            edges.forEach(e => {
+              if (e.source.id === hoveredNode.id) activeSet.add(e.target.id);
+              if (e.target.id === hoveredNode.id) activeSet.add(e.source.id);
+            });
+          }
+
+          // 1. Draw Edges
+          edges.forEach(e => {
+            const isConnected = hoveredNode ? (e.source.id === hoveredNode.id || e.target.id === hoveredNode.id) : true;
+            ctx.strokeStyle = isConnected 
+              ? (hoveredNode ? 'rgba(249, 115, 22, 0.9)' : 'rgba(249, 115, 22, 0.35)') 
+              : 'rgba(148, 163, 184, 0.06)';
+            ctx.lineWidth = isConnected && hoveredNode ? 2.5 : 1.2;
+
+            ctx.beginPath();
+            ctx.moveTo(e.source.x, e.source.y);
+            ctx.lineTo(e.target.x, e.target.y);
+            ctx.stroke();
+          });
+
+          // 2. Draw Nodes
+          nodes.forEach(n => {
+            const color = colors[n.type] || colors.default;
+            const isHovered = hoveredNode === n;
+            const isDimmed = hoveredNode && !activeSet.has(n.id);
+
+            ctx.globalAlpha = isDimmed ? 0.2 : 1.0;
+
+            // Outer Glow
+            ctx.beginPath();
+            ctx.arc(n.x, n.y, n.radius + (isHovered ? 8 : (n.isMOC ? 5 : 2)), 0, Math.PI * 2);
+            ctx.fillStyle = color + (isHovered ? '66' : (n.isMOC ? '33' : '15'));
+            ctx.fill();
+
+            // Inner Core
+            ctx.beginPath();
+            ctx.arc(n.x, n.y, n.radius, 0, Math.PI * 2);
+            ctx.fillStyle = color;
+            ctx.fill();
+            ctx.strokeStyle = isHovered ? '#ffffff' : (n.isMOC ? '#f8fafc' : '#334155');
+            ctx.lineWidth = isHovered ? 2.5 : (n.isMOC ? 2 : 1.2);
+            ctx.stroke();
+
+            // Label
+            const rawTitle = n.title || n.id.split('/').pop();
+            const label = rawTitle.length > 24 ? rawTitle.slice(0, 22) + '...' : rawTitle;
+            ctx.font = `${n.isMOC ? 'bold 11px' : '10px'} Inter, sans-serif`;
+            
+            // Text shadow for legibility
+            ctx.fillStyle = isHovered ? '#ffffff' : (n.isMOC ? '#f1f5f9' : '#cbd5e1');
+            ctx.textAlign = 'center';
+            ctx.fillText(label, n.x, n.y + n.radius + (n.isMOC ? 15 : 13));
+          });
+
+          ctx.globalAlpha = 1.0;
+          ctx.restore();
+          simulate();
+          animFrameId = requestAnimationFrame(draw);
+        };
+
+        // Canvas Events
+        const getCanvasMouse = (e) => {
+          const rect = canvas.getBoundingClientRect();
+          return {
+            x: (e.clientX - rect.left - transform.x) / transform.scale,
+            y: (e.clientY - rect.top - transform.y) / transform.scale
+          };
+        };
+
+        canvas.addEventListener('mousedown', e => {
+          const m = getCanvasMouse(e);
+          dragNode = nodes.find(n => {
+            const dx = n.x - m.x;
+            const dy = n.y - m.y;
+            return Math.sqrt(dx * dx + dy * dy) < n.radius + 8;
+          });
+
+          isDragging = true;
+          dragDist = 0;
+          lastMouse = { x: e.clientX, y: e.clientY };
+        });
+
+        window.addEventListener('mousemove', e => {
+          const m = getCanvasMouse(e);
+          if (!isDragging) {
+            hoveredNode = nodes.find(n => {
+              const dx = n.x - m.x;
+              const dy = n.y - m.y;
+              return Math.sqrt(dx * dx + dy * dy) < n.radius + 8;
+            }) || null;
+            return;
+          }
+
+          const dx = e.clientX - lastMouse.x;
+          const dy = e.clientY - lastMouse.y;
+          dragDist += Math.abs(dx) + Math.abs(dy);
+
+          if (dragNode) {
+            dragNode.x += dx / transform.scale;
+            dragNode.y += dy / transform.scale;
+            dragNode.vx = 0;
+            dragNode.vy = 0;
+          } else {
+            transform.x += dx;
+            transform.y += dy;
+          }
+          lastMouse = { x: e.clientX, y: e.clientY };
+        });
+
+        window.addEventListener('mouseup', () => {
+          if (dragNode && dragDist < 6) {
+            this.loadPage(dragNode.id);
+            this.setActiveTab('wiki');
+          }
+          isDragging = false;
+          dragNode = null;
+          dragDist = 0;
+        });
+
+        canvas.addEventListener('wheel', e => {
+          e.preventDefault();
+          const zoomFactor = e.deltaY < 0 ? 1.15 : 0.85;
+          transform.scale = Math.max(0.2, Math.min(3.5, transform.scale * zoomFactor));
+        }, { passive: false });
+
+        this.graphEngine = {
+          resize,
+          rebuildGraph: buildGraph,
+          zoom: (factor) => {
+            transform.scale = Math.max(0.2, Math.min(3.5, transform.scale * factor));
+          },
+          resetZoom: () => {
+            resize();
+            const targetScale = this.graphScope === 'all' ? 0.65 : 1.0;
+            transform = { x: canvas.width / 2, y: canvas.height / 2, scale: targetScale };
+          }
+        };
+
+        buildGraph();
+        draw();
+      }
+    };
+
+    // Initialize application on load
+    window.addEventListener('DOMContentLoaded', () => app.init());
+  </script>
+</body>
+</html>

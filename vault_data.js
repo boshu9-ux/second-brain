@@ -1190,6 +1190,20 @@ window.VAULT_DATA = {
     "sources": [],
     "content": "---\ntags: [raw, binary, asset]\ntype: data_asset\ncreated: 2026-08-16\nowner: Knowledge Operations\n---\n\n# Left Brain Dummy Tables.html\n\n*Binary / Stored Asset: `RAW/Projects/Left Brain Dummy Tables.html`*\n\nFile Size: `13,214 bytes`"
   },
+  "RAW/Projects/mach-ai-logo.svg": {
+    "title": "mach-ai-logo",
+    "category": "RAW",
+    "type": "data_asset",
+    "created": "2026-08-16",
+    "owner": "Knowledge Operations",
+    "tags": [
+      "raw",
+      "binary",
+      "svg"
+    ],
+    "sources": [],
+    "content": "---\ntags: [raw, binary, asset]\ntype: data_asset\ncreated: 2026-08-16\nowner: Knowledge Operations\n---\n\n# mach-ai-logo.svg\n\n*Binary / Stored Asset: `RAW/Projects/mach-ai-logo.svg`*\n\nFile Size: `2,496 bytes`"
+  },
   "RAW/Projects/ManningBookProposal.docx": {
     "title": "ManningBookProposal",
     "category": "RAW",
