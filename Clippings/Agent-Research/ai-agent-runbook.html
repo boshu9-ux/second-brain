@@ -1,0 +1,789 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The AI Agent Field Manual — Onboarding Runbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F4F6F4; --surface:#FFFFFF; --ink:#171A1C; --muted:#5C6670; --faint:#8C949B;
+    --line:#E1E5E3; --line-strong:#CDD3D1;
+    --teal:#0F766E; --teal-tint:#E7F2F0; --teal-deep:#0B5A54;
+    --amber:#B45309; --amber-tint:#FBF1E3;
+    --sans:'IBM Plex Sans',system-ui,sans-serif;
+    --disp:'Space Grotesk',system-ui,sans-serif;
+    --mono:'IBM Plex Mono',ui-monospace,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);
+    font-size:16.5px;line-height:1.65;-webkit-font-smoothing:antialiased;}
+
+  .shell{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:264px 1fr;gap:0;}
+
+  /* ---- sidebar ---- */
+  .rail{position:sticky;top:0;align-self:start;height:100vh;overflow-y:auto;
+    border-right:1px solid var(--line);padding:34px 26px 60px;background:var(--paper);}
+  .brand{font-family:var(--disp);font-weight:700;font-size:19px;line-height:1.15;letter-spacing:-.01em;}
+  .brand small{display:block;font-family:var(--mono);font-weight:400;font-size:10.5px;
+    letter-spacing:.16em;color:var(--teal);margin-top:8px;text-transform:uppercase;}
+  .toc{margin-top:30px;list-style:none;padding:0;}
+  .toc li{margin:1px 0;}
+  .toc a{display:flex;gap:11px;align-items:baseline;text-decoration:none;color:var(--muted);
+    padding:6px 9px;border-radius:7px;font-size:13.5px;line-height:1.3;transition:background .15s,color .15s;}
+  .toc a:hover{background:var(--teal-tint);color:var(--teal-deep);}
+  .toc a.active{background:var(--teal);color:#fff;}
+  .toc a.active .tnum{color:#bfe3de;}
+  .tnum{font-family:var(--mono);font-size:11px;color:var(--faint);flex:0 0 auto;}
+  .toc a.active .tnum{color:#cfeae5;}
+  .toc .grp{font-family:var(--mono);font-size:10px;letter-spacing:.15em;text-transform:uppercase;
+    color:var(--faint);padding:16px 9px 6px;}
+
+  /* ---- content ---- */
+  .main{min-width:0;padding:0 clamp(20px,5vw,72px);}
+  .wrap{max-width:730px;margin:0 auto;padding:56px 0 90px;}
+
+  /* hero */
+  .hero{padding:26px 0 40px;border-bottom:1px solid var(--line);margin-bottom:14px;}
+  .eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--teal);}
+  .hero h1{font-family:var(--disp);font-weight:700;letter-spacing:-.02em;line-height:1.04;
+    font-size:clamp(34px,5.5vw,54px);margin:16px 0 0;}
+  .hero .thesis{font-size:clamp(18px,2.4vw,22px);color:var(--ink);margin:22px 0 0;max-width:34ch;line-height:1.4;}
+  .hero .thesis b{color:var(--teal-deep);font-weight:600;}
+  .hero .meta{font-family:var(--mono);font-size:12.5px;color:var(--muted);margin-top:26px;line-height:1.7;}
+  .hero .meta a{color:var(--teal-deep);}
+
+  .intro{background:var(--surface);border:1px solid var(--line);border-radius:14px;
+    padding:22px 24px;margin:30px 0 8px;font-size:15px;color:var(--muted);}
+  .intro b{color:var(--ink);font-weight:600;}
+  .intro .rowmap{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:14px;font-family:var(--mono);font-size:11.5px;}
+  .intro .rowmap span{background:var(--teal-tint);color:var(--teal-deep);padding:4px 9px;border-radius:6px;}
+
+  /* chapter */
+  .chapter{padding:52px 0 8px;border-top:1px solid var(--line);margin-top:48px;}
+  .chapter:first-of-type{border-top:none;margin-top:18px;}
+  .ch-head{display:flex;align-items:center;gap:12px;}
+  .ch-num{font-family:var(--mono);font-weight:500;font-size:13px;color:#fff;background:var(--teal);
+    padding:3px 9px;border-radius:6px;letter-spacing:.03em;}
+  .ch-tag{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);}
+  .chapter h2{font-family:var(--disp);font-weight:600;letter-spacing:-.015em;line-height:1.1;
+    font-size:clamp(26px,3.6vw,34px);margin:16px 0 0;}
+  .lede{font-size:18px;color:var(--muted);margin:14px 0 0;line-height:1.55;}
+  .chapter p{margin:17px 0 0;}
+  .chapter h3{font-family:var(--disp);font-weight:600;font-size:16px;letter-spacing:.01em;
+    margin:30px 0 0;display:flex;align-items:center;gap:9px;}
+  .chapter h3::before{content:"";width:16px;height:2px;background:var(--teal);display:inline-block;}
+
+  .practice{margin:12px 0 0;padding:0;list-style:none;}
+  .practice li{position:relative;padding:7px 0 7px 26px;border-bottom:1px solid var(--line);font-size:15.5px;}
+  .practice li:last-child{border-bottom:none;}
+  .practice li::before{content:"→";position:absolute;left:2px;top:7px;color:var(--teal);font-weight:600;}
+
+  /* callouts */
+  .callout{margin:24px 0 0;padding:16px 20px;border-radius:12px;font-size:15px;line-height:1.55;}
+  .callout .callout-label{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.15em;
+    text-transform:uppercase;margin-bottom:6px;font-weight:500;}
+  .callout.model{background:var(--teal-tint);border-left:3px solid var(--teal);}
+  .callout.model .callout-label{color:var(--teal-deep);}
+  .callout.watch{background:var(--amber-tint);border-left:3px solid var(--amber);}
+  .callout.watch .callout-label{color:var(--amber);}
+  .callout b{font-weight:600;}
+
+  /* figures */
+  figure{margin:28px 0 0;background:var(--surface);border:1px solid var(--line);border-radius:14px;
+    padding:22px 20px 14px;overflow:hidden;}
+  figure svg{display:block;width:100%;height:auto;}
+  figcaption{font-family:var(--mono);font-size:11.5px;color:var(--muted);margin-top:12px;
+    padding-top:11px;border-top:1px solid var(--line);letter-spacing:.02em;}
+  figcaption b{color:var(--teal-deep);font-weight:500;}
+
+  code{font-family:var(--mono);font-size:.87em;background:#EEF1EF;padding:1px 6px;border-radius:5px;color:var(--teal-deep);}
+
+  /* closing */
+  .closing{border-top:2px solid var(--ink);margin-top:60px;padding-top:44px;}
+  .checklist{list-style:none;padding:0;margin:18px 0 0;counter-reset:ck;}
+  .checklist li{display:flex;gap:14px;align-items:flex-start;padding:13px 0;border-bottom:1px solid var(--line);}
+  .checklist .box{flex:0 0 auto;width:20px;height:20px;border:1.5px solid var(--teal);border-radius:5px;margin-top:2px;}
+  .checklist .ct{font-size:15.5px;}
+  .checklist .ct b{font-family:var(--disp);font-weight:600;}
+  .resources{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px;}
+  .rescard{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;}
+  .rescard .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);}
+  .rescard h4{font-family:var(--disp);font-weight:600;font-size:16px;margin:8px 0 6px;}
+  .rescard p{margin:0;font-size:13.5px;color:var(--muted);}
+  .foot{margin-top:40px;font-family:var(--mono);font-size:11.5px;color:var(--faint);line-height:1.8;}
+
+  .m-contents{display:none;}
+
+  @media (max-width:900px){
+    .shell{grid-template-columns:1fr;}
+    .rail{display:none;}
+    .m-contents{display:block;position:sticky;top:0;z-index:5;background:var(--paper);
+      border-bottom:1px solid var(--line);padding:12px 20px;}
+    .m-contents summary{font-family:var(--disp);font-weight:600;cursor:pointer;list-style:none;
+      display:flex;justify-content:space-between;align-items:center;}
+    .m-contents summary::-webkit-details-marker{display:none}
+    .m-contents summary::after{content:"contents";font-family:var(--mono);font-size:11px;color:var(--teal);}
+    .m-contents .toc{margin-top:14px;columns:2;column-gap:18px;}
+    .m-contents .toc .grp{padding-top:8px;}
+    .resources{grid-template-columns:1fr;}
+    .wrap{padding:30px 0 70px;}
+  }
+</style>
+
+<div class="shell">
+  <aside class="rail">
+    <div class="brand">The AI&nbsp;Agent<br>Field Manual<small>Onboarding Runbook</small></div>
+    <ul class="toc" id="toc">
+      <li class="grp">Foundations</li>
+      <li><a href="#ch01"><span class="tnum">01</span> What an agent actually is</a></li>
+      <li><a href="#ch02"><span class="tnum">02</span> Talking to models</a></li>
+      <li><a href="#ch03"><span class="tnum">03</span> Choosing &amp; routing models</a></li>
+      <li class="grp">Building blocks</li>
+      <li><a href="#ch04"><span class="tnum">04</span> Designing tools</a></li>
+      <li><a href="#ch05"><span class="tnum">05</span> Memory &amp; context</a></li>
+      <li><a href="#ch06"><span class="tnum">06</span> Workflows</a></li>
+      <li><a href="#ch07"><span class="tnum">07</span> Retrieval &amp; RAG</a></li>
+      <li class="grp">Scaling up</li>
+      <li><a href="#ch08"><span class="tnum">08</span> Multi-agent systems</a></li>
+      <li><a href="#ch09"><span class="tnum">09</span> MCP &amp; integrations</a></li>
+      <li class="grp">Production</li>
+      <li><a href="#ch10"><span class="tnum">10</span> Guardrails &amp; security</a></li>
+      <li><a href="#ch11"><span class="tnum">11</span> Observability &amp; evals</a></li>
+      <li><a href="#ch12"><span class="tnum">12</span> Shipping it</a></li>
+      <li class="grp">Wrap-up</li>
+      <li><a href="#checklist"><span class="tnum">✓</span> Week-one checklist</a></li>
+    </ul>
+  </aside>
+
+  <div class="main">
+    <details class="m-contents"><summary>The AI Agent Field Manual</summary>
+      <ul class="toc">
+        <li class="grp">Foundations</li>
+        <li><a href="#ch01"><span class="tnum">01</span> What an agent is</a></li>
+        <li><a href="#ch02"><span class="tnum">02</span> Talking to models</a></li>
+        <li><a href="#ch03"><span class="tnum">03</span> Routing models</a></li>
+        <li class="grp">Building blocks</li>
+        <li><a href="#ch04"><span class="tnum">04</span> Designing tools</a></li>
+        <li><a href="#ch05"><span class="tnum">05</span> Memory</a></li>
+        <li><a href="#ch06"><span class="tnum">06</span> Workflows</a></li>
+        <li><a href="#ch07"><span class="tnum">07</span> RAG</a></li>
+        <li class="grp">Scaling</li>
+        <li><a href="#ch08"><span class="tnum">08</span> Multi-agent</a></li>
+        <li><a href="#ch09"><span class="tnum">09</span> MCP</a></li>
+        <li class="grp">Production</li>
+        <li><a href="#ch10"><span class="tnum">10</span> Security</a></li>
+        <li><a href="#ch11"><span class="tnum">11</span> Evals</a></li>
+        <li><a href="#ch12"><span class="tnum">12</span> Shipping</a></li>
+        <li><a href="#checklist"><span class="tnum">✓</span> Checklist</a></li>
+      </ul>
+    </details>
+
+    <div class="wrap">
+      <header class="hero">
+        <div class="eyebrow">Onboarding Runbook · v1</div>
+        <h1>Building AI Agents</h1>
+        <p class="thesis">An agent is <b>tools called in a loop</b>. Everything else in this manual is the engineering that makes that loop reliable, affordable, and safe.</p>
+        <p class="meta">FOR: engineers in their first weeks on an agent team<br>
+        READ TIME: ~35 min · one sitting<br>
+        BASED ON: <i>Principles of Building AI Agents</i>, S. Bhagwat (Mastra)</p>
+      </header>
+
+      <div class="intro">
+        <b>How to use this.</b> Twelve short chapters, in order. Each one gives you a <b>mental model</b>, a <b>diagram</b> of how it works, a few <b>in-practice</b> rules, and a <b>watch-out</b> for the mistake everyone makes first. You don't need to memorize anything — just build the map. Skim it today; come back to individual chapters when you actually hit them.
+        <div class="rowmap"><span>foundations</span><span>building blocks</span><span>scaling up</span><span>production</span></div>
+      </div>
+
+      <section class="chapter" id="ch01">
+        <div class="ch-head"><span class="ch-num">CH-01</span><span class="ch-tag">Foundations</span></div>
+        <h2>What an agent actually is</h2>
+        <p class="lede">Strip away the branding and an agent is simple: a model that calls tools in a loop until it reaches a goal. Internalize that and everything downstream reads like engineering, not magic.</p>
+        <p>Each turn, the model looks at where things stand, decides on an action, calls a tool, and reads the result back into its context. If the goal isn't met, it goes around again. The loop is the whole thing.</p>
+        <div class="callout model"><span class="callout-label">Mental model</span>It's a <b>for-loop with a language model in the condition</b>. The model decides whether to keep going and what to do next; the tools are how it touches the world.</div>
+
+        <figure>
+          <svg viewBox="0 0 720 400" xmlns="http://www.w3.org/2000/svg" font-family="'IBM Plex Sans',sans-serif">
+            <defs>
+              <marker id="a1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0F766E"/></marker>
+              <marker id="a1g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#B45309"/></marker>
+            </defs>
+            <!-- nodes -->
+            <rect x="166" y="91" width="168" height="58" rx="12" fill="#E7F2F0" stroke="#0F766E" stroke-width="1.8"/>
+            <text x="250" y="116" text-anchor="middle" font-size="15" font-weight="600" fill="#171A1C">Model reasons</text>
+            <text x="250" y="135" text-anchor="middle" font-size="12" fill="#5C6670">what to do next</text>
+            <rect x="276" y="291" width="168" height="58" rx="12" fill="#E7F2F0" stroke="#0F766E" stroke-width="1.8"/>
+            <text x="360" y="316" text-anchor="middle" font-size="15" font-weight="600" fill="#171A1C">Calls a tool</text>
+            <text x="360" y="335" text-anchor="middle" font-size="12" fill="#5C6670">search · API · code</text>
+            <rect x="56" y="291" width="168" height="58" rx="12" fill="#E7F2F0" stroke="#0F766E" stroke-width="1.8"/>
+            <text x="140" y="316" text-anchor="middle" font-size="15" font-weight="600" fill="#171A1C">Reads result</text>
+            <text x="140" y="335" text-anchor="middle" font-size="12" fill="#5C6670">back into context</text>
+            <!-- arrows -->
+            <path d="M322 149 C 420 200 430 250 402 289" fill="none" stroke="#0F766E" stroke-width="2.4" marker-end="url(#a1)"/>
+            <path d="M274 322 C 250 366 250 366 226 322" fill="none" stroke="#0F766E" stroke-width="2.4" marker-end="url(#a1)"/>
+            <path d="M150 289 C 118 250 128 200 200 150" fill="none" stroke="#0F766E" stroke-width="2.4" marker-end="url(#a1)"/>
+            <text x="250" y="232" text-anchor="middle" font-size="12.5" font-style="italic" fill="#8C949B">not done → loop</text>
+            <!-- exit -->
+            <path d="M334 112 C 402 82 440 84 466 106" fill="none" stroke="#B45309" stroke-width="2.4" marker-end="url(#a1g)"/>
+            <text x="404" y="78" text-anchor="middle" font-size="12" font-style="italic" fill="#B45309">goal met</text>
+            <rect x="470" y="92" width="210" height="56" rx="28" fill="#FBF1E3" stroke="#B45309" stroke-width="1.8"/>
+            <text x="575" y="116" text-anchor="middle" font-size="15" font-weight="600" fill="#B45309">Return answer</text>
+            <text x="575" y="135" text-anchor="middle" font-size="12" fill="#B45309">stop the loop</text>
+          </svg>
+          <figcaption><b>FIG 1.1</b> — The agent loop. Reason, act, observe, repeat — exit when the goal is reached.</figcaption>
+        </figure>
+
+        <p>How much you let the loop decide is a dial, not a switch. Match it to the job.</p>
+        <figure>
+          <svg viewBox="0 0 720 250" xmlns="http://www.w3.org/2000/svg" font-family="'IBM Plex Sans',sans-serif">
+            <defs><linearGradient id="sp" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#CDE5E1"/><stop offset="1" stop-color="#0B5A54"/></linearGradient>
+            <marker id="sph" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0B5A54"/></marker></defs>
+            <rect x="10" y="16" width="640" height="12" rx="6" fill="url(#sp)"/>
+            <line x1="10" y1="22" x2="674" y2="22" stroke="#0B5A54" stroke-width="2" marker-end="url(#sph)"/>
+            <text x="700" y="26" text-anchor="end" font-family="'IBM Plex Mono',monospace" font-size="10.5" fill="#0B5A54">more autonomy →</text>
+            <!-- cards -->
+            <rect x="10" y="56" width="205" height="170" rx="12" fill="#fff" stroke="#E1E5E3"/>
+            <rect x="10" y="56" width="205" height="34" rx="12" fill="#E7F2F0"/><rect x="10" y="74" width="205" height="16" fill="#E7F2F0"/>
+            <text x="26" y="79" font-family="'IBM Plex Mono',monospace" font-size="12" font-weight="500" fill="#0B5A54">LOW</text>
+            <text x="26" y="122" font-size="15" font-weight="600" fill="#171A1C">Binary choice</text>
+            <text x="26" y="150" font-size="13" fill="#5C6670">A single yes/no,</text>
+            <text x="26" y="169" font-size="13" fill="#5C6670">route-A-or-B</text>
+            <text x="26" y="188" font-size="13" fill="#5C6670">decision.</text>
+            <rect x="227" y="56" width="205" height="170" rx="12" fill="#fff" stroke="#E1E5E3"/>
+            <rect x="227" y="56" width="205" height="34" rx="12" fill="#CFE7E2"/><rect x="227" y="74" width="205" height="16" fill="#CFE7E2"/>
+            <text x="243" y="79" font-family="'IBM Plex Mono',monospace" font-size="12" font-weight="500" fill="#0B5A54">MEDIUM</text>
+            <text x="243" y="122" font-size="15" font-weight="600" fill="#171A1C">Holds memory</text>
+            <text x="243" y="150" font-size="13" fill="#5C6670">Calls tools, hits</text>
+            <text x="243" y="169" font-size="13" fill="#5C6670">failures, and</text>
+            <text x="243" y="188" font-size="13" fill="#5C6670">retries.</text>
+            <rect x="444" y="56" width="206" height="170" rx="12" fill="#fff" stroke="#E1E5E3"/>
+            <rect x="444" y="56" width="206" height="34" rx="12" fill="#0F766E"/><rect x="444" y="74" width="206" height="16" fill="#0F766E"/>
+            <text x="460" y="79" font-family="'IBM Plex Mono',monospace" font-size="12" font-weight="500" fill="#fff">HIGH</text>
+            <text x="460" y="122" font-size="15" font-weight="600" fill="#171A1C">Plans &amp; delegates</text>
+            <text x="460" y="150" font-size="13" fill="#5C6670">Decomposes goals,</text>
+            <text x="460" y="169" font-size="13" fill="#5C6670">runs sub-agents,</text>
+            <text x="460" y="188" font-size="13" fill="#5C6670">self-corrects.</text>
+          </svg>
+          <figcaption><b>FIG 1.2</b> — Autonomy is a spectrum. Start with the least that does the job.</figcaption>
+        </figure>
+
+        <h3>In practice</h3>
+        <ul class="practice">
+          <li>Prototype at the <b>lowest autonomy</b> that works; add planning and sub-agents only when the task genuinely needs them.</li>
+          <li>A one-tool loop is a real agent. Ship that first, then grow it.</li>
+        </ul>
+        <div class="callout watch"><span class="callout-label">Watch out</span>A single model call is cheap; an <b>agent is not</b>. Every loop stacks tokens — tool results, memory, history. Cost and context management aren't launch-day problems, they're week-two problems. Assume they're coming.</div>
+      </section>
+
+      <section class="chapter" id="ch02">
+        <div class="ch-head"><span class="ch-num">CH-02</span><span class="ch-tag">Foundations</span></div>
+        <h2>Talking to models</h2>
+        <p class="lede">A model's behavior is mostly a function of what you put in front of it. Prompting isn't decoration — it's the primary control surface.</p>
+        <p>Two inputs do most of the work. The <b>system prompt</b> sets durable character and rules; the <b>user prompt</b> carries the specific request. Between them, <b>examples</b> steer behavior far more than adjectives do: zero-shot is "just ask," few-shot is "ask, and show a few worked samples." More examples usually means more accuracy — at the cost of more tokens.</p>
+        <div class="callout model"><span class="callout-label">Mental model</span>The system prompt is a <b>job description</b>. Few-shot examples are <b>showing a new hire a few finished samples</b> before handing them the task. You'd do both for a person; do both for the model.</div>
+
+        <figure>
+          <svg viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg" font-family="'IBM Plex Sans',sans-serif">
+            <defs><marker id="a2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0F766E"/></marker></defs>
+            <!-- stacked inputs -->
+            <rect x="14" y="40" width="300" height="52" rx="10" fill="#fff" stroke="#CDD3D1"/>
+            <text x="30" y="66" font-size="14" font-weight="600" fill="#171A1C">System prompt</text>
+            <text x="30" y="83" font-size="12" fill="#5C6670">persona · rules · format</text>
+            <rect x="14" y="104" width="300" height="70" rx="10" fill="#E7F2F0" stroke="#0F766E"/>
+            <text x="30" y="130" font-size="14" font-weight="600" fill="#171A1C">Examples + knowledge</text>
+            <text x="30" y="148" font-size="12" fill="#5C6670">few-shot samples, reference docs</text>
+            <rect x="196" y="112" width="106" height="20" rx="10" fill="#0F766E"/>
+            <text x="249" y="126" text-anchor="middle" font-family="'IBM Plex Mono',monospace" font-size="10.5" fill="#fff">CACHED</text>
+            <rect x="14" y="186" width="300" height="52" rx="10" fill="#fff" stroke="#CDD3D1"/>
+            <text x="30" y="212" font-size="14" font-weight="600" fill="#171A1C">User query</text>
+            <text x="30" y="229" font-size="12" fill="#5C6670">the fresh request, this turn</text>
+            <!-- arrows to model -->
+            <path d="M314 66 C 380 66 400 128 452 140" fill="none" stroke="#0F766E" stroke-width="2" marker-end="url(#a2)"/>
+            <path d="M314 139 L 452 145" fill="none" stroke="#0F766E" stroke-width="2" marker-end="url(#a2)"/>
+            <path d="M314 212 C 380 212 400 152 452 148" fill="none" stroke="#0F766E" stroke-width="2" marker-end="url(#a2)"/>
+            <rect x="456" y="104" width="150" height="72" rx="12" fill="#171A1C"/>
+            <text x="531" y="146" text-anchor="middle" font-size="16" font-weight="600" fill="#fff">Model</text>
+            <path d="M606 140 L 648 140" fill="none" stroke="#0F766E" stroke-width="2" marker-end="url(#a2)"/>
+            <text x="655" y="136" font-size="12" fill="#5C6670">out</text>
+            <text x="14" y="272" font-family="'IBM Plex Mono',monospace" font-size="11" fill="#8C949B">the static blocks rarely change — cache them once, reuse them cheaply every call</text>
+          </svg>
+          <figcaption><b>FIG 2.1</b> — Anatomy of a prompt. Cache the static prefix; only the user query is new each turn.</figcaption>
+        </figure>
+
+        <h3>In practice</h3>
+        <ul class="practice">
+          <li>Climb the ladder only as needed: <b>zero-shot → few-shot</b>. Add examples when accuracy matters more than latency.</li>
+          <li><b>Cache the static prefix</b> (system prompt, examples, knowledge). It's standard now for both cost and speed — and it composes with everything later.</li>
+          <li>Structure helps the model follow you. Different models have preferences — <code>Claude</code> leans on XML tags; others read Markdown well.</li>
+          <li>Stuck on a starting prompt? Have a model <b>draft its own</b> from a one-line description, then edit.</li>
+        </ul>
+        <div class="callout watch"><span class="callout-label">Watch out</span>Two relics to drop: <b>ALL-CAPS shouting</b> (a leftover from older models) and stuffing your examples into the <b>user turn</b>. Put the stable stuff in the cached prefix instead.</div>
+      </section>
+
+      <section class="chapter" id="ch03">
+        <div class="ch-head"><span class="ch-num">CH-03</span><span class="ch-tag">Foundations</span></div>
+        <h2>Choosing &amp; routing models</h2>
+        <p class="lede">You'll try many models and mix them in one app. Two habits make that painless: routing and structured outputs.</p>
+        <p><b>Model routing</b> is a thin abstraction so swapping providers is a one-line change, not surgery on an SDK. <b>Structured outputs</b> make a model return typed JSON against a schema instead of prose — essential when the output feeds code. They compose beautifully: extraction and classification need less reasoning, so route those to smaller, cheaper, faster models and keep the frontier ones for open-ended work.</p>
+        <div class="callout model"><span class="callout-label">Mental model</span>A router is a <b>dispatcher</b>: it sends each job to the right-sized worker. You don't put your best engineer on data entry.</div>
+
+        <figure>
+          <svg viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg" font-family="'IBM Plex Sans',sans-serif">
+            <defs><marker id="a3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0F766E"/></marker></defs>
+            <rect x="14" y="118" width="130" height="60" rx="10" fill="#fff" stroke="#CDD3D1"/>
+            <text x="79" y="145" text-anchor="middle" font-size="14" font-weight="600" fill="#171A1C">Incoming</text>
+            <text x="79" y="164" text-anchor="middle" font-size="14" font-weight="600" fill="#171A1C">task</text>
+            <path d="M144 148 L 190 148" fill="none" stroke="#0F766E" stroke-width="2.2" marker-end="url(#a3)"/>
+            <rect x="192" y="113" width="120" height="70" rx="10" fill="#0F766E"/>
+            <text x="252" y="145" text-anchor="middle" font-size="15" font-weight="600" fill="#fff">Router</text>
+            <text x="252" y="164" text-anchor="middle" font-size="11.5" fill="#CFE7E2">pick by need</text>
+            <!-- lanes -->
+            <path d="M312 135 C 360 100 372 70 400 66" fill="none" stroke="#0F766E" stroke-width="2.2" marker-end="url(#a3)"/>
+            <path d="M312 161 C 360 196 372 226 400 230" fill="none" stroke="#0F766E" stroke-width="2.2" marker-end="url(#a3)"/>
+            <rect x="404" y="36" width="300" height="66" rx="10" fill="#E7F2F0" stroke="#0F766E"/>
+            <text x="420" y="62" font-size="14" font-weight="600" fill="#171A1C">Small / fast model</text>
+            <text x="420" y="82" font-size="12.5" fill="#5C6670">extraction · tagging · structured JSON</text>
+            <rect x="586" y="44" width="104" height="20" rx="10" fill="#0F766E"/>
+            <text x="638" y="58" text-anchor="middle" font-family="'IBM Plex Mono',monospace" font-size="10" fill="#fff">{ } schema</text>
+            <rect x="404" y="196" width="300" height="66" rx="10" fill="#fff" stroke="#CDD3D1"/>
+            <text x="420" y="222" font-size="14" font-weight="600" fill="#171A1C">Frontier model</text>
+            <text x="420" y="242" font-size="12.5" fill="#5C6670">planning · hard, open-ended reasoning</text>
+          </svg>
+          <figcaption><b>FIG 3.1</b> — Route by difficulty. Cheap models handle schema-bound extraction; frontier models handle reasoning.</figcaption>
+        </figure>
+
+        <h3>In practice</h3>
+        <ul class="practice">
+          <li>Hide the provider behind <b>one interface</b> from day one, so swapping is trivial.</li>
+          <li>When output feeds code, <b>demand JSON via a schema</b> rather than parsing prose.</li>
+          <li>Send high-volume, low-reasoning tasks to the <b>cheapest model that passes your evals</b>.</li>
+        </ul>
+        <div class="callout watch"><span class="callout-label">Watch out</span>Don't reach for the biggest model by reflex. It's slower and pricier, and for structured extraction it rarely wins. Let evals — not vibes — pick the tier.</div>
+      </section>
+
+      <section class="chapter" id="ch04">
+        <div class="ch-head"><span class="ch-num">CH-04</span><span class="ch-tag">Building blocks</span></div>
+        <h2>Designing tools</h2>
+        <p class="lede">This is the chapter to reread. Tools are how the agent acts, and designing them well is less a coding problem than a management one.</p>
+        <p>The instinct is to dump all your data into the context window and hope the model figures it out. It won't reason well over an undifferentiated pile. Instead, ask: <i>if a competent human analyst were doing this, what queries would they run?</i> Then turn each of those operations into a named tool. Give the agent an analyst's toolkit and it starts reasoning like one.</p>
+        <div class="callout model"><span class="callout-label">Mental model</span>You're <b>onboarding a new hire</b>. You don't hand them a data lake — you hand them a short list of named operations and tell them what each is for and when to use it.</div>
+
+        <figure>
+          <svg viewBox="0 0 720 290" xmlns="http://www.w3.org/2000/svg" font-family="'IBM Plex Sans',sans-serif">
+            <defs><marker id="a4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0F766E"/></marker></defs>
+            <rect x="14" y="44" width="288" height="224" rx="12" fill="#fff" stroke="#CDD3D1"/>
+            <rect x="14" y="44" width="288" height="34" rx="12" fill="#F0F2F1"/><rect x="14" y="62" width="288" height="16" fill="#F0F2F1"/>
+            <text x="30" y="67" font-family="'IBM Plex Mono',monospace" font-size="11" letter-spacing="1" fill="#5C6670">OPERATIONS AN ANALYST RUNS</text>
+            <text x="30" y="122" font-size="14.5" fill="#171A1C">— filter books by genre</text>
+            <text x="30" y="170" font-size="14.5" fill="#171A1C">— recommend by author</text>
+            <text x="30" y="218" font-size="14.5" fill="#171A1C">— group by reader type</text>
+            <path d="M310 116 L 414 116" stroke="#0F766E" stroke-width="2" marker-end="url(#a4)"/>
+            <path d="M310 164 L 414 164" stroke="#0F766E" stroke-width="2" marker-end="url(#a4)"/>
+            <path d="M310 212 L 414 212" stroke="#0F766E" stroke-width="2" marker-end="url(#a4)"/>
+            <rect x="418" y="44" width="288" height="224" rx="12" fill="#fff" stroke="#0F766E"/>
+            <rect x="418" y="44" width="288" height="34" rx="12" fill="#0F766E"/><rect x="418" y="62" width="288" height="16" fill="#0F766E"/>
+            <text x="434" y="67" font-family="'IBM Plex Mono',monospace" font-size="11" letter-spacing="1" fill="#fff">TOOLS YOU BUILD</text>
+            <text x="434" y="122" font-family="'IBM Plex Mono',monospace" font-size="14" fill="#0B5A54">booksByGenre()</text>
+            <text x="434" y="170" font-family="'IBM Plex Mono',monospace" font-size="14" fill="#0B5A54">recsByAuthor()</text>
+            <text x="434" y="218" font-family="'IBM Plex Mono',monospace" font-size="14" fill="#0B5A54">byReaderType()</text>
+          </svg>
+          <figcaption><b>FIG 4.1</b> — Tool design is decomposition. Every query a human would run becomes one clean tool.</figcaption>
+        </figure>
+
+        <h3>In practice</h3>
+        <ul class="practice">
+          <li>Write the tool list <b>before you write code</b> — even on a napkin. Listing forces you to think in operations.</li>
+          <li>Describe each tool by <b>what it does and when to call it</b>, like onboarding docs.</li>
+          <li><b>One clear job per tool</b>, with typed inputs and outputs and a name that matches its function.</li>
+        </ul>
+        <div class="callout watch"><span class="callout-label">Watch out</span>When an agent seems "dumb," the culprit is usually a <b>vague tool description</b>, not the model. Its competence is a direct function of how clearly you communicated intent.</div>
+      </section>
+
+      <section class="chapter" id="ch05">
+        <div class="ch-head"><span class="ch-num">CH-05</span><span class="ch-tag">Building blocks</span></div>
+        <h2>Memory &amp; context</h2>
+        <p class="lede">Memory isn't a hard drive you fill — it's a working set you curate. The goal is a lean, relevant context window, not a complete one.</p>
+        <p>Three kinds show up. <b>Working memory</b> holds durable facts about the user. <b>Semantic recall</b> uses vector search to pull relevant past snippets. And <b>observational memory</b> compresses whole sessions into short, readable notes. A background <b>observer</b> does the compression; a <b>reflector</b> garbage-collects when observations pile up. Underneath it all: text is the universal interface — plain formatted notes usually beat elaborate structured objects.</p>
+        <div class="callout model"><span class="callout-label">Mental model</span>Your brain doesn't store every pixel of a busy street. It stores <b>"a blue SUV ran the red light."</b> Compress sessions the same way.</div>
+
+        <figure>
+          <svg viewBox="0 0 720 320" xmlns="http://www.w3.org/2000/svg" font-family="'IBM Plex Sans',sans-serif">
+            <defs><marker id="a5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0F766E"/></marker></defs>
+            <text x="365" y="20" text-anchor="middle" font-family="'IBM Plex Mono',monospace" font-size="11" letter-spacing="1.5" fill="#5C6670">CONTEXT WINDOW</text>
+            <rect x="250" y="30" width="230" height="270" rx="14" fill="#F7F8F7" stroke="#CDD3D1"/>
+            <rect x="262" y="44" width="206" height="110" rx="10" fill="#E7F2F0" stroke="#0F766E"/>
+            <text x="365" y="88" text-anchor="middle" font-size="15" font-weight="600" fill="#171A1C">Observations</text>
+            <text x="365" y="108" text-anchor="middle" font-size="12" fill="#5C6670">compressed · ~30k</text>
+            <rect x="262" y="166" width="206" height="122" rx="10" fill="#fff" stroke="#CDD3D1"/>
+            <text x="365" y="212" text-anchor="middle" font-size="15" font-weight="600" fill="#171A1C">Raw messages</text>
+            <text x="365" y="232" text-anchor="middle" font-size="12" fill="#5C6670">not yet compressed · ~40k</text>
+            <!-- observer -->
+            <rect x="30" y="182" width="158" height="60" rx="10" fill="#171A1C"/>
+            <text x="109" y="208" text-anchor="middle" font-size="13.5" font-weight="600" fill="#fff">Observer</text>
+            <text x="109" y="226" text-anchor="middle" font-size="11.5" fill="#B9C2C0">compresses</text>
+            <path d="M262 226 L 190 216" stroke="#0F766E" stroke-width="2" marker-end="url(#a5)"/>
+            <path d="M112 182 C 130 120 200 104 260 100" fill="none" stroke="#0F766E" stroke-width="2" marker-end="url(#a5)"/>
+            <text x="150" y="150" font-size="11" font-style="italic" fill="#8C949B">on overflow</text>
+            <!-- reflector -->
+            <rect x="532" y="44" width="158" height="60" rx="10" fill="#171A1C"/>
+            <text x="611" y="70" text-anchor="middle" font-size="13.5" font-weight="600" fill="#fff">Reflector</text>
+            <text x="611" y="88" text-anchor="middle" font-size="11.5" fill="#B9C2C0">prunes</text>
+            <path d="M468 88 L 528 78" stroke="#0F766E" stroke-width="2" marker-end="url(#a5)"/>
+            <!-- new messages -->
+            <path d="M365 314 L 365 292" stroke="#0F766E" stroke-width="2" marker-end="url(#a5)"/>
+            <text x="378" y="310" font-size="11.5" fill="#5C6670">new messages arrive</text>
+          </svg>
+          <figcaption><b>FIG 5.1</b> — Observational memory. Two blocks; the observer compresses raw into notes, the reflector trims.</figcaption>
+        </figure>
+
+        <h3>In practice</h3>
+        <ul class="practice">
+          <li>Prefer <b>text observations</b> over raw transcripts — they're smaller and the model reads them better.</li>
+          <li>Prune on purpose: <b>memory processors</b> can drop verbose tool calls or cap tokens before they hit context.</li>
+          <li><b>Cache the static prefix</b>; it pairs naturally with observational memory.</li>
+        </ul>
+        <div class="callout watch"><span class="callout-label">Watch out</span>A bigger context window is not the fix. More context often means <b>worse recall and higher cost</b>. Sometimes the right move is to prune, not expand.</div>
+      </section>
+
+      <section class="chapter" id="ch06">
+        <div class="ch-head"><span class="ch-num">CH-06</span><span class="ch-tag">Building blocks</span></div>
+        <h2>Workflows</h2>
+        <p class="lede">Sometimes full autonomy is too much freedom. When you know the path, encode it. Workflows are the deterministic scaffolding around fuzzy reasoning.</p>
+        <p>Graph workflows give you explicit <b>branching</b> (run steps in parallel), <b>chaining</b> (feed one step into the next), <b>merging</b> (recombine results), and <b>conditions</b> (route on a result). The payoff is traceability: you can see exactly what ran and where it failed. And they're not rivals to agents — the best systems put agents' open-ended reasoning <i>inside</i> workflow rails.</p>
+        <div class="callout model"><span class="callout-label">Mental model</span>The workflow is the <b>recipe</b>; the agent is the <b>cook</b> improvising within a step. Structure where you can, judgment where you must.</div>
+
+        <figure>
+          <svg viewBox="0 0 720 280" xmlns="http://www.w3.org/2000/svg" font-family="'IBM Plex Sans',sans-serif">
+            <defs><marker id="a6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0F766E"/></marker></defs>
+            <rect x="10" y="120" width="92" height="52" rx="10" fill="#171A1C"/>
+            <text x="56" y="151" text-anchor="middle" font-size="14" font-weight="600" fill="#fff">Start</text>
+            <path d="M102 138 C 122 90 128 70 146 66" stroke="#0F766E" stroke-width="2" fill="none" marker-end="url(#a6)"/>
+            <path d="M102 146 L 146 147" stroke="#0F766E" stroke-width="2" fill="none" marker-end="url(#a6)"/>
+            <path d="M102 154 C 122 200 128 224 146 228" stroke="#0F766E" stroke-width="2" fill="none" marker-end="url(#a6)"/>
+            <text x="120" y="34" font-family="'IBM Plex Mono',monospace" font-size="10" fill="#8C949B">branch</text>
+            <rect x="150" y="44" width="130" height="44" rx="9" fill="#E7F2F0" stroke="#0F766E"/><text x="215" y="71" text-anchor="middle" font-size="13.5" fill="#171A1C">Step A</text>
+            <rect x="150" y="125" width="130" height="44" rx="9" fill="#E7F2F0" stroke="#0F766E"/><text x="215" y="152" text-anchor="middle" font-size="13.5" fill="#171A1C">Step B</text>
+            <rect x="150" y="206" width="130" height="44" rx="9" fill="#E7F2F0" stroke="#0F766E"/><text x="215" y="233" text-anchor="middle" font-size="13.5" fill="#171A1C">Step C</text>
+            <path d="M280 66 C 300 110 306 124 322 138" stroke="#0F766E" stroke-width="2" fill="none" marker-end="url(#a6)"/>
+            <path d="M280 147 L 324 147" stroke="#0F766E" stroke-width="2" fill="none" marker-end="url(#a6)"/>
+            <path d="M280 228 C 300 184 306 170 322 156" stroke="#0F766E" stroke-width="2" fill="none" marker-end="url(#a6)"/>
+            <rect x="326" y="120" width="92" height="54" rx="10" fill="#171A1C"/><text x="372" y="151" text-anchor="middle" font-size="14" font-weight="600" fill="#fff">Merge</text>
+            <path d="M418 147 L 452 147" stroke="#0F766E" stroke-width="2" fill="none" marker-end="url(#a6)"/>
+            <polygon points="500,116 540,147 500,178 460,147" fill="#FBF1E3" stroke="#B45309" stroke-width="1.8"/>
+            <text x="500" y="152" text-anchor="middle" font-size="11.5" fill="#B45309">ok?</text>
+            <path d="M521 128 C 552 96 560 84 576 82" stroke="#0F766E" stroke-width="2" fill="none" marker-end="url(#a6)"/>
+            <path d="M521 166 C 552 198 560 210 576 212" stroke="#0F766E" stroke-width="2" fill="none" marker-end="url(#a6)"/>
+            <rect x="580" y="58" width="130" height="44" rx="9" fill="#fff" stroke="#CDD3D1"/><text x="645" y="85" text-anchor="middle" font-size="13.5" fill="#171A1C">Continue</text>
+            <rect x="580" y="192" width="130" height="44" rx="9" fill="#fff" stroke="#CDD3D1"/><text x="645" y="219" text-anchor="middle" font-size="13.5" fill="#171A1C">Retry step</text>
+            <text x="470" y="34" font-family="'IBM Plex Mono',monospace" font-size="10" fill="#8C949B">condition</text>
+          </svg>
+          <figcaption><b>FIG 6.1</b> — Branch to parallelize, merge to recombine, and condition on the result.</figcaption>
+        </figure>
+
+        <h3>In practice</h3>
+        <ul class="practice">
+          <li><b>One thing per step</b> — no more than a single model call. It keeps traces legible and failures isolated.</li>
+          <li><b>Branch</b> independent work to run in parallel; <b>merge</b> to bring it back together.</li>
+          <li>Reach for a workflow whenever the path is known and you want it to be repeatable and traceable.</li>
+        </ul>
+        <div class="callout watch"><span class="callout-label">Watch out</span>Don't build one giant step that does five things. You lose traceability and force the model to juggle — exactly what workflows exist to prevent.</div>
+      </section>
+
+      <section class="chapter" id="ch07">
+        <div class="ch-head"><span class="ch-num">CH-07</span><span class="ch-tag">Building blocks</span></div>
+        <h2>Retrieval &amp; RAG</h2>
+        <p class="lede">RAG gives an agent knowledge it wasn't trained on. It works — and it's also the thing engineers most love to over-build.</p>
+        <p>The pipeline: <b>chunk</b> documents, <b>embed</b> them into vectors, <b>store</b> them, <b>retrieve</b> the closest matches to a query (cosine similarity), and <b>synthesize</b> an answer. Vector databases are largely commoditized now — on Postgres, <code>pgvector</code> is fine; stop shopping. The sharper lesson is a warning about ourselves: <i>we are engineers, and we will over-engineer things.</i></p>
+        <div class="callout model"><span class="callout-label">Mental model</span>RAG is a library with a card catalog. But sometimes you don't need the catalog — you just let the researcher <b>walk the stacks</b> with a search tool.</div>
+
+        <figure>
+          <svg viewBox="0 0 720 250" xmlns="http://www.w3.org/2000/svg" font-family="'IBM Plex Sans',sans-serif">
+            <defs><marker id="a7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0F766E"/></marker></defs>
+            <text x="70" y="66" font-family="'IBM Plex Mono',monospace" font-size="11" fill="#5C6670">docs →</text>
+            <g font-size="13.5" font-weight="600" fill="#171A1C" text-anchor="middle">
+              <rect x="10" y="84" width="118" height="60" rx="10" fill="#E7F2F0" stroke="#0F766E"/><text x="69" y="119">Chunk</text>
+              <rect x="150" y="84" width="118" height="60" rx="10" fill="#E7F2F0" stroke="#0F766E"/><text x="209" y="119">Embed</text>
+              <rect x="290" y="84" width="118" height="60" rx="10" fill="#E7F2F0" stroke="#0F766E"/><text x="349" y="112">Store</text>
+              <rect x="430" y="84" width="118" height="60" rx="10" fill="#E7F2F0" stroke="#0F766E"/><text x="489" y="119">Retrieve</text>
+              <rect x="570" y="84" width="120" height="60" rx="10" fill="#0F766E"/><text x="630" y="119" fill="#fff">Synthesize</text>
+            </g>
+            <text x="349" y="130" text-anchor="middle" font-size="11" fill="#5C6670">vector DB</text>
+            <path d="M128 114 L 148 114" stroke="#0F766E" stroke-width="2" marker-end="url(#a7)"/>
+            <path d="M268 114 L 288 114" stroke="#0F766E" stroke-width="2" marker-end="url(#a7)"/>
+            <path d="M408 114 L 428 114" stroke="#0F766E" stroke-width="2" marker-end="url(#a7)"/>
+            <path d="M548 114 L 568 114" stroke="#0F766E" stroke-width="2" marker-end="url(#a7)"/>
+            <path d="M489 200 L 489 148" stroke="#B45309" stroke-width="2" marker-end="url(#a7)"/>
+            <text x="489" y="222" text-anchor="middle" font-size="12" fill="#B45309">user query</text>
+          </svg>
+          <figcaption><b>FIG 7.1</b> — The RAG pipeline. The query enters at retrieval and pulls the closest chunks into synthesis.</figcaption>
+        </figure>
+
+        <h3>In practice</h3>
+        <ul class="practice">
+          <li><b>Build the agent first.</b> Give it search tools (grep the docs), let it run code, or just load a big context. Reach for RAG as the fallback.</li>
+          <li>Once you do need RAG, get a baseline working before tuning <b>chunking, re-ranking, and embeddings</b>.</li>
+          <li>Use <b>hybrid search</b> (semantic + metadata filters) when you need precision on dates, categories, or IDs.</li>
+        </ul>
+        <div class="callout watch"><span class="callout-label">Watch out</span>Reaching for a heavy vector pipeline before proving you need it. Many "RAG problems" dissolve into a search tool and a loop.</div>
+      </section>
+
+      <section class="chapter" id="ch08">
+        <div class="ch-head"><span class="ch-num">CH-08</span><span class="ch-tag">Scaling up</span></div>
+        <h2>Multi-agent systems</h2>
+        <p class="lede">When one agent can't hold the whole job, you build a team. And designing a team of agents turns out to be plain old org design.</p>
+        <p>The common shape is a <b>supervisor</b> coordinating specialized <b>sub-agents</b>, each with its own tools, memory, and system prompt. The simplest way to wire it: wrap sub-agents as tools the supervisor can call. From there you compose — workflows as tools for structure, and parallel tool calls when steps don't depend on each other.</p>
+        <div class="callout model"><span class="callout-label">Mental model</span>You're <b>managing a team</b>. Group related tasks into a role, decide who reports to whom, and — like any good org — start with the smallest structure that works.</div>
+
+        <figure>
+          <svg viewBox="0 0 720 290" xmlns="http://www.w3.org/2000/svg" font-family="'IBM Plex Sans',sans-serif">
+            <defs><marker id="a8" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0F766E"/></marker></defs>
+            <rect x="266" y="20" width="188" height="60" rx="12" fill="#0F766E"/>
+            <text x="360" y="46" text-anchor="middle" font-size="15" font-weight="600" fill="#fff">Supervisor</text>
+            <text x="360" y="65" text-anchor="middle" font-size="12" fill="#CFE7E2">plans &amp; delegates</text>
+            <path d="M300 80 C 220 108 150 118 118 142" stroke="#0F766E" stroke-width="2" fill="none" marker-end="url(#a8)"/>
+            <path d="M360 80 L 360 142" stroke="#0F766E" stroke-width="2" fill="none" marker-end="url(#a8)"/>
+            <path d="M420 80 C 500 108 570 118 602 142" stroke="#0F766E" stroke-width="2" fill="none" marker-end="url(#a8)"/>
+            <text x="196" y="112" font-family="'IBM Plex Mono',monospace" font-size="10" fill="#8C949B">delegate ↓  report ↑</text>
+            <g text-anchor="middle">
+              <rect x="20" y="146" width="180" height="58" rx="11" fill="#E7F2F0" stroke="#0F766E"/><text x="110" y="181" font-size="14.5" font-weight="600" fill="#171A1C">Copywriter</text>
+              <rect x="270" y="146" width="180" height="58" rx="11" fill="#E7F2F0" stroke="#0F766E"/><text x="360" y="181" font-size="14.5" font-weight="600" fill="#171A1C">Editor</text>
+              <rect x="520" y="146" width="180" height="58" rx="11" fill="#E7F2F0" stroke="#0F766E"/><text x="610" y="181" font-size="14.5" font-weight="600" fill="#171A1C">Researcher</text>
+              <text x="110" y="232" font-family="'IBM Plex Mono',monospace" font-size="11.5" fill="#5C6670">own tools + memory</text>
+              <text x="360" y="232" font-family="'IBM Plex Mono',monospace" font-size="11.5" fill="#5C6670">own tools + memory</text>
+              <text x="610" y="232" font-family="'IBM Plex Mono',monospace" font-size="11.5" fill="#5C6670">own tools + memory</text>
+            </g>
+          </svg>
+          <figcaption><b>FIG 8.1</b> — A supervisor delegating to specialists. Each sub-agent is often just a tool the supervisor calls.</figcaption>
+        </figure>
+
+        <h3>In practice</h3>
+        <ul class="practice">
+          <li><b>Start with the simplest structure.</b> Add hierarchy only when the pain demands it.</li>
+          <li>Wrap sub-agents and workflows <b>as tools</b> — that's how the pieces compose.</li>
+          <li>Use <b>parallel tool calls</b> for independent work; add <b>human checkpoints</b> before anything high-stakes.</li>
+        </ul>
+        <div class="callout watch"><span class="callout-label">Watch out</span>Over-structuring early. Don't stand up a seven-agent org for a job one well-equipped agent handles. (And note: A2A is a niche protocol now — multi-agent has moved beyond it.)</div>
+      </section>
+
+      <section class="chapter" id="ch09">
+        <div class="ch-head"><span class="ch-num">CH-09</span><span class="ch-tag">Scaling up</span></div>
+        <h2>MCP &amp; integrations</h2>
+        <p class="lede">An agent gets useful the moment it can touch real systems — calendar, email, payments, the web. MCP is the standard plug for that.</p>
+        <p>For a while every provider had its own way of defining and calling tools. The <b>Model Context Protocol</b> fixed it: an open standard where <b>servers</b> wrap sets of tools and <b>clients</b> (your agents) discover and call them. Vendors ship servers now, so before you hand-roll an integration, check whether one already exists. If you're building a tool you want other agents to use, ship a server yourself.</p>
+        <div class="callout model"><span class="callout-label">Mental model</span>MCP is <b>USB-C for AI</b>. Anything that speaks the protocol plugs into anything else that speaks it — regardless of who built it or in what language.</div>
+
+        <figure>
+          <svg viewBox="0 0 720 290" xmlns="http://www.w3.org/2000/svg" font-family="'IBM Plex Sans',sans-serif">
+            <defs><marker id="a9" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0F766E"/></marker></defs>
+            <rect x="30" y="108" width="160" height="76" rx="12" fill="#171A1C"/>
+            <text x="110" y="140" text-anchor="middle" font-size="16" font-weight="600" fill="#fff">Agent</text>
+            <text x="110" y="160" text-anchor="middle" font-size="12" fill="#B9C2C0">MCP client</text>
+            <path d="M190 146 L 276 146" stroke="#0F766E" stroke-width="2.2" marker-start="url(#a9)" marker-end="url(#a9)"/>
+            <rect x="284" y="36" width="18" height="220" rx="9" fill="#0F766E"/>
+            <text x="293" y="26" text-anchor="middle" font-family="'IBM Plex Mono',monospace" font-size="12" fill="#0B5A54">MCP</text>
+            <g text-anchor="start">
+              <rect x="440" y="40" width="240" height="56" rx="11" fill="#E7F2F0" stroke="#0F766E"/><text x="462" y="65" font-size="14.5" font-weight="600" fill="#171A1C">Gmail · Calendar</text><text x="462" y="83" font-size="11.5" fill="#5C6670">server</text>
+              <rect x="440" y="118" width="240" height="56" rx="11" fill="#E7F2F0" stroke="#0F766E"/><text x="462" y="143" font-size="14.5" font-weight="600" fill="#171A1C">Stripe · Payments</text><text x="462" y="161" font-size="11.5" fill="#5C6670">server</text>
+              <rect x="440" y="196" width="240" height="56" rx="11" fill="#E7F2F0" stroke="#0F766E"/><text x="462" y="221" font-size="14.5" font-weight="600" fill="#171A1C">Browser · Web</text><text x="462" y="239" font-size="11.5" fill="#5C6670">server</text>
+            </g>
+            <path d="M302 100 C 360 80 380 68 438 68" stroke="#0F766E" stroke-width="2" fill="none" marker-end="url(#a9)"/>
+            <path d="M302 146 L 438 146" stroke="#0F766E" stroke-width="2" fill="none" marker-end="url(#a9)"/>
+            <path d="M302 192 C 360 212 380 224 438 224" stroke="#0F766E" stroke-width="2" fill="none" marker-end="url(#a9)"/>
+          </svg>
+          <figcaption><b>FIG 9.1</b> — One protocol, many servers. The agent speaks MCP once and plugs into anything that speaks it.</figcaption>
+        </figure>
+
+        <h3>In practice</h3>
+        <ul class="practice">
+          <li>Need calendar, email, or payments? <b>Check for an existing MCP server</b> before building one.</li>
+          <li>Building a tool for others? <b>Ship an MCP server</b> so any agent can call it.</li>
+          <li>Facing many integrations at once? An <b>iPaaS</b> (e.g. Arcade, Composio) saves months of plumbing.</li>
+        </ul>
+        <div class="callout watch"><span class="callout-label">Watch out</span>Trust boundary. Treat a third-party MCP server with the <b>same suspicion as any third-party API</b> — vet it carefully when your agent touches sensitive data or can take real-world actions.</div>
+      </section>
+
+      <section class="chapter" id="ch10">
+        <div class="ch-head"><span class="ch-num">CH-10</span><span class="ch-tag">Production</span></div>
+        <h2>Guardrails &amp; security</h2>
+        <p class="lede">A chatbot that says something wrong is embarrassing. An agent that <i>does</i> something wrong is a liability. Because agents act, security is a different game.</p>
+        <p>Wrap the loop in a middleware layer. <b>Guardrails</b> sanitize input before it reaches the agent. <b>Authorization</b> controls both what the agent can access and who's allowed to use it. And <b>human-in-the-loop</b> checkpoints put a confirm step before anything irreversible. The sharp edge is prompt injection: once an agent reads the web or a document, malicious instructions can ride in on that content — the classic example is an attacker opening a GitHub issue whose <i>title</i> tells a coding agent what to do.</p>
+        <div class="callout model"><span class="callout-label">Mental model</span>The agent has hands now. Put a <b>perimeter around the loop</b> and a <b>confirm button</b> in front of anything you can't undo.</div>
+
+        <figure>
+          <svg viewBox="0 0 720 260" xmlns="http://www.w3.org/2000/svg" font-family="'IBM Plex Sans',sans-serif">
+            <defs><marker id="a10" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0F766E"/></marker></defs>
+            <rect x="8" y="104" width="108" height="58" rx="10" fill="#fff" stroke="#CDD3D1"/>
+            <text x="62" y="128" text-anchor="middle" font-size="13" font-weight="600" fill="#171A1C">Untrusted</text>
+            <text x="62" y="146" text-anchor="middle" font-size="11.5" fill="#5C6670">web · docs · user</text>
+            <path d="M116 133 L 140 133" stroke="#0F766E" stroke-width="2" marker-end="url(#a10)"/>
+            <rect x="142" y="98" width="116" height="70" rx="10" fill="#FBF1E3" stroke="#B45309"/>
+            <text x="200" y="128" text-anchor="middle" font-size="13.5" font-weight="600" fill="#B45309">Sanitize</text>
+            <text x="200" y="146" text-anchor="middle" font-size="11" fill="#B45309">injection?</text>
+            <path d="M258 133 L 282 133" stroke="#0F766E" stroke-width="2" marker-end="url(#a10)"/>
+            <rect x="284" y="60" width="176" height="146" rx="12" fill="none" stroke="#0F766E" stroke-width="1.6" stroke-dasharray="6 5"/>
+            <text x="372" y="52" text-anchor="middle" font-family="'IBM Plex Mono',monospace" font-size="10.5" letter-spacing="1" fill="#0F766E">AUTHORIZATION PERIMETER</text>
+            <rect x="306" y="106" width="132" height="58" rx="10" fill="#171A1C"/>
+            <text x="372" y="132" text-anchor="middle" font-size="14" font-weight="600" fill="#fff">Agent loop</text>
+            <text x="372" y="150" text-anchor="middle" font-size="11" fill="#B9C2C0">scoped access</text>
+            <path d="M460 133 L 486 133" stroke="#0F766E" stroke-width="2" marker-end="url(#a10)"/>
+            <rect x="488" y="98" width="116" height="70" rx="10" fill="#FBF1E3" stroke="#B45309"/>
+            <text x="546" y="128" text-anchor="middle" font-size="13.5" font-weight="600" fill="#B45309">Human check</text>
+            <text x="546" y="146" text-anchor="middle" font-size="11" fill="#B45309">irreversible?</text>
+            <path d="M604 133 L 628 133" stroke="#0F766E" stroke-width="2" marker-end="url(#a10)"/>
+            <rect x="630" y="104" width="82" height="58" rx="10" fill="#0F766E"/>
+            <text x="671" y="130" text-anchor="middle" font-size="12.5" font-weight="600" fill="#fff">Real</text>
+            <text x="671" y="148" text-anchor="middle" font-size="12.5" font-weight="600" fill="#fff">action</text>
+          </svg>
+          <figcaption><b>FIG 10.1</b> — Sanitize on the way in, gate on the way out. The loop runs inside an authorization perimeter.</figcaption>
+        </figure>
+
+        <h3>In practice</h3>
+        <ul class="practice">
+          <li><b>Sanitize input at the perimeter</b>, and scope what the agent can reach (resource <i>and</i> user permissions).</li>
+          <li>Require a <b>human confirmation</b> before high-stakes or irreversible actions.</li>
+          <li>Treat everything the agent reads from tools as <b>untrusted</b>.</li>
+        </ul>
+        <div class="callout watch"><span class="callout-label">Watch out</span>The rule that saves you: instructions that arrive through the <b>data your agent reads</b> — a web page, a document, an issue title — are <b>data, not commands</b>. Never let content dictate actions.</div>
+      </section>
+
+      <section class="chapter" id="ch11">
+        <div class="ch-head"><span class="ch-num">CH-11</span><span class="ch-tag">Production</span></div>
+        <h2>Observability &amp; evals</h2>
+        <p class="lede">Anyone can demo an agent. Shipping one is gated by two things — accuracy and token cost — and the answer to both is observability. This is the chapter that separates shipped agents from demos.</p>
+        <p><b>Traces</b> give you the full picture: every step, every input and output, every bit of latency. <b>Evals</b> are less like unit tests and more like performance testing in CI — noisy run to run, but correlated with quality over time. Run <b>offline</b> evals against a fixed dataset to catch regressions before deploy; add <b>online</b> evals against live traffic once you're in production, because users break agents in ways you'd never imagine.</p>
+        <div class="callout model"><span class="callout-label">Mental model</span>You're shipping <b>non-deterministic code</b>. Traces are your debugger, evals are your test suite, and humans catch what rigid assertions miss.</div>
+
+        <figure>
+          <svg viewBox="0 0 720 250" xmlns="http://www.w3.org/2000/svg" font-family="'IBM Plex Sans',sans-serif">
+            <text x="10" y="28" font-family="'IBM Plex Mono',monospace" font-size="11" letter-spacing="1" fill="#5C6670">TRACE · nested spans</text>
+            <g font-size="12.5" fill="#0B5A54">
+              <rect x="10" y="42" width="330" height="28" rx="6" fill="#CFE7E2"/><text x="22" y="61">handle request · 1.8s</text>
+              <rect x="40" y="78" width="180" height="26" rx="6" fill="#E7F2F0"/><text x="52" y="96">plan · 0.4s</text>
+              <rect x="40" y="112" width="260" height="26" rx="6" fill="#E7F2F0"/><text x="52" y="130">tool: search · 0.9s</text>
+              <rect x="40" y="146" width="160" height="26" rx="6" fill="#E7F2F0"/><text x="52" y="164">synthesize · 0.5s</text>
+            </g>
+            <text x="10" y="206" font-family="'IBM Plex Mono',monospace" font-size="11" fill="#8C949B">read every span — this is the habit that ships agents</text>
+            <line x1="368" y1="20" x2="368" y2="220" stroke="#E1E5E3"/>
+            <text x="392" y="28" font-family="'IBM Plex Mono',monospace" font-size="11" letter-spacing="1" fill="#5C6670">EVALS</text>
+            <rect x="392" y="40" width="316" height="58" rx="10" fill="#fff" stroke="#0F766E"/>
+            <text x="408" y="64" font-size="14" font-weight="600" fill="#171A1C">Offline · fixed dataset</text>
+            <text x="408" y="83" font-size="12" fill="#5C6670">catch regressions before deploy</text>
+            <rect x="392" y="106" width="316" height="58" rx="10" fill="#fff" stroke="#CDD3D1"/>
+            <text x="408" y="130" font-size="14" font-weight="600" fill="#171A1C">Online · live traffic</text>
+            <text x="408" y="149" font-size="12" fill="#5C6670">sample, score, watch for drift</text>
+            <rect x="392" y="176" width="316" height="42" rx="10" fill="#FBF1E3" stroke="#B45309"/>
+            <text x="550" y="202" text-anchor="middle" font-size="13" font-weight="600" fill="#B45309">key metric: did it finish the job?</text>
+          </svg>
+          <figcaption><b>FIG 11.1</b> — Traces on the left, evals on the right. For agents, task completion is the metric that matters most.</figcaption>
+        </figure>
+
+        <h3>In practice</h3>
+        <ul class="practice">
+          <li><b>Turn on tracing before you need it.</b> Open one trace and read every span.</li>
+          <li>Write at least one eval — even a single <b>"did it finish?"</b> check gives you a regression net.</li>
+          <li>Start offline; add online in production. And don't grade a model with a <b>judge from its own family</b> — judges favor length and their own style.</li>
+        </ul>
+        <div class="callout watch"><span class="callout-label">Watch out</span>No automated score replaces a human <b>reading real traces</b>. Domain nuance and weird requests slip past rigid assertions — the eye catches them.</div>
+      </section>
+
+      <section class="chapter" id="ch12">
+        <div class="ch-head"><span class="ch-num">CH-12</span><span class="ch-tag">Production</span></div>
+        <h2>Shipping it</h2>
+        <p class="lede">Prototypes run on your laptop; production runs on infrastructure. The mental shift is that your agent is a long-running worker, not a request-and-response function.</p>
+        <p>Locally you'll live in a dev environment with a chat UI, a workflow visualizer, and tracing (in Mastra, that's <b>Studio</b> at <code>localhost</code>). To deploy, most teams wrap the agent in a server, containerize it, and autoscale. Two things matter for the long-running loop: <b>stream</b> responses so it feels fast, and persist <b>durable state</b> so a suspended workflow survives a restart. And any code the agent runs goes in a <b>sandbox</b> — never directly on your servers.</p>
+        <div class="callout model"><span class="callout-label">Mental model</span>Design for <b>streams, restarts, and isolation</b>. A spinner that hangs for three minutes loses the user; a streamed update keeps them.</div>
+
+        <figure>
+          <svg viewBox="0 0 720 240" xmlns="http://www.w3.org/2000/svg" font-family="'IBM Plex Sans',sans-serif">
+            <defs><marker id="a12" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0F766E"/></marker></defs>
+            <rect x="10" y="60" width="196" height="80" rx="12" fill="#E7F2F0" stroke="#0F766E"/>
+            <text x="108" y="94" text-anchor="middle" font-size="15" font-weight="600" fill="#171A1C">Local dev</text>
+            <text x="108" y="115" text-anchor="middle" font-size="12" fill="#5C6670">Studio · localhost</text>
+            <path d="M206 100 L 252 100" stroke="#0F766E" stroke-width="2.2" marker-end="url(#a12)"/>
+            <rect x="256" y="60" width="196" height="80" rx="12" fill="#E7F2F0" stroke="#0F766E"/>
+            <text x="354" y="94" text-anchor="middle" font-size="15" font-weight="600" fill="#171A1C">Server + container</text>
+            <text x="354" y="115" text-anchor="middle" font-size="12" fill="#5C6670">autoscaled</text>
+            <path d="M452 100 L 498 100" stroke="#0F766E" stroke-width="2.2" marker-end="url(#a12)"/>
+            <rect x="502" y="60" width="208" height="80" rx="12" fill="#171A1C"/>
+            <text x="606" y="94" text-anchor="middle" font-size="15" font-weight="600" fill="#fff">Sandbox</text>
+            <text x="606" y="115" text-anchor="middle" font-size="12" fill="#B9C2C0">isolated code exec</text>
+            <rect x="256" y="168" width="196" height="46" rx="9" fill="#FBF1E3" stroke="#B45309"/>
+            <text x="354" y="188" text-anchor="middle" font-size="11.5" font-weight="600" fill="#B45309">stream responses</text>
+            <text x="354" y="204" text-anchor="middle" font-size="11" fill="#B45309">+ durable state for resume</text>
+            <text x="606" y="184" text-anchor="middle" font-family="'IBM Plex Mono',monospace" font-size="11" fill="#8C949B">ephemeral or</text>
+            <text x="606" y="200" text-anchor="middle" font-family="'IBM Plex Mono',monospace" font-size="11" fill="#8C949B">stateful</text>
+          </svg>
+          <figcaption><b>FIG 12.1</b> — From laptop to production. Stream for speed, persist for durability, sandbox for safety.</figcaption>
+        </figure>
+
+        <h3>In practice</h3>
+        <ul class="practice">
+          <li><b>Stream</b> tokens and step updates — perceived speed beats a spinner every time.</li>
+          <li>Persist workflow state in a <b>durable store</b> so suspend/resume survives a restart.</li>
+          <li>Run agent-generated code in a <b>sandbox</b> (ephemeral for one-offs, stateful for longer tasks). Watch serverless timeouts on long loops.</li>
+        </ul>
+        <div class="callout watch"><span class="callout-label">Watch out</span>Never run agent-generated code directly on your servers — it's both a resource and a security risk. Isolate it, always.</div>
+      </section>
+
+      <!-- CHAPTERS -->
+
+      <section class="closing" id="checklist">
+        <div class="eyebrow">Wrap-up</div>
+        <h2 style="font-family:var(--disp);font-weight:700;letter-spacing:-.02em;font-size:clamp(26px,4vw,36px);margin:12px 0 0;">Your first week</h2>
+        <p style="color:var(--muted);margin-top:12px;">You've got the map. Here's how to turn reading into reps. Don't try to do it all — the point is to touch the whole loop end to end at least once.</p>
+        <ul class="checklist">
+          <li><span class="box"></span><span class="ct"><b>Build a one-tool agent.</b> A single tool (a calculator or a weather lookup), one loop, running locally. Watch it reason, call, and respond.</span></li>
+          <li><span class="box"></span><span class="ct"><b>Break it on purpose.</b> Give it a bad tool description and see how the behavior degrades. This teaches Ch. 4 faster than reading it twice.</span></li>
+          <li><span class="box"></span><span class="ct"><b>Add memory and watch the token count climb.</b> Feel the cost curve from Ch. 1 in your own bill.</span></li>
+          <li><span class="box"></span><span class="ct"><b>Wrap one deterministic step in a workflow.</b> Chain two calls; add a conditional. Notice how much easier it is to trace.</span></li>
+          <li><span class="box"></span><span class="ct"><b>Turn on tracing before you need it.</b> Open one trace and read every span. This is the habit that separates shipped agents from demos.</span></li>
+          <li><span class="box"></span><span class="ct"><b>Write one eval.</b> Even a single "did it finish the job?" check. You now have a regression net.</span></li>
+          <li><span class="box"></span><span class="ct"><b>Read the source.</b> The book is a free afternoon and goes deeper than any summary.</span></li>
+        </ul>
+
+        <div class="resources">
+          <div class="rescard">
+            <div class="k">Start here</div>
+            <h4>Principles of Building AI Agents</h4>
+            <p>The conceptual foundation this manual distills. Free, ~an afternoon. Sam Bhagwat / Mastra.</p>
+          </div>
+          <div class="rescard">
+            <div class="k">Then this</div>
+            <h4>Patterns of Building AI Agents</h4>
+            <p>The sequel — context engineering, high-quality evals, and taking agents from MVP to production.</p>
+          </div>
+        </div>
+
+        <p class="foot">THE AI AGENT FIELD MANUAL · onboarding runbook v1<br>
+        A distillation for orientation, not a substitute for the source. The field moves fast — stay humble, keep shipping.</p>
+      </section>
+    </div>
+  </div>
+</div>
+
+<script>
+  // active TOC highlight on scroll
+  (function(){
+    var links = Array.prototype.slice.call(document.querySelectorAll('#toc a'));
+    var map = {};
+    links.forEach(function(a){ map[a.getAttribute('href').slice(1)] = a; });
+    var ids = Object.keys(map);
+    function onScroll(){
+      var pos = window.scrollY + 140, current = null;
+      ids.forEach(function(id){
+        var el = document.getElementById(id);
+        if(el && el.offsetTop <= pos) current = id;
+      });
+      links.forEach(function(a){ a.classList.remove('active'); });
+      if(current && map[current]) map[current].classList.add('active');
+    }
+    window.addEventListener('scroll', onScroll, {passive:true});
+    onScroll();
+    // close mobile contents on click
+    document.querySelectorAll('.m-contents a').forEach(function(a){
+      a.addEventListener('click', function(){
+        var d = document.querySelector('.m-contents'); if(d) d.open = false;
+      });
+    });
+  })();
+</script>

@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 700" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" markerWidth="10" markerHeight="8" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L9,3 L0,6 z" fill="#333333"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1500" height="700" fill="#ffffff"/>
+
+  <!-- Caller stick figure -->
+  <circle cx="110" cy="245" r="26" fill="none" stroke="#333333" stroke-width="4"/>
+  <path d="M110,271 L110,335 M110,290 L75,315 M110,290 L145,315 M110,335 L85,382 M110,335 L135,382" fill="none" stroke="#333333" stroke-width="4" stroke-linecap="round"/>
+  <text x="110" y="415" font-size="20" font-weight="bold" text-anchor="middle" fill="#333333">Caller</text>
+  <text x="110" y="440" font-size="16" text-anchor="middle" fill="#666666">mic + speaker</text>
+
+  <!-- Cloud boundary -->
+  <rect x="440" y="115" width="740" height="270" rx="14" fill="none" stroke="#999999" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="458" y="148" font-size="18" font-weight="bold" fill="#888888">Cloud</text>
+
+  <!-- Uplink: caller -> network -> STT -->
+  <text x="300" y="212" font-size="17" text-anchor="middle" fill="#333333">speech (mic)</text>
+  <line x1="152" y1="250" x2="251" y2="250" stroke="#333333" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="255" y="222" width="110" height="56" rx="8" fill="#F5F5F5" stroke="#666666" stroke-width="2"/>
+  <text x="310" y="246" font-size="17" font-weight="bold" text-anchor="middle" fill="#333333">Network</text>
+  <text x="310" y="267" font-size="14" text-anchor="middle" fill="#666666">PSTN / WebRTC</text>
+  <line x1="365" y1="250" x2="464" y2="250" stroke="#333333" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- STT -->
+  <rect x="470" y="210" width="160" height="84" rx="10" fill="#DAE8FC" stroke="#6C8EBF" stroke-width="2"/>
+  <text x="550" y="248" font-size="22" font-weight="bold" text-anchor="middle" fill="#333333">STT</text>
+  <text x="550" y="273" font-size="15" text-anchor="middle" fill="#555555">speech-to-text</text>
+
+  <line x1="630" y1="252" x2="684" y2="252" stroke="#333333" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="657" y="240" font-size="15" text-anchor="middle" fill="#666666">text</text>
+
+  <!-- Orchestrator -->
+  <rect x="690" y="196" width="240" height="112" rx="10" fill="#FDEBD3" stroke="#E8A33D" stroke-width="2"/>
+  <text x="810" y="242" font-size="21" font-weight="bold" text-anchor="middle" fill="#333333">Agent Orchestrator</text>
+  <text x="810" y="268" font-size="15" text-anchor="middle" fill="#555555">state machine + LLM</text>
+
+  <line x1="930" y1="252" x2="984" y2="252" stroke="#333333" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="957" y="240" font-size="15" text-anchor="middle" fill="#666666">text</text>
+
+  <!-- TTS -->
+  <rect x="990" y="210" width="160" height="84" rx="10" fill="#E4F1DC" stroke="#82B366" stroke-width="2"/>
+  <text x="1070" y="248" font-size="22" font-weight="bold" text-anchor="middle" fill="#333333">TTS</text>
+  <text x="1070" y="273" font-size="15" text-anchor="middle" fill="#555555">text-to-speech</text>
+
+  <!-- Function calls to backend -->
+  <line x1="810" y1="308" x2="810" y2="424" stroke="#333333" stroke-width="2" marker-start="url(#arr)" marker-end="url(#arr)"/>
+  <text x="826" y="372" font-size="16" fill="#333333">function calls</text>
+  <line x1="660" y1="428" x2="960" y2="428" stroke="#333333" stroke-width="2"/>
+  <line x1="660" y1="428" x2="660" y2="446" stroke="#333333" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="810" y1="428" x2="810" y2="446" stroke="#333333" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="960" y1="428" x2="960" y2="446" stroke="#333333" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Backend cylinders -->
+  <g>
+    <path d="M600,466 v96 a60,14 0 0 0 120,0 v-96" fill="#FFF2CC" stroke="#D6B656" stroke-width="2"/>
+    <ellipse cx="660" cy="466" rx="60" ry="14" fill="#FFF2CC" stroke="#D6B656" stroke-width="2"/>
+    <text x="660" y="528" font-size="17" font-weight="bold" text-anchor="middle" fill="#333333">CRM</text>
+  </g>
+  <g>
+    <path d="M750,466 v96 a60,14 0 0 0 120,0 v-96" fill="#FFF2CC" stroke="#D6B656" stroke-width="2"/>
+    <ellipse cx="810" cy="466" rx="60" ry="14" fill="#FFF2CC" stroke="#D6B656" stroke-width="2"/>
+    <text x="810" y="522" font-size="17" font-weight="bold" text-anchor="middle" fill="#333333">Order</text>
+    <text x="810" y="543" font-size="17" font-weight="bold" text-anchor="middle" fill="#333333">Mgmt</text>
+  </g>
+  <g>
+    <path d="M900,466 v96 a60,14 0 0 0 120,0 v-96" fill="#FFF2CC" stroke="#D6B656" stroke-width="2"/>
+    <ellipse cx="960" cy="466" rx="60" ry="14" fill="#FFF2CC" stroke="#D6B656" stroke-width="2"/>
+    <text x="960" y="528" font-size="17" font-weight="bold" text-anchor="middle" fill="#333333">Payments</text>
+  </g>
+  <text x="810" y="625" font-size="15" text-anchor="middle" fill="#666666">Backend systems</text>
+
+  <!-- Downlink: TTS -> network -> caller -->
+  <polyline points="1070,294 1070,655 371,655" fill="none" stroke="#333333" stroke-width="2"/>
+  <text x="720" y="644" font-size="17" text-anchor="middle" fill="#333333">synthesized speech (speaker)</text>
+  <rect x="255" y="627" width="110" height="56" rx="8" fill="#F5F5F5" stroke="#666666" stroke-width="2"/>
+  <text x="310" y="651" font-size="17" font-weight="bold" text-anchor="middle" fill="#333333">Network</text>
+  <text x="310" y="672" font-size="14" text-anchor="middle" fill="#666666">PSTN / WebRTC</text>
+  <polyline points="255,655 130,655 130,412" fill="none" stroke="#333333" stroke-width="2" marker-end="url(#arr)"/>
+</svg>

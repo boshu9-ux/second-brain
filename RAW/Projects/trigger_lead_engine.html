@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DealPilot — Trigger Lead Engine</title>
+<style>
+  :root{
+    --navy:#1B365D;
+    --navy-dark:#122542;
+    --slate:#64748B;
+    --bg:#F7F8FA;
+    --surface:#FFFFFF;
+    --border:#E2E5EA;
+    --text:#1F2937;
+    --text-secondary:#5B6472;
+    --teal-bg:#E1F5EE; --teal-text:#04342C;
+    --amber-bg:#FAEEDA; --amber-text:#412402;
+    --coral-bg:#FAECE7; --coral-text:#4A1B0C;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    font-size:15px;
+    line-height:1.5;
+  }
+  header{
+    background:var(--navy);
+    color:#fff;
+    padding:18px 32px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+  .brand{display:flex;align-items:center;gap:10px;}
+  .brand-mark{
+    width:30px;height:30px;border-radius:7px;
+    background:#fff; color:var(--navy);
+    display:flex;align-items:center;justify-content:center;
+    font-weight:700; font-size:15px;
+  }
+  .brand-name{font-size:16px;font-weight:500;letter-spacing:0.2px;}
+  .brand-sub{font-size:12px;color:#B9C4D6;margin-top:1px;}
+
+  main{max-width:1100px;margin:0 auto;padding:28px 32px 40px;}
+
+  .page-title{font-size:20px;font-weight:500;margin:0 0 4px;}
+  .page-sub{color:var(--text-secondary);font-size:14px;margin:0 0 22px;}
+
+  .filters{
+    display:flex;gap:10px;flex-wrap:wrap;align-items:center;
+    background:var(--surface);border:1px solid var(--border);
+    border-radius:10px;padding:14px 16px;margin-bottom:18px;
+  }
+  .filters label{font-size:12px;color:var(--text-secondary);display:block;margin-bottom:4px;}
+  .filters select{
+    font-family:inherit;font-size:14px;padding:7px 10px;border-radius:6px;
+    border:1px solid var(--border);background:#fff;color:var(--text);min-width:150px;
+  }
+  .filters .reset{
+    margin-left:auto;background:none;border:none;color:var(--navy);
+    font-size:13px;font-weight:500;cursor:pointer;text-decoration:underline;
+    font-family:inherit;padding:0;
+  }
+
+  .feed{display:flex;flex-direction:column;gap:10px;}
+
+  .pagination{
+    display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;
+    margin-top:16px;
+  }
+  .page-summary{font-size:13px;color:var(--text-secondary);}
+  .page-controls{display:flex;gap:6px;align-items:center;}
+  .page-btn, .page-nav{
+    font-family:inherit;font-size:13px;padding:6px 12px;border-radius:6px;
+    border:1px solid var(--border);background:#fff;color:var(--text);cursor:pointer;
+  }
+  .page-btn.active{background:var(--navy);border-color:var(--navy);color:#fff;}
+  .page-nav:disabled{opacity:0.4;cursor:not-allowed;}
+  .row{
+    background:var(--surface);border:1px solid var(--border);border-radius:10px;
+    padding:16px 18px;
+  }
+  .row-top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+  .row-left{flex:1;min-width:280px;}
+  .name-line{display:flex;align-items:center;gap:8px;margin-bottom:4px;}
+  .biz-name{font-size:16px;font-weight:500;}
+  .new-pill{
+    font-size:11px;font-weight:500;color:#fff;background:var(--navy);
+    padding:2px 8px;border-radius:20px;
+  }
+  .industry-tag{font-size:12px;color:var(--text-secondary);margin-bottom:2px;}
+  .address{font-size:13px;color:var(--text-secondary);margin-bottom:10px;}
+  .badges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;}
+  .badge{font-size:12px;padding:4px 10px;border-radius:20px;font-weight:500;border:none;cursor:pointer;font-family:inherit;}
+  .badge.selected{outline:2px solid var(--navy);outline-offset:1px;}
+  .b-teal{background:var(--teal-bg);color:var(--teal-text);}
+  .b-amber{background:var(--amber-bg);color:var(--amber-text);}
+  .b-coral{background:var(--coral-bg);color:var(--coral-text);}
+
+  .details-toggle{
+    background:none;border:none;color:var(--navy);font-size:13px;font-weight:500;
+    cursor:pointer;font-family:inherit;padding:0;display:flex;align-items:center;gap:4px;
+  }
+  .chev{transition:transform 0.15s;display:inline-block;}
+  .chev.open{transform:rotate(180deg);}
+
+  .signal-panel{
+    margin-top:12px;
+  }
+
+  .detail-grid{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:10px 20px;background:#FBFBFC;border:1px solid var(--border);border-radius:8px;padding:12px 14px;
+  }
+  .detail-item span{display:block;font-size:11px;color:var(--text-secondary);margin-bottom:2px;}
+  .detail-item strong{font-size:14px;font-weight:500;}
+
+  .lien-subtabs{display:flex;gap:6px;margin-bottom:10px;}
+  .subtab-btn{
+    font-family:inherit;font-size:12px;padding:6px 12px;border-radius:6px;
+    border:1px solid var(--border);background:#fff;color:var(--text-secondary);cursor:pointer;
+  }
+  .subtab-btn.active{background:var(--navy);border-color:var(--navy);color:#fff;}
+  .debtor-block{margin-bottom:14px;padding-bottom:12px;border-bottom:1px dashed var(--border);}
+  .lien-list{display:flex;flex-direction:column;gap:10px;}
+  .lien-card{
+    background:#FBFBFC;border:1px solid var(--border);border-radius:8px;padding:12px 14px;
+  }
+  .lien-empty{
+    font-size:13px;color:var(--text-secondary);background:#FBFBFC;border:1px solid var(--border);
+    border-radius:8px;padding:12px 14px;
+  }
+
+  .row-right{display:flex;flex-direction:column;align-items:flex-end;gap:2px;min-width:160px;}
+  .loan-est{font-size:14px;font-weight:500;}
+  .loan-label{font-size:12px;color:var(--text-secondary);}
+  .reveal-btn{
+    background:var(--navy);color:#fff;border:none;font-size:13px;font-weight:500;
+    padding:8px 16px;border-radius:7px;cursor:pointer;font-family:inherit;
+  }
+  .reveal-btn:hover{background:var(--navy-dark);}
+
+  .contact-block{
+    margin-top:12px;border-radius:10px;padding:14px 16px;
+  }
+  .contact-block.locked{background:#FBFBFC;border:1px solid var(--border);}
+  .contact-block.revealed{background:#F4FAF8;border:1px solid #BFE3D6;}
+
+  .reveal-count{font-size:12px;color:var(--text-secondary);margin-top:4px;}
+  .contact-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px 20px;margin-bottom:12px;}
+  .contact-fields div span{display:block;font-size:11px;color:var(--text-secondary);margin-bottom:2px;}
+  .contact-fields div strong{font-size:14px;font-weight:500;color:var(--text);}
+  .contact-fields.masked strong{
+    font-family:'Courier New',monospace;letter-spacing:1.5px;color:var(--slate);font-weight:400;
+  }
+
+  .status-group{display:flex;gap:6px;flex-wrap:wrap;}
+  .status-btn{
+    font-family:inherit;font-size:12px;padding:6px 11px;border-radius:6px;
+    border:1px solid var(--border);background:#fff;color:var(--text-secondary);cursor:pointer;
+  }
+  .status-btn.selected{background:var(--navy);border-color:var(--navy);color:#fff;}
+  .status-btn.dead.selected{background:var(--coral-text);border-color:var(--coral-text);}
+
+  footer{max-width:1100px;margin:0 auto;padding:0 32px 40px;}
+  footer a{color:var(--text-secondary);font-size:12px;text-decoration:none;}
+  footer a:hover{text-decoration:underline;}
+
+  /* Admin view */
+  .admin-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;}
+  .back-link{font-size:13px;color:var(--navy);text-decoration:none;font-weight:500;}
+  .admin-filters{
+    background:var(--surface);border:1px solid var(--border);border-radius:10px;
+    padding:14px 16px;margin-bottom:18px;display:flex;gap:10px;align-items:center;
+  }
+  .admin-filters label{font-size:12px;color:var(--text-secondary);margin-right:6px;}
+  table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:hidden;}
+  thead th{
+    text-align:left;font-size:12px;color:var(--text-secondary);font-weight:500;
+    padding:12px 16px;background:#FBFBFC;border-bottom:1px solid var(--border);
+  }
+  tbody td{padding:12px 16px;font-size:14px;border-bottom:1px solid var(--border);}
+  tbody tr:last-child td{border-bottom:none;}
+  .status-tag{font-size:12px;padding:3px 9px;border-radius:20px;background:var(--teal-bg);color:var(--teal-text);font-weight:500;}
+  .status-tag.dead{background:var(--coral-bg);color:var(--coral-text);}
+  .status-tag.none{background:#F1F1F1;color:var(--text-secondary);}
+
+  .admin-note{
+    background:var(--amber-bg);color:var(--amber-text);font-size:13px;
+    padding:10px 14px;border-radius:8px;margin-bottom:18px;
+  }
+
+  .hidden{display:none;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="brand-mark">M</div>
+    <div>
+      <div class="brand-name">DealPilot</div>
+      <div class="brand-sub">Trigger Lead Engine</div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <div id="view-broker">
+    <p class="page-title">Your feed</p>
+    <p class="page-sub">Sorted by newest signal. Filtered to your saved preferences.</p>
+
+    <div class="filters">
+      <div>
+        <label>Industry</label>
+        <select id="f-industry" onchange="currentPage=1;render()">
+          <option value="all">All industries</option>
+          <option value="Manufacturing">Manufacturing</option>
+          <option value="Construction">Construction</option>
+          <option value="Logistics">Logistics</option>
+          <option value="Healthcare">Healthcare</option>
+          <option value="Franchise & Food Service">Franchise & Food Service</option>
+        </select>
+      </div>
+      <div>
+        <label>State</label>
+        <select id="f-state" onchange="currentPage=1;render()">
+          <option value="all">All states</option>
+          <option value="IL">Illinois</option>
+          <option value="TX">Texas</option>
+          <option value="AZ">Arizona</option>
+          <option value="FL">Florida</option>
+        </select>
+      </div>
+      <div>
+        <label>Loan size</label>
+        <select id="f-size" onchange="currentPage=1;render()">
+          <option value="all">Any size</option>
+          <option value="small">Under $250k</option>
+          <option value="mid">$250k – $750k</option>
+          <option value="large">$750k+</option>
+        </select>
+      </div>
+      <div>
+        <label>Signal type</label>
+        <select id="f-signal" onchange="currentPage=1;render()">
+          <option value="all">All signal types</option>
+          <option value="government_contract_win">Government Contract Win(s)</option>
+          <option value="mca_liens">MCA Liens</option>
+          <option value="non_mca_liens">Non-MCA Liens</option>
+          <option value="building_permit">Building Permit</option>
+          <option value="fmcsa_dot_authority">FMCSA / DOT Authority</option>
+          <option value="import_export_activity">Import / Export Activity</option>
+          <option value="sba_maturity">SBA Maturity</option>
+          <option value="franchise_registration">Franchise Registration</option>
+        </select>
+      </div>
+      <div>
+        <label>Deal status</label>
+        <select id="f-status" onchange="currentPage=1;render()">
+          <option value="all">Any status</option>
+          <option value="none">No Status</option>
+          <option value="contacted">Contacted</option>
+          <option value="responded">Responded</option>
+          <option value="qualified">Qualified</option>
+          <option value="funded">Funded</option>
+          <option value="dead">Dead</option>
+        </select>
+      </div>
+      <button class="reset" onclick="resetFilters()">Reset filters</button>
+    </div>
+
+    <div class="feed" id="feed"></div>
+    <div class="pagination" id="pagination"></div>
+  </div>
+
+  <div id="view-admin" class="hidden">
+    <div class="admin-header">
+      <div>
+        <p class="page-title">Reveals by broker</p>
+        <p class="page-sub">Internal view. Not part of broker navigation.</p>
+      </div>
+      <a class="back-link" href="#broker">&larr; Back to broker feed</a>
+    </div>
+    <div class="admin-note">This link is only reachable by URL for this demo. In production, admin lives on a separate authenticated route with no link from broker-facing pages.</div>
+    <div class="admin-filters">
+      <label>Broker</label>
+      <select id="admin-broker-filter" onchange="renderAdmin()">
+        <option value="all">All brokers</option>
+      </select>
+    </div>
+    <table>
+      <thead>
+        <tr><th>Broker</th><th>Business</th><th>Revealed</th><th>Status</th></tr>
+      </thead>
+      <tbody id="admin-body"></tbody>
+    </table>
+  </div>
+
+</main>
+
+<footer>
+  <a href="#admin">Internal admin view</a>
+</footer>
+
+<script>
+const STATUSES = ["contacted","responded","qualified","funded","dead"];
+const STATUS_LABELS = {contacted:"Contacted",responded:"Responded",qualified:"Qualified",funded:"Funded",dead:"Dead"};
+const CURRENT_BROKER = "You (J. Alvarez)";
+
+function maskName(name){
+  const words = name.split(' ');
+  const first = words[0];
+  const masked = '*'.repeat(first.length);
+  return [masked, ...words.slice(1)].join(' ');
+}
+
+let businesses = [
+  {id:1,name:"Meridian Steel Fabrication",industry:"Manufacturing",state:"IL",city:"Rockford",
+    address:"1400 Kestrel Rd, Rockford, IL 61109",
+    loan:"mid",loanLabel:"$250k – $500k",isNew:true,latestSignalAt:"2026-07-19",
+    signals:[
+      {label:"Government Contract Win(s)",type:"government_contract_win",tone:"teal",
+        detail:{"Award ID":"W912DY26C0043","Award Amount":"$1,850,000","Awarding Agency":"Dept. of Defense","Start Date":"Jul 2, 2026","End Date":"Jul 1, 2027","Award Description":"Fabrication of structural steel components for forward operating base construction","Recipient Name":"Meridian Steel Fabrication LLC","Product Service Code":"5340 - Hardware, Fabricated","Funding Agency":"Dept. of Defense","State or Territory":"Illinois","Recipient Address":"1400 Kestrel Rd, Rockford, IL 61109"}},
+      {label:"MCA Liens",type:"mca_liens",tone:"amber",
+        debtor:{
+          "Debtor Org Name":"Meridian Steel Fabrication LLC",
+          "Debtor Personal Name":"Marcus Doyle",
+          "Debtor Address 1":"1400 Kestrel Rd",
+          "Debtor Address 2":"Rockford, IL 61109"
+        },
+        liens:{
+          active:[
+            {"Original Filing ID":"IL-UCC-2024-0114-88291","Lapse Date":"Aug 1, 2026","Lender Name":"Kapitus LLC","Collateral Description 1":"All accounts receivable and inventory","Collateral Description 2":"Proceeds thereof","Most Recent Filing Date":"Jan 14, 2024","State or Territory":"Illinois","Lender Address":"1691 Michigan Ave, Miami Beach, FL 33139"}
+          ],
+          terminated:[
+            {"Filing ID":"IL-UCC-2023-0203-55210","Termination Date":"Jun 2, 2026","Lender Name":"Forward Financing","Collateral Description 1":"All business assets","Collateral Description 2":"—","Filing Date":"Feb 3, 2023","State or Territory":"Illinois","Lender Address":"36 Bromfield St, Boston, MA 02108"}
+          ]
+        }},
+      {label:"Non-MCA Liens",type:"non_mca_liens",tone:"amber",
+        debtor:{
+          "Debtor Org Name":"Meridian Steel Fabrication LLC",
+          "Debtor Personal Name":"Marcus Doyle",
+          "Debtor Address 1":"1400 Kestrel Rd",
+          "Debtor Address 2":"Rockford, IL 61109"
+        },
+        liens:{
+          active:[
+            {"Original Filing ID":"IL-UCC-2022-0309-11837","Lapse Date":"Sep 15, 2026","Lender Name":"Equipment Finance Partners","Collateral Description 1":"CNC fabrication equipment","Collateral Description 2":"Attached fixtures","Most Recent Filing Date":"Mar 9, 2022","State or Territory":"Illinois","Lender Address":"500 W Monroe St, Chicago, IL 60661"}
+          ],
+          terminated:[]
+        }}
+    ],
+    phone:"(312) 555-0148",email:"ops@meridiansteel.com",owner:"Marcus Doyle",
+    revealedBy:["A. Chen","R. Osei"],
+  },
+  {id:2,name:"Sunridge Concrete & Paving",industry:"Construction",state:"AZ",city:"Phoenix",
+    address:"7720 W Buckeye Rd, Phoenix, AZ 85043",
+    loan:"large",loanLabel:"$750k – $1.2M",isNew:true,latestSignalAt:"2026-07-18",
+    signals:[
+      {label:"Building Permit Filed",type:"building_permit",tone:"teal",
+        detail:{"Permit Type":"Commercial addition","Permit Value":"$2,400,000","Issue Date":"Jul 10, 2026","Jurisdiction":"Maricopa County, AZ","Project":"18,000 sq ft warehouse expansion"}}
+    ],
+    phone:"(480) 555-0122",email:"info@sunridgecp.com",
+    revealedBy:[],
+  },
+  {id:3,name:"Coastal Freight Partners",industry:"Logistics",state:"FL",city:"Jacksonville",
+    address:"3312 Talleyrand Ave, Jacksonville, FL 32206",
+    loan:"mid",loanLabel:"$250k – $500k",isNew:false,latestSignalAt:"2026-07-10",
+    signals:[
+      {label:"FMCSA Authority Granted",type:"fmcsa_dot_authority",tone:"teal",
+        detail:{"DOT Number":"4021837","MC Number":"MC-1583920","Authority Type":"Common carrier, property","Status":"Active / granted","Effective Date":"Jun 28, 2026"}},
+      {label:"Import Volume Increase",type:"import_export_activity",tone:"teal",
+        detail:{"Shipment Value (90d)":"$3.2M (+48% vs prior)","Origin Countries":"Vietnam, Mexico","Destination Port":"Port of Jacksonville","Window":"Apr – Jul 2026"}}
+    ],
+    phone:"(904) 555-0187",email:"dispatch@coastalfreight.com",owner:"Renata Silva",
+    revealedBy:["A. Chen"],
+  },
+  {id:4,name:"Lonestar Medical Supply",industry:"Healthcare",state:"TX",city:"San Antonio",
+    address:"5100 Broadway St, San Antonio, TX 78209",
+    loan:"small",loanLabel:"$120k – $250k",isNew:false,latestSignalAt:"2026-07-05",
+    signals:[
+      {label:"SBA Loan Maturing In 60 Days",type:"sba_maturity",tone:"amber",
+        detail:{"Original Loan Amount":"$310,000","Approval Date":"Sep 2019","Maturity Date":"Sep 18, 2026","Lender":"Live Oak Bank"}}
+    ],
+    phone:"(210) 555-0193",email:"finance@lonestarmed.com",
+    revealedBy:[],
+  },
+  {id:5,name:"Golden Griddle Pancake House Inc.",industry:"Franchise & Food Service",state:"TX",city:"Austin",
+    address:"2210 S Lamar Blvd, Austin, TX 78704",
+    loan:"large",loanLabel:"$750k – $1.2M",isNew:true,latestSignalAt:"2026-07-20",
+    signals:[
+      {label:"Franchise Registration Filed",type:"franchise_registration",tone:"teal",
+        detail:{"Brand Name":"Golden Griddle","Registration State":"Texas","Registration Date":"Jul 15, 2026","Investment Range":"$310,000 – $620,000","Planned Units":"12 over 3 years"}}
+    ],
+    phone:"(512) 555-0176",email:"development@goldengriddle.com",owner:"Priya Nair",
+    revealedBy:[],
+  },
+];
+
+let revealedByMe = {};
+let statusByMe = {};
+let panelState = {};   // bizId -> {open:bool, tab:int}
+let currentPage = 1;
+const PAGE_SIZE = 3;
+let adminLog = [
+  {broker:"A. Chen", business:"Meridian Steel Fabrication", revealedAt:"Jul 18, 9:02 AM", status:"contacted"},
+  {broker:"A. Chen", business:"Coastal Freight Partners", revealedAt:"Jul 17, 2:41 PM", status:"funded"},
+  {broker:"R. Osei", business:"Meridian Steel Fabrication", revealedAt:"Jul 19, 11:15 AM", status:null},
+];
+
+function routeFromHash(){
+  const h = window.location.hash;
+  showView(h === '#admin' ? 'admin' : 'broker');
+}
+window.addEventListener('hashchange', routeFromHash);
+
+function showView(v){
+  document.getElementById('view-broker').classList.toggle('hidden', v!=='broker');
+  document.getElementById('view-admin').classList.toggle('hidden', v!=='admin');
+  if(v==='admin') renderAdmin();
+  else render();
+}
+
+function resetFilters(){
+  document.getElementById('f-industry').value='all';
+  document.getElementById('f-state').value='all';
+  document.getElementById('f-size').value='all';
+  document.getElementById('f-signal').value='all';
+  document.getElementById('f-status').value='all';
+  currentPage = 1;
+  render();
+}
+
+function goToPage(p){
+  currentPage = p;
+  render();
+}
+
+function reveal(id){
+  const wasRevealed = !!revealedByMe[id];
+  if(!wasRevealed){
+    revealedByMe[id] = true;
+    const biz = businesses.find(b=>b.id===id);
+    biz.revealedBy.push(CURRENT_BROKER);
+    adminLog.unshift({broker:CURRENT_BROKER, business:biz.name, revealedAt:"Just now", status:null});
+  }
+  render();
+}
+
+function setStatus(id, status){
+  statusByMe[id] = status;
+  const entry = adminLog.find(a=>a.broker===CURRENT_BROKER && a.business===businesses.find(b=>b.id===id).name);
+  if(entry) entry.status = status;
+  render();
+}
+
+function toggleDetails(id, tabIndex){
+  const s = panelState[id] || {open:false, tab:0, lienStatus:'active'};
+  if(tabIndex === undefined){
+    s.open = !s.open;
+  } else {
+    s.open = true;
+    s.tab = tabIndex;
+  }
+  panelState[id] = s;
+  render();
+}
+
+function setLienStatus(id, status){
+  const s = panelState[id] || {open:true, tab:0, lienStatus:'active'};
+  s.lienStatus = status;
+  panelState[id] = s;
+  render();
+}
+
+function render(){
+  const fi = document.getElementById('f-industry').value;
+  const fs = document.getElementById('f-state').value;
+  const fz = document.getElementById('f-size').value;
+  const fsig = document.getElementById('f-signal').value;
+  const fstatus = document.getElementById('f-status').value;
+
+  const filtered = businesses.filter(b=>
+    (fi==='all'||b.industry===fi) &&
+    (fs==='all'||b.state===fs) &&
+    (fz==='all'||b.loan===fz) &&
+    (fsig==='all'||b.signals.some(s=>s.type===fsig)) &&
+    (fstatus==='all'||(fstatus==='none' ? !statusByMe[b.id] : statusByMe[b.id]===fstatus))
+  ).sort((a,b)=> new Date(b.latestSignalAt) - new Date(a.latestSignalAt));
+
+  const feed = document.getElementById('feed');
+  if(filtered.length===0){
+    feed.innerHTML = '<p style="color:var(--text-secondary);font-size:14px;padding:20px 0;">No businesses match these filters right now.</p>';
+    document.getElementById('pagination').innerHTML = '';
+    return;
+  }
+
+  const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+  if(currentPage > totalPages) currentPage = totalPages;
+  const start = (currentPage - 1) * PAGE_SIZE;
+  const pageItems = filtered.slice(start, start + PAGE_SIZE);
+
+  feed.innerHTML = pageItems.map(b=>{
+    const revealed = !!revealedByMe[b.id];
+    const st = panelState[b.id] || {open:false, tab:0};
+
+    const badgesHtml = b.signals.map((s,i)=>
+      `<button class="badge b-${s.tone} ${st.open && st.tab===i ? 'selected' : ''}" onclick="toggleDetails(${b.id},${i})">${s.label}</button>`
+    ).join('');
+
+    const count = b.revealedBy.length;
+    const countLabel = count===0 ? 'No brokers have revealed this yet' : (count===1 ? '1 broker has revealed this' : count+' brokers have revealed this');
+
+    let signalPanel = '';
+    if(st.open){
+      const active = b.signals[st.tab] || b.signals[0];
+      if(active.liens){
+        const lienStatus = st.lienStatus || 'active';
+        const list = active.liens[lienStatus] || [];
+        const activeCount = active.liens.active.length;
+        const terminatedCount = active.liens.terminated.length;
+        const debtorItems = Object.entries(active.debtor).map(([k,v])=>`<div class="detail-item"><span>${k}</span><strong>${v}</strong></div>`).join('');
+        const lienCards = list.length ? list.map(l => `
+          <div class="lien-card">
+            <div class="detail-grid">
+              ${Object.entries(l).map(([k,v])=>`<div class="detail-item"><span>${k}</span><strong>${v}</strong></div>`).join('')}
+            </div>
+          </div>`).join('') : `<div class="lien-empty">No ${lienStatus} liens in this category.</div>`;
+        signalPanel = `
+          <div class="signal-panel">
+            <div class="debtor-block">
+              <div class="detail-grid">${debtorItems}</div>
+            </div>
+            <div class="lien-subtabs">
+              <button class="subtab-btn ${lienStatus==='active'?'active':''}" onclick="setLienStatus(${b.id},'active')">Active (${activeCount})</button>
+              <button class="subtab-btn ${lienStatus==='terminated'?'active':''}" onclick="setLienStatus(${b.id},'terminated')">Terminated (${terminatedCount})</button>
+            </div>
+            <div class="lien-list">${lienCards}</div>
+          </div>`;
+      } else {
+        const detailItems = Object.entries(active.detail).map(([k,v])=>`<div class="detail-item"><span>${k}</span><strong>${v}</strong></div>`).join('');
+        signalPanel = `
+          <div class="signal-panel">
+            <div class="detail-grid">${detailItems}</div>
+          </div>`;
+      }
+    }
+
+    const contactBlock = revealed ? `
+      <div class="contact-block revealed">
+        <div class="contact-fields">
+          ${b.owner ? `<div><span>Owner</span><strong>${b.owner}</strong></div>` : ''}
+          <div><span>Address</span><strong>${b.address}</strong></div>
+          <div><span>Phone</span><strong>${b.phone}</strong></div>
+          <div><span>Email</span><strong>${b.email}</strong></div>
+        </div>
+        <div class="status-group">
+          ${STATUSES.map(s=>`<button class="status-btn ${s==='dead'?'dead':''} ${statusByMe[b.id]===s?'selected':''}" onclick="setStatus(${b.id},'${s}')">${STATUS_LABELS[s]}</button>`).join('')}
+        </div>
+      </div>` : `
+      <div class="contact-block locked">
+        <div class="contact-fields masked">
+          ${b.owner ? `<div><span>Owner</span><strong>*****</strong></div>` : ''}
+          <div><span>Address</span><strong>*****</strong></div>
+          <div><span>Phone</span><strong>*****</strong></div>
+          <div><span>Email</span><strong>*****</strong></div>
+        </div>
+        <button class="reveal-btn" onclick="reveal(${b.id})">Reveal contact</button>
+      </div>`;
+
+    return `
+      <div class="row">
+        <div class="row-top">
+          <div class="row-left">
+            <div class="name-line">
+              <span class="biz-name">${revealed ? b.name : maskName(b.name)}</span>
+              ${b.isNew ? '<span class="new-pill">New</span>' : ''}
+            </div>
+            <div class="industry-tag">${b.industry}</div>
+            <div class="address">${b.city}, ${b.state}</div>
+            <div class="badges">${badgesHtml}</div>
+            <button class="details-toggle" onclick="toggleDetails(${b.id})">
+              ${st.open ? 'Hide signal details' : 'View signal details'}
+              <span class="chev ${st.open?'open':''}">&#9662;</span>
+            </button>
+          </div>
+          <div class="row-right">
+            <div class="loan-label">Estimated size</div>
+            <div class="loan-est">${b.loanLabel}</div>
+            <div class="reveal-count">${countLabel}</div>
+          </div>
+        </div>
+        ${signalPanel}
+        ${contactBlock}
+      </div>`;
+  }).join('');
+
+  renderPagination(totalPages, filtered.length, start, pageItems.length);
+}
+
+function renderPagination(totalPages, totalCount, start, pageCount){
+  const el = document.getElementById('pagination');
+  if(totalPages <= 1){
+    el.innerHTML = `<div class="page-summary">Showing all ${totalCount} results</div>`;
+    return;
+  }
+  const rangeStart = start + 1;
+  const rangeEnd = start + pageCount;
+  let pageButtons = '';
+  for(let p = 1; p <= totalPages; p++){
+    pageButtons += `<button class="page-btn ${p===currentPage?'active':''}" onclick="goToPage(${p})">${p}</button>`;
+  }
+  el.innerHTML = `
+    <div class="page-summary">Showing ${rangeStart}–${rangeEnd} of ${totalCount}</div>
+    <div class="page-controls">
+      <button class="page-nav" onclick="goToPage(${currentPage-1})" ${currentPage===1?'disabled':''}>Prev</button>
+      ${pageButtons}
+      <button class="page-nav" onclick="goToPage(${currentPage+1})" ${currentPage===totalPages?'disabled':''}>Next</button>
+    </div>`;
+}
+
+
+function renderAdmin(){
+  const brokers = Array.from(new Set(adminLog.map(a=>a.broker)));
+  const select = document.getElementById('admin-broker-filter');
+  const prevVal = select.value || 'all';
+  select.innerHTML = '<option value="all">All brokers</option>' + brokers.map(b=>`<option value="${b}">${b}</option>`).join('');
+  select.value = brokers.includes(prevVal) ? prevVal : 'all';
+
+  const filterVal = select.value;
+  const rows = filterVal==='all' ? adminLog : adminLog.filter(a=>a.broker===filterVal);
+
+  const body = document.getElementById('admin-body');
+  body.innerHTML = rows.map(a=>{
+    const tag = a.status ? `<span class="status-tag ${a.status==='dead'?'dead':''}">${STATUS_LABELS[a.status]}</span>` : '<span class="status-tag none">Awaiting update</span>';
+    return `<tr><td>${a.broker}</td><td>${a.business}</td><td>${a.revealedAt}</td><td>${tag}</td></tr>`;
+  }).join('');
+}
+
+routeFromHash();
+</script>
+
+</body>
+</html>

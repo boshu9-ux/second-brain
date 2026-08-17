@@ -1,0 +1,1580 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full bg-orange-50 text-slate-800">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Client Outreach Strategy - Video Presentation</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            brand: {
+              50: '#fff7ed',
+              100: '#ffedd5',
+              200: '#fed7aa',
+              300: '#fdba74',
+              400: '#fb923c',
+              500: '#f97316',
+              600: '#ea580c',
+              700: '#c2410c',
+              900: '#7c2d12',
+            }
+          },
+          animation: {
+            'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'float': 'float 6s ease-in-out infinite',
+            'glow': 'glow 2s ease-in-out infinite alternate',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-10px)' },
+            },
+            glow: {
+              '0%': { opacity: 0.4, filter: 'drop-shadow(0 0 15px rgba(249, 115, 22, 0.4))' },
+              '100%': { opacity: 0.8, filter: 'drop-shadow(0 0 25px rgba(249, 115, 22, 0.8))' }
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #fff7ed;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #fed7aa;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #fdba74;
+    }
+
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(15, 23, 42, 0.06);
+      box-shadow: 0 4px 24px rgba(234, 88, 12, 0.06);
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.65);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(15, 23, 42, 0.05);
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #f97316 0%, #f59e0b 50%, #fbbf24 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Video Frame Canvas Animation */
+    .scene-fade-in {
+      animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.98) translateY(10px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .progress-bar-fill {
+      transition: width 0.1s linear;
+    }
+  </style>
+</head>
+<body class="h-full flex flex-col font-sans overflow-x-hidden text-slate-800 antialiased selection:bg-brand-500 selection:text-white">
+
+  <header class="border-b border-slate-200/80 bg-orange-50/90 backdrop-blur sticky top-0 z-50 px-4 lg:px-8 py-3 flex items-center justify-between">
+    <div class="flex items-center space-x-3">
+      <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-600 via-indigo-500 to-amber-400 p-0.5 shadow-lg shadow-brand-500/20">
+        <div class="w-full h-full bg-white rounded-[10px] flex items-center justify-center">
+          <i class="fa-solid font-bold fa-play text-brand-600 text-sm ml-0.5"></i>
+        </div>
+      </div>
+      <div>
+        <h1 class="font-bold text-base md:text-lg tracking-tight text-slate-800 flex items-center gap-2">
+          Client Outreach Strategy
+          <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-brand-500/10 text-brand-600 border border-brand-500/20">Video Course</span>
+        </h1>
+        <p class="text-xs text-slate-500 hidden sm:block">Interactive motion guide & cold outreach playbook for AI training sales</p>
+      </div>
+    </div>
+
+    <!-- Right Controls / Audio Voice Synth Options -->
+    <div class="flex items-center gap-3">
+      <button id="voiceToggleBtn" onclick="toggleVoice()" class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white/80 hover:bg-orange-100 text-xs font-medium text-slate-600 transition border border-slate-300/60">
+        <i id="voiceIcon" class="fa-solid fa-volume-high text-brand-600"></i>
+        <span id="voiceStatusText">AI Voice Narration: ON</span>
+      </button>
+
+      <button onclick="toggleTab('tracker')" class="px-3.5 py-1.5 rounded-lg bg-white/80 hover:bg-orange-100 text-xs font-semibold text-slate-700 border border-slate-300/60 transition flex items-center gap-2">
+        <i class="fa-solid fa-handshake"></i>
+        <span>Deal Tracker</span>
+      </button>
+
+      <button onclick="toggleTab('copydeck')" class="px-3.5 py-1.5 rounded-lg bg-gradient-to-r from-brand-600 to-amber-600 hover:from-brand-500 hover:to-amber-500 text-xs font-semibold text-white shadow-lg shadow-brand-500/20 transition flex items-center gap-2">
+        <i class="fa-solid fa-copy"></i>
+        <span>Templates Deck</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto p-3 sm:p-6 flex flex-col gap-6">
+
+    <!-- Top Navigation Tabs (Video Player Mode vs Interactive Playbook Mode) -->
+    <div class="flex items-center justify-between border-b border-slate-200 pb-2">
+      <div class="flex gap-2">
+        <button id="tab-video-btn" onclick="toggleTab('video')" class="px-4 py-2 rounded-lg font-semibold text-sm transition flex items-center gap-2 bg-brand-600/20 text-brand-700 border border-brand-500/30">
+          <i class="fa-solid fa-film"></i> Video Presentation
+        </button>
+        <button id="tab-copydeck-btn" onclick="toggleTab('copydeck')" class="px-4 py-2 rounded-lg font-semibold text-sm transition flex items-center gap-2 text-slate-500 hover:bg-white hover:text-slate-700">
+          <i class="fa-solid fa-envelope-open-text"></i> Cold Outreach Templates
+        </button>
+        <button id="tab-checklist-btn" onclick="toggleTab('checklist')" class="px-4 py-2 rounded-lg font-semibold text-sm transition flex items-center gap-2 text-slate-500 hover:bg-white hover:text-slate-700">
+          <i class="fa-solid fa-list-check"></i> Strategy Checklist
+        </button>
+        <button id="tab-tracker-btn" onclick="toggleTab('tracker')" class="px-4 py-2 rounded-lg font-semibold text-sm transition flex items-center gap-2 text-slate-500 hover:bg-white hover:text-slate-700">
+          <i class="fa-solid fa-handshake"></i> Deal Tracker
+        </button>
+        <button id="tab-sourcing-btn" onclick="toggleTab('sourcing')" class="px-4 py-2 rounded-lg font-semibold text-sm transition flex items-center gap-2 text-slate-500 hover:bg-white hover:text-slate-700">
+          <i class="fa-solid fa-magnifying-glass"></i> Sourcing Toolkit
+        </button>
+      </div>
+
+      <div class="text-xs text-slate-500 font-mono hidden md:flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+        <span>HTML5 CANVAS + KOKORO NEURAL VOICE</span>
+      </div>
+    </div>
+
+    <!-- SECTION 1: VIDEO PRESENTATION PLAYER VIEW -->
+    <div id="video-view" class="flex flex-col gap-4">
+      
+      <!-- Video Screen Frame Container -->
+      <div class="relative w-full aspect-video min-h-[360px] sm:min-h-[480px] bg-orange-50 rounded-2xl overflow-hidden border border-slate-200 shadow-2xl flex flex-col justify-between group">
+        
+        <!-- Ambient Animated Canvas Background -->
+        <canvas id="bgCanvas" class="absolute inset-0 w-full h-full opacity-40 pointer-events-none"></canvas>
+        <audio id="narrationAudio" class="hidden" preload="auto"></audio>
+
+        <!-- Video Overlay Header (Title & Scene Badge) -->
+        <div class="relative z-10 p-4 sm:p-6 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span id="sceneBadge" class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-brand-500/20 text-brand-700 border border-brand-500/30 backdrop-blur">
+              Scene 1 / 5
+            </span>
+            <h2 id="sceneTitleHeader" class="text-sm sm:text-base font-semibold text-slate-700 truncate max-w-md">
+              1. Pipeline & Tracking Setup
+            </h2>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button onclick="restartVideo()" title="Restart Video" class="w-8 h-8 rounded-lg bg-white/80 hover:bg-orange-100 text-slate-600 flex items-center justify-center border border-slate-300/50 transition">
+              <i class="fa-solid fa-rotate-left text-xs"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Video Dynamic Slide Content Stage -->
+        <div id="videoStage" class="relative z-10 flex-1 px-6 sm:px-12 py-4 flex flex-col justify-center items-center text-center scene-fade-in">
+          <!-- Slide content injected dynamically via JS -->
+        </div>
+
+        <!-- Synchronized Subtitle Overlay -->
+        <div class="relative z-20 px-6 py-2 flex justify-center">
+          <div class="bg-white/80 backdrop-blur border border-slate-300/50 rounded-xl px-4 py-2 text-center max-w-3xl shadow-xl">
+            <p id="subtitleText" class="text-xs sm:text-sm md:text-base font-medium text-slate-700 transition-all duration-300">
+              Welcome to the Client Outreach Strategy Masterclass. Let's build a pipeline that lands AI training clients.
+            </p>
+          </div>
+        </div>
+
+        <!-- Video Controls Bar -->
+        <div class="relative z-30 bg-white/90 backdrop-blur border-t border-slate-200/80 p-3 sm:p-4 flex flex-col gap-2">
+          
+          <!-- Timeline Scrubber Progress Bar -->
+          <div class="relative w-full h-2 bg-white rounded-full cursor-pointer group/timeline" id="timelineContainer" onclick="seekVideo(event)">
+            <div id="progressBar" class="absolute left-0 top-0 h-full bg-gradient-to-r from-brand-500 to-amber-400 rounded-full progress-bar-fill w-0"></div>
+            <!-- Hover indicator -->
+            <div class="absolute -top-1 opacity-0 group-hover/timeline:opacity-100 transition-opacity w-3 h-4 bg-white rounded-full shadow pointer-events-none transform -translate-x-1/2" id="scrubberHandle" style="left: 0%;"></div>
+          </div>
+
+          <!-- Bottom Control Buttons -->
+          <div class="flex items-center justify-between pt-1">
+            <div class="flex items-center gap-3">
+              <!-- Play / Pause Button -->
+              <button id="playPauseBtn" onclick="togglePlay()" class="w-10 h-10 rounded-xl bg-brand-600 hover:bg-brand-500 text-white flex items-center justify-center shadow-lg shadow-brand-600/30 transition transform active:scale-95">
+                <i id="playIcon" class="fa-solid fa-play ml-0.5"></i>
+              </button>
+
+              <!-- Prev / Next Scene -->
+              <button onclick="prevScene()" class="p-2 text-slate-500 hover:text-brand-600 transition">
+                <i class="fa-solid fa-step-backward"></i>
+              </button>
+              <button onclick="nextScene()" class="p-2 text-slate-500 hover:text-brand-600 transition">
+                <i class="fa-solid fa-step-forward"></i>
+              </button>
+
+              <!-- Timer Display -->
+              <div class="text-xs font-mono text-slate-500 ml-2">
+                <span id="currentTime">00:00</span> / <span id="totalTime">02:30</span>
+              </div>
+            </div>
+
+            <!-- Scene Quick Selector Jump Chips -->
+            <div class="hidden lg:flex items-center gap-1.5">
+              <button onclick="jumpToScene(0)" class="scene-chip px-2.5 py-1 rounded text-xs font-semibold bg-white hover:bg-orange-100 text-brand-700 border border-slate-300">1. Pipeline Setup</button>
+              <button onclick="jumpToScene(1)" class="scene-chip px-2.5 py-1 rounded text-xs font-semibold bg-white hover:bg-orange-100 text-slate-500 border border-slate-300">2. Positioning</button>
+              <button onclick="jumpToScene(2)" class="scene-chip px-2.5 py-1 rounded text-xs font-semibold bg-white hover:bg-orange-100 text-slate-500 border border-slate-300">3. Contact Sourcing</button>
+              <button onclick="jumpToScene(3)" class="scene-chip px-2.5 py-1 rounded text-xs font-semibold bg-white hover:bg-orange-100 text-slate-500 border border-slate-300">4. Cold Emailing</button>
+              <button onclick="jumpToScene(4)" class="scene-chip px-2.5 py-1 rounded text-xs font-semibold bg-white hover:bg-orange-100 text-slate-500 border border-slate-300">5. LinkedIn & Action</button>
+            </div>
+
+            <!-- Speed & Volume Settings -->
+            <div class="flex items-center gap-2">
+              <select id="speedSelect" onchange="changeSpeed(this.value)" class="bg-white text-slate-600 text-xs rounded border border-slate-300 px-2 py-1 outline-none">
+                <option value="1">1.0x Speed</option>
+                <option value="1.25">1.25x Speed</option>
+                <option value="1.5">1.5x Speed</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-2">
+        <div class="glass-panel p-4 rounded-xl border border-slate-200">
+          <div class="flex items-center gap-3 mb-2">
+            <div class="w-8 h-8 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 flex items-center justify-center">
+              <i class="fa-solid fa-bullseye"></i>
+            </div>
+            <h3 class="font-semibold text-sm text-slate-700">Same-Day Outreach</h3>
+          </div>
+          <p class="text-xs text-slate-500 leading-relaxed">
+            Send outreach within 24 hours of identifying a qualified lead. Reach out early in the week or on weekends — avoid Thursday/Friday inbox overload.
+          </p>
+        </div>
+
+        <div class="glass-panel p-4 rounded-xl border border-slate-200">
+          <div class="flex items-center gap-3 mb-2">
+            <div class="w-8 h-8 rounded-lg bg-indigo-500/10 border border-indigo-500/20 text-indigo-600 flex items-center justify-center">
+              <i class="fa-solid fa-envelope-open"></i>
+            </div>
+            <h3 class="font-semibold text-sm text-slate-700">Outreach Precision</h3>
+          </div>
+          <p class="text-xs text-slate-500 leading-relaxed">
+            Target CEOs/COOs for &lt;200 employee companies. Target Head of L&D / People Ops for 200+ employee companies. Max 2-3 contacts per company.
+          </p>
+        </div>
+
+        <div class="glass-panel p-4 rounded-xl border border-slate-200">
+          <div class="flex items-center gap-3 mb-2">
+            <div class="w-8 h-8 rounded-lg bg-amber-500/10 border border-amber-500/20 text-amber-600 flex items-center justify-center">
+              <i class="fa-solid fa-file-pdf"></i>
+            </div>
+            <h3 class="font-semibold text-sm text-slate-700">Proof & Positioning</h3>
+          </div>
+          <p class="text-xs text-slate-500 leading-relaxed">
+            Lead with business outcomes, not features. Attach a one-page case study PDF — save the full deck for the discovery call.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 2: INTERACTIVE TEMPLATES COPYDECK -->
+    <div id="copydeck-view" class="hidden flex-col gap-6">
+      <div class="glass-panel p-6 rounded-2xl border border-slate-200">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 border-b border-slate-200 pb-4">
+          <div>
+            <h2 class="text-xl font-bold text-slate-800 flex items-center gap-2">
+              <i class="fa-solid fa-bolt text-brand-600"></i>
+              Client Cold Outreach & LinkedIn Message Generator
+            </h2>
+            <p class="text-xs text-slate-500 mt-1">Select a template, customize variables, and copy ready-to-send messages.</p>
+          </div>
+
+          <!-- Variable Customizer Inputs -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+            <input type="text" id="varTargetName" placeholder="Recipient Name (e.g. Sarah)" value="Sarah" oninput="updateTemplatePreview()" class="bg-orange-50 border border-slate-300 rounded p-2 text-slate-700 focus:border-brand-500 outline-none">
+            <input type="text" id="varRole" placeholder="Contact Title (e.g. Head of People)" value="Head of People" oninput="updateTemplatePreview()" class="bg-orange-50 border border-slate-300 rounded p-2 text-slate-700 focus:border-brand-500 outline-none">
+            <input type="text" id="varCompany" placeholder="Company Name" value="Acme Corp" oninput="updateTemplatePreview()" class="bg-orange-50 border border-slate-300 rounded p-2 text-slate-700 focus:border-brand-500 outline-none">
+            <input type="text" id="varMyName" placeholder="Your Full Name" value="Alex Johnson" oninput="updateTemplatePreview()" class="bg-orange-50 border border-slate-300 rounded p-2 text-slate-700 focus:border-brand-500 outline-none">
+          </div>
+        </div>
+
+        <!-- Template Selector Buttons -->
+        <div class="flex flex-wrap gap-2 mb-6">
+          <button onclick="selectTemplate('email-cold')" class="tmpl-btn px-3 py-2 rounded-lg text-xs font-semibold bg-brand-600 text-white border border-brand-500">
+            Cold Intro Email
+          </button>
+          <button onclick="selectTemplate('email-followup')" class="tmpl-btn px-3 py-2 rounded-lg text-xs font-semibold bg-white text-slate-600 border border-slate-300 hover:bg-orange-100">
+            Follow-Up Email
+          </button>
+          <button onclick="selectTemplate('email-referral')" class="tmpl-btn px-3 py-2 rounded-lg text-xs font-semibold bg-white text-slate-600 border border-slate-300 hover:bg-orange-100">
+            Warm Intro / Referral Email
+          </button>
+          <button onclick="selectTemplate('li-cold')" class="tmpl-btn px-3 py-2 rounded-lg text-xs font-semibold bg-white text-slate-600 border border-slate-300 hover:bg-orange-100">
+            LinkedIn Short Outreach
+          </button>
+          <button onclick="selectTemplate('li-signal')" class="tmpl-btn px-3 py-2 rounded-lg text-xs font-semibold bg-white text-slate-600 border border-slate-300 hover:bg-orange-100">
+            LinkedIn Signal-Based Outreach
+          </button>
+        </div>
+
+        <!-- Subject Line Suggestions Box -->
+        <div class="bg-orange-50/90 rounded-xl p-4 border border-slate-200 mb-4">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-brand-600 mb-2 flex items-center justify-between">
+            <span><i class="fa-solid fa-heading mr-1.5"></i> High-Open Subject Line Options</span>
+            <span class="text-[10px] text-slate-500">Click to copy subject line</span>
+          </h4>
+          <div class="flex flex-wrap gap-2" id="subjectLinesContainer">
+            <!-- Subject chips injected dynamically -->
+          </div>
+        </div>
+
+        <!-- Live Preview Editor & Output -->
+        <div class="relative bg-white rounded-xl p-5 border border-slate-200 font-mono text-sm text-slate-600 leading-relaxed shadow-inner">
+          <button onclick="copyCurrentTemplate()" class="absolute top-3 right-3 px-3 py-1.5 bg-brand-600 hover:bg-brand-500 text-white text-xs font-sans font-semibold rounded-lg shadow flex items-center gap-1.5 transition">
+            <i class="fa-solid fa-copy"></i> <span id="copyBtnText">Copy Email Body</span>
+          </button>
+
+          <pre id="templatePreview" class="whitespace-pre-wrap font-sans text-sm text-slate-700">
+            Select a template above...
+          </pre>
+        </div>
+
+        <!-- Outreach Best Practices Tip Card -->
+        <div class="mt-6 p-4 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-800/90 text-xs flex gap-3 items-start">
+          <i class="fa-solid fa-lightbulb text-amber-600 text-base mt-0.5"></i>
+          <div>
+            <strong class="font-semibold text-amber-700">Outreach Email Signature Tip:</strong>
+            Always include your Phone Number, Professional Email Address, Calendly scheduling link, and Custom LinkedIn URL in your signature! Attach a one-page case study or outcomes PDF — save the full deck for the discovery call.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 3: CLIENT OUTREACH STRATEGY CHECKLIST -->
+    <div id="checklist-view" class="hidden flex-col gap-6">
+      <div class="glass-panel p-6 rounded-2xl border border-slate-200">
+        <div class="flex items-center justify-between mb-6 border-b border-slate-200 pb-4">
+          <div>
+            <h2 class="text-xl font-bold text-slate-800 flex items-center gap-2">
+              <i class="fa-solid fa-list-check text-emerald-600"></i>
+              Client Outreach Rules & Checklist Tracker
+            </h2>
+            <p class="text-xs text-slate-500 mt-1">Interactive roadmap for building consistent, high-converting outbound to land AI training clients.</p>
+          </div>
+          <div class="text-right">
+            <span id="checklistProgress" class="text-2xl font-bold text-brand-600">0%</span>
+            <p class="text-[10px] text-slate-500 uppercase tracking-wider">Completed</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+          <!-- Category 1: Pipeline & Positioning Rules -->
+          <div class="space-y-3">
+            <h3 class="text-sm font-bold text-brand-700 uppercase tracking-wider flex items-center gap-2">
+              <i class="fa-solid fa-paper-plane text-xs"></i> Pipeline & Positioning Rules
+            </h3>
+
+            <label class="flex items-start gap-3 p-3 rounded-xl bg-orange-50/60 border border-slate-200/80 hover:border-slate-300 cursor-pointer transition">
+              <input type="checkbox" onchange="updateChecklist()" class="chk-item mt-1 rounded bg-white border-slate-300 text-brand-500 focus:ring-brand-500">
+              <span class="text-xs text-slate-600 leading-relaxed">
+                <strong>Same-Day Outreach Rule:</strong> Send outreach within 24 hours of identifying a qualified target.
+              </span>
+            </label>
+
+            <label class="flex items-start gap-3 p-3 rounded-xl bg-orange-50/60 border border-slate-200/80 hover:border-slate-300 cursor-pointer transition">
+              <input type="checkbox" onchange="updateChecklist()" class="chk-item mt-1 rounded bg-white border-slate-300 text-brand-500 focus:ring-brand-500">
+              <span class="text-xs text-slate-600 leading-relaxed">
+                <strong>Optimal Send Days:</strong> Send early in the week or on weekends. Avoid Thursday and Friday when inboxes overflow.
+              </span>
+            </label>
+
+            <label class="flex items-start gap-3 p-3 rounded-xl bg-orange-50/60 border border-slate-200/80 hover:border-slate-300 cursor-pointer transition">
+              <input type="checkbox" onchange="updateChecklist()" class="chk-item mt-1 rounded bg-white border-slate-300 text-brand-500 focus:ring-brand-500">
+              <span class="text-xs text-slate-600 leading-relaxed">
+                <strong>Always Personalize:</strong> Reference something specific to the company or contact in the first line — never send a generic blast.
+              </span>
+            </label>
+
+            <label class="flex items-start gap-3 p-3 rounded-xl bg-orange-50/60 border border-slate-200/80 hover:border-slate-300 cursor-pointer transition">
+              <input type="checkbox" onchange="updateChecklist()" class="chk-item mt-1 rounded bg-white border-slate-300 text-brand-500 focus:ring-brand-500">
+              <span class="text-xs text-slate-600 leading-relaxed">
+                <strong>Proof Attached:</strong> Include a one-page case study or outcomes summary as a PDF, not a full deck.
+              </span>
+            </label>
+
+            <label class="flex items-start gap-3 p-3 rounded-xl bg-orange-50/60 border border-slate-200/80 hover:border-slate-300 cursor-pointer transition">
+              <input type="checkbox" onchange="updateChecklist()" class="chk-item mt-1 rounded bg-white border-slate-300 text-brand-500 focus:ring-brand-500">
+              <span class="text-xs text-slate-600 leading-relaxed">
+                <strong>Save the Deck:</strong> Don't attach a full slide deck cold — save the detailed walkthrough for the discovery call.
+              </span>
+            </label>
+          </div>
+
+          <!-- Category 2: Outreach & Tools -->
+          <div class="space-y-3">
+            <h3 class="text-sm font-bold text-cyan-700 uppercase tracking-wider flex items-center gap-2">
+              <i class="fa-solid fa-headset text-xs"></i> Cold Outreach & Tool Setup
+            </h3>
+
+            <label class="flex items-start gap-3 p-3 rounded-xl bg-orange-50/60 border border-slate-200/80 hover:border-slate-300 cursor-pointer transition">
+              <input type="checkbox" onchange="updateChecklist()" class="chk-item mt-1 rounded bg-white border-slate-300 text-brand-500 focus:ring-brand-500">
+              <span class="text-xs text-slate-600 leading-relaxed">
+                <strong>Tracking Stack Installed:</strong> Use a CRM (HubSpot free tier, Notion, or Streak) plus Hunter.io / Apollo (both have solid free tiers) for verified emails. Skip ZoomInfo early on — it's an enterprise product (contracts often start ~$15k/yr with no self-serve individual plan), not worth it until you have real deal volume. See the <button onclick="toggleTab('sourcing')" class="text-brand-600 hover:text-brand-700 underline underline-offset-2 font-semibold">Sourcing Toolkit</button> tab for the full cost breakdown.
+              </span>
+            </label>
+
+            <label class="flex items-start gap-3 p-3 rounded-xl bg-orange-50/60 border border-slate-200/80 hover:border-slate-300 cursor-pointer transition">
+              <input type="checkbox" onchange="updateChecklist()" class="chk-item mt-1 rounded bg-white border-slate-300 text-brand-500 focus:ring-brand-500">
+              <span class="text-xs text-slate-600 leading-relaxed">
+                <strong>Target Matching:</strong> Reach out to the CEO/COO for companies under 200 employees, or Head of L&D / People Ops / HR for companies over 200 employees.
+              </span>
+            </label>
+
+            <label class="flex items-start gap-3 p-3 rounded-xl bg-orange-50/60 border border-slate-200/80 hover:border-slate-300 cursor-pointer transition">
+              <input type="checkbox" onchange="updateChecklist()" class="chk-item mt-1 rounded bg-white border-slate-300 text-brand-500 focus:ring-brand-500">
+              <span class="text-xs text-slate-600 leading-relaxed">
+                <strong>Outreach Limit:</strong> Max 2-3 contacts per company, sent individually (never CC/BCC).
+              </span>
+            </label>
+
+            <label class="flex items-start gap-3 p-3 rounded-xl bg-orange-50/60 border border-slate-200/80 hover:border-slate-300 cursor-pointer transition">
+              <input type="checkbox" onchange="updateChecklist()" class="chk-item mt-1 rounded bg-white border-slate-300 text-brand-500 focus:ring-brand-500">
+              <span class="text-xs text-slate-600 leading-relaxed">
+                <strong>Follow Up Cadence:</strong> Set calendar reminders to follow up 5–7 days after initial outreach if no reply received. Log each prospect in the <button onclick="toggleTab('tracker')" class="text-brand-600 hover:text-brand-700 underline underline-offset-2 font-semibold">Deal Tracker</button> tab and use its one-click "Add to Google Calendar" button per row.
+              </span>
+            </label>
+
+            <label class="flex items-start gap-3 p-3 rounded-xl bg-orange-50/60 border border-slate-200/80 hover:border-slate-300 cursor-pointer transition">
+              <input type="checkbox" onchange="updateChecklist()" class="chk-item mt-1 rounded bg-white border-slate-300 text-brand-500 focus:ring-brand-500">
+              <span class="text-xs text-slate-600 leading-relaxed">
+                <strong>Peer Accountability:</strong> Join a sales or founder mastermind / accountability group to keep outreach volume consistent.
+              </span>
+            </label>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 4: CLIENT DEAL TRACKER -->
+    <div id="tracker-view" class="hidden flex-col gap-6">
+      <div class="glass-panel p-6 rounded-2xl border border-slate-200">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 border-b border-slate-200 pb-4">
+          <div>
+            <h2 class="text-xl font-bold text-slate-800 flex items-center gap-2">
+              <i class="fa-solid fa-handshake text-brand-600"></i>
+              Client Deal Tracker
+            </h2>
+            <p class="text-xs text-slate-500 mt-1">Saved locally in your browser (nothing leaves your machine). Export anytime to Excel / Notion.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="exportTrackerCSV()" class="px-3 py-1.5 rounded-lg bg-white hover:bg-orange-100 text-slate-700 text-xs font-semibold border border-slate-300 flex items-center gap-2 transition">
+              <i class="fa-solid fa-file-csv"></i> Export CSV
+            </button>
+            <button onclick="addTrackerRow()" class="px-3 py-1.5 rounded-lg bg-gradient-to-r from-brand-600 to-amber-600 hover:from-brand-500 hover:to-amber-500 text-white text-xs font-semibold shadow-lg shadow-brand-500/20 flex items-center gap-2 transition">
+              <i class="fa-solid fa-plus"></i> Add Prospect
+            </button>
+          </div>
+        </div>
+
+        <!-- Stat Summary Row -->
+        <div class="grid grid-cols-3 gap-3 mb-5">
+          <div class="p-3 rounded-xl bg-orange-50/60 border border-slate-200 text-center">
+            <div id="statTotalApps" class="text-xl font-bold text-brand-600">0</div>
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 mt-0.5">Total Prospects</div>
+          </div>
+          <div class="p-3 rounded-xl bg-orange-50/60 border border-slate-200 text-center">
+            <div id="statActiveApps" class="text-xl font-bold text-emerald-600">0</div>
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 mt-0.5">Active (In Progress)</div>
+          </div>
+          <div class="p-3 rounded-xl bg-orange-50/60 border border-slate-200 text-center">
+            <div id="statDueFollowups" class="text-xl font-bold text-amber-600">0</div>
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 mt-0.5">Follow-Ups Due</div>
+          </div>
+        </div>
+
+        <!-- Table -->
+        <div class="overflow-x-auto rounded-xl border border-slate-200">
+          <table class="w-full text-xs text-left border-collapse min-w-[920px]">
+            <thead>
+              <tr class="bg-orange-50/80 text-slate-500 uppercase tracking-wider text-[10px]">
+                <th class="p-3 font-semibold">Company</th>
+                <th class="p-3 font-semibold">Contact Title</th>
+                <th class="p-3 font-semibold">First Contact</th>
+                <th class="p-3 font-semibold text-center">Outreach Sent</th>
+                <th class="p-3 font-semibold">Follow-Up Date</th>
+                <th class="p-3 font-semibold">Status</th>
+                <th class="p-3 font-semibold">Notes</th>
+                <th class="p-3 font-semibold text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="trackerTableBody"></tbody>
+          </table>
+        </div>
+        <p id="trackerEmptyState" class="text-center text-slate-500 text-xs py-8 hidden">No prospects yet — click "Add Prospect" to start tracking.</p>
+
+        <div class="mt-6 p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-800/90 text-xs flex gap-3 items-start">
+          <i class="fa-solid fa-calendar-check text-emerald-600 text-base mt-0.5"></i>
+          <div>
+            <strong class="font-semibold text-emerald-700">Google Calendar Tip:</strong>
+            Set a Follow-Up Date on any row, then click the <i class="fa-solid fa-calendar-plus"></i> icon in Actions — it opens a pre-filled Google Calendar event so you never miss a 5-7 day follow-up window. No sign-in or setup needed; it uses Google's own quick-add link, so your data never leaves this page.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 5: SOURCING TOOLKIT -->
+    <div id="sourcing-view" class="hidden flex-col gap-6">
+      <div class="glass-panel p-6 rounded-2xl border border-slate-200">
+        <div class="mb-6 border-b border-slate-200 pb-4">
+          <h2 class="text-xl font-bold text-slate-800 flex items-center gap-2">
+            <i class="fa-solid fa-magnifying-glass text-brand-600"></i>
+            Decision-Maker Sourcing Toolkit
+          </h2>
+          <p class="text-xs text-slate-500 mt-1">Generate ready-to-use search strings for finding HR, People Ops, and L&D leaders (or CEOs at smaller companies) who are a fit for AI training, then copy them straight into Google or LinkedIn.</p>
+        </div>
+
+        <!-- Query Inputs -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-5">
+          <div>
+            <label class="text-[10px] uppercase tracking-wider text-slate-500 font-semibold mb-1 block">Industry / Keyword</label>
+            <input type="text" id="srcIndustry" placeholder="e.g. professional services" value="professional services" oninput="generateSourcingQueries()" class="w-full bg-orange-50 border border-slate-300 rounded p-2.5 text-sm text-slate-700 focus:border-brand-500 outline-none">
+          </div>
+          <div>
+            <label class="text-[10px] uppercase tracking-wider text-slate-500 font-semibold mb-1 block">Location</label>
+            <input type="text" id="srcLocation" placeholder="e.g. Chicago, IL" value="Chicago, IL" oninput="generateSourcingQueries()" class="w-full bg-orange-50 border border-slate-300 rounded p-2.5 text-sm text-slate-700 focus:border-brand-500 outline-none">
+          </div>
+          <div>
+            <label class="text-[10px] uppercase tracking-wider text-slate-500 font-semibold mb-1 block">Signal Year (funding / hiring, optional)</label>
+            <input type="text" id="srcYear" placeholder="e.g. 2025" value="2025" oninput="generateSourcingQueries()" class="w-full bg-orange-50 border border-slate-300 rounded p-2.5 text-sm text-slate-700 focus:border-brand-500 outline-none">
+          </div>
+        </div>
+
+        <div id="sourcingQueriesContainer" class="space-y-3 mb-6"></div>
+
+        <div class="p-4 rounded-xl bg-indigo-500/10 border border-indigo-500/20 text-indigo-800/90 text-xs flex gap-3 items-start mb-6">
+          <i class="fa-solid fa-circle-info text-indigo-600 text-base mt-0.5"></i>
+          <div>
+            <strong class="font-semibold text-indigo-700">How to use these:</strong> Paste the Google ones straight into google.com. Paste the LinkedIn boolean string into LinkedIn's own search bar, then filter the sidebar by <strong>Company headcount</strong> and <strong>Location</strong>. The "recently funded" and "hiring for AI roles" queries surface companies that are actively scaling their AI usage — exactly when training budget gets approved.
+          </div>
+        </div>
+
+        <!-- Tool Cost Reference -->
+        <h3 class="text-sm font-bold text-brand-700 uppercase tracking-wider flex items-center gap-2 mb-3">
+          <i class="fa-solid fa-sack-dollar text-xs"></i> Sourcing Tool Cost Reference
+        </h3>
+        <div class="overflow-x-auto rounded-xl border border-slate-200">
+          <table class="w-full text-xs text-left border-collapse min-w-[720px]">
+            <thead>
+              <tr class="bg-orange-50/80 text-slate-500 uppercase tracking-wider text-[10px]">
+                <th class="p-3 font-semibold">Tool</th>
+                <th class="p-3 font-semibold">Use</th>
+                <th class="p-3 font-semibold">Cost Tier</th>
+                <th class="p-3 font-semibold">Note</th>
+              </tr>
+            </thead>
+            <tbody class="text-slate-600">
+              <tr class="border-t border-slate-200/60">
+                <td class="p-3 font-semibold text-slate-800">Hunter.io</td>
+                <td class="p-3">Find / verify email formats</td>
+                <td class="p-3"><span class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 text-[10px] font-bold">FREE tier</span></td>
+                <td class="p-3 text-slate-500">25 searches/mo free — usually enough for early-stage outbound.</td>
+              </tr>
+              <tr class="border-t border-slate-200/60">
+                <td class="p-3 font-semibold text-slate-800">Apollo.io</td>
+                <td class="p-3">Contact + email discovery</td>
+                <td class="p-3"><span class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 text-[10px] font-bold">FREE tier</span></td>
+                <td class="p-3 text-slate-500">~50 free credits/mo, no card required.</td>
+              </tr>
+              <tr class="border-t border-slate-200/60">
+                <td class="p-3 font-semibold text-slate-800">Streak</td>
+                <td class="p-3">Email open tracking (Gmail)</td>
+                <td class="p-3"><span class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 text-[10px] font-bold">FREE tier</span></td>
+                <td class="p-3 text-slate-500">Free plan covers typical early-stage outreach volume.</td>
+              </tr>
+              <tr class="border-t border-slate-200/60">
+                <td class="p-3 font-semibold text-slate-800">RocketReach</td>
+                <td class="p-3">Contact discovery</td>
+                <td class="p-3"><span class="px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-600 text-[10px] font-bold">LOW-COST</span></td>
+                <td class="p-3 text-slate-500">Cheaper paid plans if the free tiers above run out.</td>
+              </tr>
+              <tr class="border-t border-slate-200/60">
+                <td class="p-3 font-semibold text-slate-800">LinkedIn Sales Navigator</td>
+                <td class="p-3">Advanced people search</td>
+                <td class="p-3"><span class="px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-600 text-[10px] font-bold">~$99/mo</span></td>
+                <td class="p-3 text-slate-500">Only worth it if sourcing contacts is a real bottleneck.</td>
+              </tr>
+              <tr class="border-t border-slate-200/60 bg-rose-500/5">
+                <td class="p-3 font-semibold text-slate-800">ZoomInfo</td>
+                <td class="p-3">Contact / email database</td>
+                <td class="p-3"><span class="px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-600 text-[10px] font-bold">$$$$ Enterprise</span></td>
+                <td class="p-3 text-slate-500">Contracts often start ~$15k/yr with no self-serve individual plan. <strong class="text-rose-700">Skip it early on</strong> — use Hunter.io / Apollo free tiers instead, and revisit once you have real deal volume and a sourcing budget.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    /* ==========================================================================
+       1. DATA STRUCTURES: SCENES & TEMPLATES
+       ========================================================================== */
+    const scenes = [
+      {
+        id: 1,
+        title: "1. Pipeline & Tracking Setup",
+        duration: 25, // seconds
+        subtitles: [
+          { time: 0, text: "Welcome! Selling AI training to companies is a numbers game. Consistent outreach and a real pipeline beat one-off pitches every time." },
+          { time: 6, text: "Track every prospect in a CRM or spreadsheet: Company, Contact, Outreach Sent, Discovery Call, and Follow-up dates." },
+          { time: 13, text: "Build a simple one-pager showing outcomes: faster onboarding, safer AI use, and measurable productivity gains." },
+          { time: 20, text: "Set calendar reminders to follow up 5 to 7 days after your first outreach if you haven't heard back." }
+        ],
+        html: `
+          <div class="max-w-3xl mx-auto space-y-6">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-600 text-xs font-semibold">
+              <i class="fa-solid fa-compass"></i> Pillar 1: Pipeline & Tracking
+            </div>
+            <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-800 tracking-tight">
+              Build Your Client <span class="gradient-text">Pipeline System</span>
+            </h2>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+              <div class="p-3 rounded-xl bg-white/80 border border-slate-300 text-left">
+                <i class="fa-solid fa-table-list text-brand-600 text-lg mb-2"></i>
+                <div class="font-bold text-xs text-slate-800">CRM / Deal Tracker</div>
+                <div class="text-[10px] text-slate-500">HubSpot free tier, Notion, or this tool's own tracker</div>
+              </div>
+              <div class="p-3 rounded-xl bg-white/80 border border-slate-300 text-left">
+                <i class="fa-solid fa-magnifying-glass text-cyan-600 text-lg mb-2"></i>
+                <div class="font-bold text-xs text-slate-800">Apollo.io</div>
+                <div class="text-[10px] text-slate-500">Verified contact & email discovery</div>
+              </div>
+              <div class="p-3 rounded-xl bg-white/80 border border-slate-300 text-left">
+                <i class="fa-solid fa-envelope-circle-check text-emerald-600 text-lg mb-2"></i>
+                <div class="font-bold text-xs text-slate-800">Hunter.io</div>
+                <div class="text-[10px] text-slate-500">Email verification, free tier</div>
+              </div>
+              <div class="p-3 rounded-xl bg-white/80 border border-slate-300 text-left">
+                <i class="fa-solid fa-file-lines text-amber-600 text-lg mb-2"></i>
+                <div class="font-bold text-xs text-slate-800">Case Study One-Pager</div>
+                <div class="text-[10px] text-slate-500">Proof of outcomes: time saved, productivity gained</div>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 2,
+        title: "2. Offer & Positioning Strategy",
+        duration: 30,
+        subtitles: [
+          { time: 0, text: "Lead with business outcomes, not features. 'Cut onboarding time by 30 percent' beats 'We teach ChatGPT prompting'." },
+          { time: 7, text: "Have one clear offer: a half-day workshop, a role-based ChatGPT and Claude bootcamp, or an ongoing AI enablement program." },
+          { time: 14, text: "Back it up with a short case study or a free 20-minute AI readiness assessment call." },
+          { time: 21, text: "Skip generic pitch decks. Tailor the first slide to the specific company and their industry." }
+        ],
+        html: `
+          <div class="max-w-3xl mx-auto space-y-6">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 text-xs font-semibold">
+              <i class="fa-solid fa-file-lines"></i> Pillar 2: Offer Rules
+            </div>
+            <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-800 tracking-tight">
+              High-Impact <span class="gradient-text">Offer Positioning</span>
+            </h2>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-left">
+              <div class="p-4 rounded-xl bg-white/60 border border-slate-300">
+                <div class="text-brand-600 font-bold text-sm mb-1"><i class="fa-solid fa-chart-line mr-1"></i> Impact First</div>
+                <p class="text-xs text-slate-600">Highlight measurable outcomes (e.g., 'Cut onboarding time by 30%'), not generic feature lists.</p>
+              </div>
+              <div class="p-4 rounded-xl bg-white/60 border border-slate-300">
+                <div class="text-cyan-600 font-bold text-sm mb-1"><i class="fa-solid fa-bullseye mr-1"></i> One Clear Offer</div>
+                <p class="text-xs text-slate-600">A half-day workshop, a role-based bootcamp, or an ongoing enablement program — pick one to lead with.</p>
+              </div>
+              <div class="p-4 rounded-xl bg-white/60 border border-slate-300">
+                <div class="text-rose-600 font-bold text-sm mb-1"><i class="fa-solid fa-ban mr-1"></i> Skip the Full Deck</div>
+                <p class="text-xs text-slate-600">Don't attach a 20-slide deck cold. Save the detailed walkthrough for the discovery call.</p>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 3,
+        title: "3. Decision-Maker Targeting & Contact Discovery",
+        duration: 30,
+        subtitles: [
+          { time: 0, text: "Send your outreach the same day you identify a qualified target. Timing matters more than perfection." },
+          { time: 7, text: "For companies under 200 employees, target the CEO or COO directly. For larger companies, target Heads of L&D, People Ops, or HR." },
+          { time: 15, text: "Use tools like Apollo, Hunter, or LinkedIn Sales Navigator to find verified emails for L&D and People leaders." },
+          { time: 22, text: "Reach out to no more than 2 to 3 people per company, and always personalize each message." }
+        ],
+        html: `
+          <div class="max-w-3xl mx-auto space-y-6">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-600 text-xs font-semibold">
+              <i class="fa-solid fa-radar"></i> Pillar 3: Targeting Strategy
+            </div>
+            <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-800 tracking-tight">
+              Targeting <span class="gradient-text">Decision Makers</span>
+            </h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-left">
+              <div class="p-4 rounded-xl bg-white/80 border border-slate-300 flex gap-4 items-center">
+                <div class="w-12 h-12 rounded-xl bg-brand-500/20 text-brand-600 flex items-center justify-center shrink-0 text-xl font-bold">&lt; 200</div>
+                <div>
+                  <div class="font-bold text-sm text-slate-800">Small Companies (&lt;200)</div>
+                  <p class="text-xs text-slate-500">Target the <strong>CEO / COO</strong> directly. Smaller teams have higher direct response rates.</p>
+                </div>
+              </div>
+              <div class="p-4 rounded-xl bg-white/80 border border-slate-300 flex gap-4 items-center">
+                <div class="w-12 h-12 rounded-xl bg-cyan-500/20 text-cyan-600 flex items-center justify-center shrink-0 text-xl font-bold">200+</div>
+                <div>
+                  <div class="font-bold text-sm text-slate-800">Mid/Large Companies (200+)</div>
+                  <p class="text-xs text-slate-500">Target <strong>Head of L&D, People Ops & HR</strong> leaders on LinkedIn.</p>
+                </div>
+              </div>
+            </div>
+            <div class="p-3 rounded-xl bg-orange-50 border border-slate-200 flex justify-around text-xs text-slate-500">
+              <span><i class="fa-solid fa-check text-emerald-600 mr-1"></i> Hunter for email verification</span>
+              <span><i class="fa-solid fa-check text-emerald-600 mr-1"></i> Apollo for contact discovery</span>
+              <span><i class="fa-solid fa-check text-emerald-600 mr-1"></i> Max 2-3 outreach emails</span>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 4,
+        title: "4. Cold Email Anatomy & Timing",
+        duration: 30,
+        subtitles: [
+          { time: 0, text: "Send outreach early in the week or on weekends. Avoid Thursday and Friday when inboxes overflow." },
+          { time: 7, text: "Craft compelling subject lines like 'Quick question about your AI rollout' or 'Cutting onboarding time with AI training'." },
+          { time: 15, text: "Keep cold emails concise: name a specific pain point, mention a fast outcome, and offer a low-commitment next step." },
+          { time: 22, text: "Always include a complete signature: phone, email, Calendly link, and a link to a one-page case study." }
+        ],
+        html: `
+          <div class="max-w-3xl mx-auto space-y-5">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-600 text-xs font-semibold">
+              <i class="fa-solid fa-paper-plane"></i> Pillar 4: Cold Email Design
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-800 tracking-tight">
+              Anatomy of a <span class="gradient-text">High-Converting Cold Email</span>
+            </h2>
+            <div class="bg-white p-4 rounded-xl border border-slate-200 text-left font-mono text-xs text-slate-600 space-y-2">
+              <div class="text-brand-600 font-bold border-b border-slate-200 pb-2">
+                Subject: Quick question about [Company]'s AI rollout
+              </div>
+              <p>Hi [Name],</p>
+              <p class="text-slate-500">I help teams like [Company] get genuinely fluent in ChatGPT and Claude through hands-on training, not just a slide deck.</p>
+              <p class="text-slate-500">Would love to share what's worked for similar teams — open to a quick 15-20 minute call?</p>
+              <div class="pt-2 border-t border-slate-200/80 text-[11px] text-slate-500">
+                Include: [Name] | [Phone] | [Email] | [Calendly Link] | [LinkedIn URL]
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 5,
+        title: "5. LinkedIn Tactics & Action Blueprint",
+        duration: 25,
+        subtitles: [
+          { time: 0, text: "On LinkedIn, keep messages tight and punchy under 100 words. Ask for a quick 15 to 20 minute intro call." },
+          { time: 7, text: "Target leaders posting about AI adoption, upskilling, or hiring for AI-related roles — they're already primed for the conversation." },
+          { time: 14, text: "Follow up exactly 5 to 7 days after your initial message. Most replies come on the second or third touch." },
+          { time: 20, text: "You're now ready! Use our embedded Templates Deck to customize and send your client outreach today." }
+        ],
+        html: `
+          <div class="max-w-3xl mx-auto space-y-6">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-600 text-xs font-semibold">
+              <i class="fa-brands fa-linkedin"></i> Pillar 5: Execution Blueprint
+            </div>
+            <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-800 tracking-tight">
+              Ready to <span class="gradient-text">Execute Your Strategy?</span>
+            </h2>
+            <div class="flex justify-center gap-4 pt-2">
+              <button onclick="toggleTab('copydeck')" class="px-6 py-3 rounded-xl bg-gradient-to-r from-brand-600 to-amber-600 hover:from-brand-500 hover:to-amber-500 text-white font-bold text-sm shadow-xl shadow-brand-500/25 transition transform hover:scale-105">
+                <i class="fa-solid fa-copy mr-2"></i> Open Template Generator
+              </button>
+              <button onclick="toggleTab('checklist')" class="px-6 py-3 rounded-xl bg-white hover:bg-orange-100 text-slate-700 font-bold text-sm border border-slate-300 transition">
+                <i class="fa-solid fa-list-check mr-2"></i> View Checklist
+              </button>
+            </div>
+          </div>
+        `
+      }
+    ];
+
+    /* Templates Database */
+    const templates = {
+      'email-cold': {
+        subjects: [
+          "Quick question about [Company]'s AI rollout",
+          'Cutting onboarding time with AI training',
+          "Idea for [Company]'s AI upskilling"
+        ],
+        body: `Hi [Name],
+
+I hope you're doing well! My name is [MyName] — I help companies like [Company] get their teams genuinely fluent in ChatGPT and Claude through hands-on AI training.
+
+A lot of teams are experimenting with AI on their own without a clear system, which usually means slower adoption and inconsistent results. I've helped similar companies cut onboarding and busywork time significantly with a focused, role-based training session.
+
+Would you be open to a quick 15-20 minute call to see if this could be a fit for [Company]? Feel free to grab time directly on my calendar: [Calendly Link].
+
+Best,
+[MyName]
+Phone: [Your Phone]
+Email: [Your Email]
+Calendly: [Calendly Link]
+LinkedIn: [LinkedIn URL]`
+      },
+      'email-followup': {
+        subjects: [
+          'Following Up on AI Training for [Company]',
+          'Quick Follow-Up on My Last Note'
+        ],
+        body: `Hi [Name],
+
+I wanted to follow up on my note last week about AI training for [Company]'s team.
+
+I know things get busy, so no worries if now isn't the right time. If it's helpful, I put together a quick one-pager on how the training works and what a typical team sees afterward — happy to send it over, or we could hop on a quick 15-minute call: [Calendly Link].
+
+If you're not the right person for this, I'd really appreciate a pointer to whoever leads on AI adoption or L&D at [Company].
+
+Best,
+[MyName]
+Phone: [Your Phone]
+Email: [Your Email]
+Calendly: [Calendly Link]
+LinkedIn: [LinkedIn URL]`
+      },
+      'email-referral': {
+        subjects: [
+          '[Mutual Contact] Suggested I Reach Out',
+          'Referred by [Name]',
+          "Idea for [Company]'s AI Adoption"
+        ],
+        body: `Hi [Name],
+
+[MyName] here — I run AI training programs (ChatGPT & Claude) for companies, and your name came up as someone worth connecting with at [Company].
+
+I'd love to learn more about how your team is using AI today and share a bit about what's worked well for similar companies. Would you have 15-20 minutes this week or next? Here's my Calendly: [Calendly Link].
+
+Best,
+[MyName]
+Phone: [Your Phone]
+Email: [Your Email]
+Calendly: [Calendly Link]
+LinkedIn: [LinkedIn URL]`
+      },
+      'li-cold': {
+        subjects: ['LinkedIn Direct Message'],
+        body: `Hi [Name]! I'm [MyName] — I help teams like [Company]'s get genuinely fluent in ChatGPT and Claude through hands-on training, not just a slide deck. Curious how your team is approaching AI adoption right now — open to a quick 15-minute chat?`
+      },
+      'li-signal': {
+        subjects: ['LinkedIn DM - AI Adoption Signal'],
+        body: `Hi [Name]! Saw your post about [Company]'s AI rollout / hiring for AI-related roles — that's exactly the stage where hands-on ChatGPT & Claude training makes the biggest difference. Would love to share what's worked for similar teams. Free for a quick call this week or next?`
+      }
+    };
+
+    /* ==========================================================================
+       2. STATE & INITIALIZATION
+       ========================================================================== */
+    let currentSceneIndex = 0;
+    let isPlaying = false;
+    let sceneTimer = null;
+    let currentSceneTime = 0;
+    let voiceEnabled = true;
+    let playbackSpeed = 1;
+    let activeTemplateKey = 'email-cold';
+    let lastSpokenCueKey = null; // "sceneIndex:cueIndex" of the clip currently playing
+
+    // Calculate total duration across all scenes
+    const totalVideoDuration = scenes.reduce((acc, s) => acc + s.duration, 0);
+
+    /* ==========================================================================
+       3. PLAYER CONTROL FUNCTIONS
+       ========================================================================== */
+    window.onload = function() {
+      initBgCanvas();
+      renderScene(0);
+      updateTotalTimeDisplay();
+      selectTemplate('email-cold');
+      loadTrackerData();
+      renderTrackerTable();
+      generateSourcingQueries();
+    };
+
+    function renderScene(index) {
+      currentSceneIndex = index;
+      currentSceneTime = 0;
+      const scene = scenes[index];
+
+      // Update Scene Badge & Header
+      document.getElementById('sceneBadge').textContent = `Scene ${index + 1} / ${scenes.length}`;
+      document.getElementById('sceneTitleHeader').textContent = scene.title;
+
+      // Update Video Stage HTML
+      const stage = document.getElementById('videoStage');
+      stage.classList.remove('scene-fade-in');
+      void stage.offsetWidth; // Trigger reflow
+      stage.innerHTML = scene.html;
+      stage.classList.add('scene-fade-in');
+
+      // Update Subtitle
+      updateSubtitle(0);
+
+      // Update Scrubber Progress
+      updateProgressDisplay();
+
+      // Update active scene chip
+      document.querySelectorAll('.scene-chip').forEach((chip, i) => {
+        if (i === index) {
+          chip.className = "scene-chip px-2.5 py-1 rounded text-xs font-semibold bg-brand-600 text-white border border-brand-500 shadow";
+        } else {
+          chip.className = "scene-chip px-2.5 py-1 rounded text-xs font-semibold bg-white hover:bg-orange-100 text-slate-500 border border-slate-300";
+        }
+      });
+
+      if (isPlaying) {
+        syncNarration();
+      }
+    }
+
+    function togglePlay() {
+      if (isPlaying) {
+        pauseVideo();
+      } else {
+        playVideo();
+      }
+    }
+
+    function playVideo() {
+      isPlaying = true;
+      document.getElementById('playIcon').className = "fa-solid fa-pause";
+      syncNarration();
+
+      clearInterval(sceneTimer);
+      sceneTimer = setInterval(() => {
+        currentSceneTime += 0.5 * playbackSpeed;
+        const scene = scenes[currentSceneIndex];
+
+        updateSubtitle(currentSceneTime);
+        syncNarration();
+        updateProgressDisplay();
+
+        if (currentSceneTime >= scene.duration) {
+          if (currentSceneIndex < scenes.length - 1) {
+            nextScene();
+          } else {
+            pauseVideo();
+            currentSceneTime = scene.duration;
+            updateProgressDisplay();
+          }
+        }
+      }, 500 / playbackSpeed);
+    }
+
+    function pauseVideo() {
+      isPlaying = false;
+      document.getElementById('playIcon').className = "fa-solid fa-play ml-0.5";
+      clearInterval(sceneTimer);
+      const audioEl = document.getElementById('narrationAudio');
+      if (audioEl) audioEl.pause();
+    }
+
+    function restartVideo() {
+      pauseVideo();
+      currentSceneIndex = 0;
+      currentSceneTime = 0;
+      renderScene(0);
+    }
+
+    function nextScene() {
+      if (currentSceneIndex < scenes.length - 1) {
+        const wasPlaying = isPlaying;
+        pauseVideo();
+        renderScene(currentSceneIndex + 1);
+        if (wasPlaying) playVideo();
+      }
+    }
+
+    function prevScene() {
+      if (currentSceneIndex > 0) {
+        const wasPlaying = isPlaying;
+        pauseVideo();
+        renderScene(currentSceneIndex - 1);
+        if (wasPlaying) playVideo();
+      }
+    }
+
+    function jumpToScene(index) {
+      const wasPlaying = isPlaying;
+      pauseVideo();
+      renderScene(index);
+      if (wasPlaying) playVideo();
+    }
+
+    function changeSpeed(val) {
+      playbackSpeed = parseFloat(val);
+      const audioEl = document.getElementById('narrationAudio');
+      if (audioEl) audioEl.playbackRate = playbackSpeed;
+      if (isPlaying) {
+        pauseVideo();
+        playVideo();
+      }
+    }
+
+    function toggleVoice() {
+      voiceEnabled = !voiceEnabled;
+      const icon = document.getElementById('voiceIcon');
+      const text = document.getElementById('voiceStatusText');
+
+      if (voiceEnabled) {
+        icon.className = "fa-solid fa-volume-high text-brand-600";
+        text.textContent = "AI Voice Narration: ON";
+        if (isPlaying) syncNarration();
+      } else {
+        icon.className = "fa-solid fa-volume-xmark text-slate-500";
+        text.textContent = "AI Voice Narration: OFF";
+        const audioEl = document.getElementById('narrationAudio');
+        if (audioEl) audioEl.pause();
+      }
+    }
+
+    /* ==========================================================================
+       4. NARRATION (pre-rendered Kokoro clips) & SUBTITLES
+       ========================================================================== */
+    function getActiveCueIndex(scene, timeSec) {
+      let idx = 0;
+      scene.subtitles.forEach((sub, i) => {
+        if (timeSec >= sub.time) idx = i;
+      });
+      return idx;
+    }
+
+    function updateSubtitle(timeSec) {
+      const scene = scenes[currentSceneIndex];
+      const currentSub = scene.subtitles[getActiveCueIndex(scene, timeSec)].text;
+
+      const subElem = document.getElementById('subtitleText');
+      if (subElem.textContent !== currentSub) {
+        subElem.style.opacity = 0;
+        setTimeout(() => {
+          subElem.textContent = currentSub;
+          subElem.style.opacity = 1;
+        }, 150);
+      }
+    }
+
+    // Plays the pre-rendered Kokoro clip for one subtitle cue. Filenames are
+    // assets/audio/scene{N}-{cueIndex}.wav, 1-indexed by scene to match the
+    // scenes[] array's own 1-based "id" field.
+    function playCueAudio(sceneIndex, cueIndex) {
+      const audioEl = document.getElementById('narrationAudio');
+      if (!audioEl) return;
+      audioEl.pause();
+      audioEl.src = `assets_client/audio/scene${sceneIndex + 1}-${cueIndex}.wav`;
+      audioEl.playbackRate = playbackSpeed;
+      audioEl.currentTime = 0;
+      audioEl.play().catch(() => {
+        /* Autoplay can be blocked before the first user gesture; the Play
+           button click that got us here satisfies that in every mainstream
+           browser, so this is just a defensive no-op. */
+      });
+    }
+
+    // Called on every playback tick (and on scene change). Starts a new clip
+    // only when the active cue actually changes; otherwise just makes sure a
+    // paused clip resumes (e.g. after togglePlay) rather than restarting it.
+    function syncNarration() {
+      if (!voiceEnabled) return;
+      const audioEl = document.getElementById('narrationAudio');
+      if (!audioEl) return;
+
+      const scene = scenes[currentSceneIndex];
+      const cueIndex = getActiveCueIndex(scene, currentSceneTime);
+      const key = currentSceneIndex + ':' + cueIndex;
+
+      if (key !== lastSpokenCueKey) {
+        lastSpokenCueKey = key;
+        playCueAudio(currentSceneIndex, cueIndex);
+      } else if (audioEl.paused && audioEl.src) {
+        audioEl.playbackRate = playbackSpeed;
+        audioEl.play().catch(() => {});
+      }
+    }
+
+    /* Progress Display Calculation */
+    function updateProgressDisplay() {
+      // Calculate elapsed time prior to current scene
+      let elapsedBefore = 0;
+      for (let i = 0; i < currentSceneIndex; i++) {
+        elapsedBefore += scenes[i].duration;
+      }
+
+      const currentTotalElapsed = elapsedBefore + currentSceneTime;
+      const percent = Math.min(100, (currentTotalElapsed / totalVideoDuration) * 100);
+
+      document.getElementById('progressBar').style.width = percent + '%';
+      document.getElementById('scrubberHandle').style.left = percent + '%';
+
+      // Current time text
+      const mins = Math.floor(currentTotalElapsed / 60);
+      const secs = Math.floor(currentTotalElapsed % 60);
+      document.getElementById('currentTime').textContent = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+    }
+
+    function updateTotalTimeDisplay() {
+      const mins = Math.floor(totalVideoDuration / 60);
+      const secs = Math.floor(totalVideoDuration % 60);
+      document.getElementById('totalTime').textContent = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+    }
+
+    function seekVideo(e) {
+      const rect = e.currentTarget.getBoundingClientRect();
+      const clickX = e.clientX - rect.left;
+      const width = rect.width;
+      const targetPercent = clickX / width;
+      const targetTotalSec = targetPercent * totalVideoDuration;
+
+      // Find scene corresponding to targetTotalSec
+      let acc = 0;
+      for (let i = 0; i < scenes.length; i++) {
+        if (targetTotalSec <= acc + scenes[i].duration) {
+          const wasPlaying = isPlaying;
+          pauseVideo();
+          currentSceneIndex = i;
+          currentSceneTime = targetTotalSec - acc;
+          renderScene(i);
+          if (wasPlaying) playVideo();
+          return;
+        }
+        acc += scenes[i].duration;
+      }
+    }
+
+    /* ==========================================================================
+       5. INTERACTIVE TAB NAVIGATION & TEMPLATES GENERATOR
+       ========================================================================== */
+    function toggleTab(tab) {
+      pauseVideo();
+      const views = ['video', 'copydeck', 'checklist', 'tracker', 'sourcing'];
+      
+      views.forEach(v => {
+        const elem = document.getElementById(`${v}-view`);
+        const btn = document.getElementById(`tab-${v}-btn`);
+        if (v === tab) {
+          elem.classList.remove('hidden');
+          elem.classList.add('flex');
+          if (btn) {
+            btn.className = "px-4 py-2 rounded-lg font-semibold text-sm transition flex items-center gap-2 bg-brand-600/20 text-brand-700 border border-brand-500/30";
+          }
+        } else {
+          elem.classList.add('hidden');
+          elem.classList.remove('flex');
+          if (btn) {
+            btn.className = "px-4 py-2 rounded-lg font-semibold text-sm transition flex items-center gap-2 text-slate-500 hover:bg-white hover:text-slate-700";
+          }
+        }
+      });
+    }
+
+    function selectTemplate(key) {
+      activeTemplateKey = key;
+      document.querySelectorAll('.tmpl-btn').forEach(btn => {
+        btn.className = "tmpl-btn px-3 py-2 rounded-lg text-xs font-semibold bg-white text-slate-600 border border-slate-300 hover:bg-orange-100";
+      });
+      event.target.className = "tmpl-btn px-3 py-2 rounded-lg text-xs font-semibold bg-brand-600 text-white border border-brand-500";
+
+      // Render Subject Chips
+      const subjContainer = document.getElementById('subjectLinesContainer');
+      subjContainer.innerHTML = '';
+      templates[key].subjects.forEach(subj => {
+        const chip = document.createElement('button');
+        chip.className = "px-3 py-1 rounded-full bg-white hover:bg-brand-100 text-slate-600 hover:text-brand-700 text-xs border border-slate-300 transition flex items-center gap-1.5";
+        chip.innerHTML = `<i class="fa-regular fa-copy text-[10px]"></i> ${subj}`;
+        chip.onclick = () => {
+          const filled = fillVariables(subj);
+          copyToClipboard(filled);
+          chip.innerHTML = `<i class="fa-solid fa-check text-emerald-600 text-[10px]"></i> Copied Subject!`;
+          setTimeout(() => {
+            chip.innerHTML = `<i class="fa-regular fa-copy text-[10px]"></i> ${subj}`;
+          }, 2000);
+        };
+        subjContainer.appendChild(chip);
+      });
+
+      updateTemplatePreview();
+    }
+
+    function fillVariables(str) {
+      const targetName = document.getElementById('varTargetName').value || '[Name]';
+      const role = document.getElementById('varRole').value || '[Role]';
+      const company = document.getElementById('varCompany').value || '[Company]';
+      const myName = document.getElementById('varMyName').value || '[MyName]';
+
+      return str
+        .replaceAll('[Name]', targetName)
+        .replaceAll('[Role]', role)
+        .replaceAll('[Company]', company)
+        .replaceAll('[MyName]', myName);
+    }
+
+    function updateTemplatePreview() {
+      const rawBody = templates[activeTemplateKey].body;
+      const filled = fillVariables(rawBody);
+      document.getElementById('templatePreview').textContent = filled;
+    }
+
+    function copyCurrentTemplate() {
+      const text = document.getElementById('templatePreview').textContent;
+      copyToClipboard(text);
+      const btnText = document.getElementById('copyBtnText');
+      btnText.textContent = "Copied to Clipboard!";
+      setTimeout(() => {
+        btnText.textContent = "Copy Email Body";
+      }, 2000);
+    }
+
+    function copyToClipboard(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).catch(() => legacyCopyFallback(text));
+      } else {
+        legacyCopyFallback(text);
+      }
+    }
+
+    function legacyCopyFallback(text) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand('copy');
+      document.body.removeChild(textarea);
+    }
+
+    /* Checklist Progress Updater */
+    function updateChecklist() {
+      const total = document.querySelectorAll('.chk-item').length;
+      const checked = document.querySelectorAll('.chk-item:checked').length;
+      const pct = Math.round((checked / total) * 100);
+      document.getElementById('checklistProgress').textContent = pct + '%';
+    }
+
+    /* ==========================================================================
+       6. BACKGROUND MOTION CANVAS ENGINE
+       ========================================================================== */
+    function initBgCanvas() {
+      const canvas = document.getElementById('bgCanvas');
+      const ctx = canvas.getContext('2d');
+
+      function resize() {
+        canvas.width = canvas.parentElement.clientWidth;
+        canvas.height = canvas.parentElement.clientHeight;
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      const particles = Array.from({ length: 35 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        radius: Math.random() * 2 + 1,
+        speedX: (Math.random() - 0.5) * 0.4,
+        speedY: (Math.random() - 0.5) * 0.4,
+        alpha: Math.random() * 0.5 + 0.2
+      }));
+
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        particles.forEach(p => {
+          p.x += p.speedX;
+          p.y += p.speedY;
+
+          if (p.x < 0) p.x = canvas.width;
+          if (p.x > canvas.width) p.x = 0;
+          if (p.y < 0) p.y = canvas.height;
+          if (p.y > canvas.height) p.y = 0;
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(249, 115, 22, ${p.alpha})`;
+          ctx.fill();
+        });
+
+        requestAnimationFrame(animate);
+      }
+      animate();
+    }
+
+    /* ==========================================================================
+       7. CLIENT DEAL TRACKER (localStorage-persisted, no backend required)
+       ========================================================================== */
+    const TRACKER_STORAGE_KEY = 'clientOutreachTrackerRows_v1';
+    const trackerStatusOptions = ['Researching', 'Outreach Sent', 'Discovery Call', 'Proposal Sent', 'Won', 'Lost'];
+    let trackerRows = [];
+    let trackerNextId = 1;
+
+    function loadTrackerData() {
+      try {
+        const raw = localStorage.getItem(TRACKER_STORAGE_KEY);
+        trackerRows = raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        trackerRows = [];
+      }
+      trackerNextId = trackerRows.reduce((max, r) => Math.max(max, r.id), 0) + 1;
+    }
+
+    function saveTrackerData() {
+      localStorage.setItem(TRACKER_STORAGE_KEY, JSON.stringify(trackerRows));
+    }
+
+    function addTrackerRow() {
+      trackerRows.push({
+        id: trackerNextId++,
+        company: '',
+        role: '',
+        applied: new Date().toISOString().slice(0, 10),
+        outreachSent: false,
+        followUp: '',
+        status: 'Researching',
+        notes: ''
+      });
+      saveTrackerData();
+      renderTrackerTable();
+    }
+
+    function deleteTrackerRow(id) {
+      if (!confirm('Delete this prospect row? This cannot be undone.')) return;
+      trackerRows = trackerRows.filter(r => r.id !== id);
+      saveTrackerData();
+      renderTrackerTable();
+    }
+
+    function updateTrackerField(id, field, value) {
+      const row = trackerRows.find(r => r.id === id);
+      if (!row) return;
+      row[field] = value;
+      saveTrackerData();
+      updateTrackerStats();
+    }
+
+    function escapeHtml(str) {
+      const div = document.createElement('div');
+      div.textContent = str == null ? '' : String(str);
+      return div.innerHTML;
+    }
+
+    function statusTextClass(status) {
+      switch (status) {
+        case 'Outreach Sent': return 'text-indigo-700';
+        case 'Discovery Call': return 'text-cyan-700';
+        case 'Proposal Sent': return 'text-amber-700';
+        case 'Won': return 'text-emerald-700';
+        case 'Lost': return 'text-rose-600';
+        default: return 'text-slate-600';
+      }
+    }
+
+    function renderTrackerTable() {
+      const tbody = document.getElementById('trackerTableBody');
+      const emptyState = document.getElementById('trackerEmptyState');
+      tbody.innerHTML = '';
+      emptyState.classList.toggle('hidden', trackerRows.length !== 0);
+
+      trackerRows.forEach(row => {
+        const tr = document.createElement('tr');
+        tr.className = "border-t border-slate-200/60 hover:bg-orange-50/40";
+        tr.innerHTML = `
+          <td class="p-2"><input type="text" data-field="company" value="${escapeHtml(row.company)}" placeholder="Company" class="w-32 bg-transparent border-b border-transparent hover:border-slate-300 focus:border-brand-500 outline-none text-slate-700 px-1 py-1"></td>
+          <td class="p-2"><input type="text" data-field="role" value="${escapeHtml(row.role)}" placeholder="Contact Title" class="w-32 bg-transparent border-b border-transparent hover:border-slate-300 focus:border-brand-500 outline-none text-slate-700 px-1 py-1"></td>
+          <td class="p-2"><input type="date" data-field="applied" value="${row.applied || ''}" class="bg-orange-50 border border-slate-300 rounded px-1.5 py-1 text-slate-600 outline-none"></td>
+          <td class="p-2 text-center"><input type="checkbox" data-field="outreachSent" ${row.outreachSent ? 'checked' : ''} class="rounded bg-white border-slate-300 text-brand-500 focus:ring-brand-500"></td>
+          <td class="p-2"><input type="date" data-field="followUp" value="${row.followUp || ''}" class="bg-orange-50 border border-slate-300 rounded px-1.5 py-1 text-slate-600 outline-none"></td>
+          <td class="p-2">
+            <select data-field="status" class="tracker-status-select bg-orange-50 border border-slate-300 rounded px-1.5 py-1 outline-none font-semibold ${statusTextClass(row.status)}">
+              ${trackerStatusOptions.map(s => `<option value="${s}" ${row.status === s ? 'selected' : ''}>${s}</option>`).join('')}
+            </select>
+          </td>
+          <td class="p-2"><input type="text" data-field="notes" value="${escapeHtml(row.notes)}" placeholder="—" class="w-36 bg-transparent border-b border-transparent hover:border-slate-300 focus:border-brand-500 outline-none text-slate-500 px-1 py-1"></td>
+          <td class="p-2 text-right whitespace-nowrap">
+            <button title="Add follow-up reminder to Google Calendar" class="tracker-cal-btn w-7 h-7 rounded-lg bg-white hover:bg-emerald-600/80 text-slate-600 hover:text-white inline-flex items-center justify-center border border-slate-300 transition mr-1">
+              <i class="fa-solid fa-calendar-plus text-xs"></i>
+            </button>
+            <button title="Delete" class="tracker-del-btn w-7 h-7 rounded-lg bg-white hover:bg-rose-600/80 text-slate-600 hover:text-white inline-flex items-center justify-center border border-slate-300 transition">
+              <i class="fa-solid fa-trash text-xs"></i>
+            </button>
+          </td>
+        `;
+
+        tr.querySelectorAll('[data-field]').forEach(el => {
+          const field = el.dataset.field;
+          const isLive = el.tagName === 'SELECT' || el.type === 'date' || el.type === 'checkbox';
+          el.addEventListener(isLive ? 'change' : 'input', () => {
+            const val = el.type === 'checkbox' ? el.checked : el.value;
+            updateTrackerField(row.id, field, val);
+            if (field === 'status') {
+              el.className = `tracker-status-select bg-orange-50 border border-slate-300 rounded px-1.5 py-1 outline-none font-semibold ${statusTextClass(val)}`;
+            }
+          });
+        });
+
+        tr.querySelector('.tracker-cal-btn').onclick = () => addFollowUpToCalendar(row.id);
+        tr.querySelector('.tracker-del-btn').onclick = () => deleteTrackerRow(row.id);
+
+        tbody.appendChild(tr);
+      });
+
+      updateTrackerStats();
+    }
+
+    function updateTrackerStats() {
+      const terminal = ['Won', 'Lost'];
+      const total = trackerRows.length;
+      const active = trackerRows.filter(r => !terminal.includes(r.status)).length;
+      const todayStr = new Date().toISOString().slice(0, 10);
+      const due = trackerRows.filter(r => r.followUp && r.followUp <= todayStr && !terminal.includes(r.status)).length;
+
+      document.getElementById('statTotalApps').textContent = total;
+      document.getElementById('statActiveApps').textContent = active;
+      document.getElementById('statDueFollowups').textContent = due;
+    }
+
+    function exportTrackerCSV() {
+      if (trackerRows.length === 0) {
+        alert('No prospects to export yet.');
+        return;
+      }
+      const headers = ['Company', 'Contact Title', 'First Contact Date', 'Outreach Sent', 'Follow-Up Date', 'Status', 'Notes'];
+      const rows = trackerRows.map(r => [r.company, r.role, r.applied, r.outreachSent ? 'Yes' : 'No', r.followUp, r.status, r.notes]);
+      const csvEscape = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+      const csv = [headers, ...rows].map(row => row.map(csvEscape).join(',')).join('\r\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `client-outreach-tracker-${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    /* Opens Google's own "quick add event" page pre-filled with the follow-up.
+       No OAuth / API key needed since this is a static file with no backend —
+       the user just reviews and hits Save on Google's side. */
+    function addFollowUpToCalendar(id) {
+      const row = trackerRows.find(r => r.id === id);
+      if (!row) return;
+      if (!row.followUp) {
+        alert('Set a Follow-Up Date on this row first, then add it to your calendar.');
+        return;
+      }
+      const title = `Follow up: ${row.company || 'Company'} (${row.role || 'Contact'})`;
+      const details = [
+        'Client outreach follow-up reminder.',
+        `Company: ${row.company || '—'}`,
+        `Contact Title: ${row.role || '—'}`,
+        `Status: ${row.status}`,
+        `Notes: ${row.notes || '—'}`,
+        '',
+        'Created from the Client Outreach Strategy tracker.'
+      ].join('\n');
+
+      const dateStart = row.followUp.replace(/-/g, '');
+      const endDate = new Date(row.followUp + 'T00:00:00');
+      endDate.setDate(endDate.getDate() + 1);
+      const dateEnd = endDate.toISOString().slice(0, 10).replace(/-/g, '');
+
+      const url = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title)}&dates=${dateStart}/${dateEnd}&details=${encodeURIComponent(details)}`;
+      window.open(url, '_blank', 'noopener');
+    }
+
+    /* ==========================================================================
+       8. SOURCING TOOLKIT — SAMPLE SEARCH QUERY GENERATOR
+       ========================================================================== */
+    function generateSourcingQueries() {
+      const industryInput = document.getElementById('srcIndustry');
+      const locationInput = document.getElementById('srcLocation');
+      const yearInput = document.getElementById('srcYear');
+      if (!industryInput) return; // view not yet in DOM on first paint
+
+      const industry = industryInput.value.trim() || '[industry]';
+      const location = locationInput.value.trim() || '[location]';
+      const year = yearInput.value.trim() || String(new Date().getFullYear());
+
+      const queries = [
+        {
+          label: 'Google X-Ray — LinkedIn HR/L&D Leader Profiles',
+          query: `site:linkedin.com/in ("Head of People" OR "Director of L&D" OR "VP of People" OR "Chief People Officer") "${industry}" "${location}"`
+        },
+        {
+          label: 'LinkedIn Search Bar (boolean)',
+          query: `("Head of People" OR "Director of Learning" OR "People Operations" OR "CEO") AND "${industry}"`
+        },
+        {
+          label: 'Recently-Funded / Scaling Companies',
+          query: `site:techcrunch.com OR site:crunchbase.com "${industry}" "raises" "${location}" ${year}`
+        },
+        {
+          label: 'Companies Actively Hiring for AI Roles',
+          query: `site:*.com ("hiring" OR "we're hiring") ("AI" OR "prompt engineer" OR "AI enablement") "${industry}" "${location}" -site:linkedin.com -site:indeed.com`
+        }
+      ];
+
+      const container = document.getElementById('sourcingQueriesContainer');
+      container.innerHTML = '';
+      queries.forEach(q => {
+        const card = document.createElement('div');
+        card.className = "p-3 rounded-xl bg-orange-50/80 border border-slate-200 flex items-center justify-between gap-3";
+        card.innerHTML = `
+          <div class="min-w-0">
+            <div class="text-[10px] uppercase tracking-wider text-brand-600 font-bold mb-1">${escapeHtml(q.label)}</div>
+            <code class="text-xs text-slate-600 break-all">${escapeHtml(q.query)}</code>
+          </div>
+          <button class="src-copy-btn shrink-0 px-3 py-1.5 rounded-lg bg-white hover:bg-brand-600 text-slate-700 hover:text-white text-xs font-semibold border border-slate-300 transition flex items-center gap-1.5">
+            <i class="fa-regular fa-copy"></i> Copy
+          </button>
+        `;
+        const btn = card.querySelector('.src-copy-btn');
+        const originalHTML = btn.innerHTML;
+        btn.onclick = () => {
+          copyToClipboard(q.query);
+          btn.innerHTML = `<i class="fa-solid fa-check text-emerald-600"></i> Copied!`;
+          setTimeout(() => { btn.innerHTML = originalHTML; }, 1800);
+        };
+        container.appendChild(card);
+      });
+    }
+  </script>
+</body>
+</html>

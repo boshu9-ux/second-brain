@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ABI — Product Architecture &amp; Left-Brain Spec</title>
+<style>
+  :root{
+    --ink:#1f2328; --ink2:#5b6572; --line:#e5e7eb; --line2:#d9dce1;
+    --lb:#2563eb; --rb:#7c3aed; --ok:#0e9f6e; --warn:#d97706; --org:#6b7280;
+    --bg:#f7f8fa; --card:#ffffff;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:15px;line-height:1.55;}
+  .wrap{max-width:900px;margin:0 auto;padding:40px 24px 72px;}
+  header.doc{border-bottom:2px solid var(--ink);padding-bottom:18px;margin-bottom:30px;}
+  .eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);margin:0 0 6px;}
+  h1{font-size:28px;line-height:1.2;margin:0 0 8px;}
+  .sub{color:var(--ink2);font-size:15px;margin:0;}
+  .meta{margin-top:14px;font-size:12.5px;color:var(--ink2);}
+  .tagpill{display:inline-block;border:1px solid var(--line2);border-radius:999px;padding:2px 10px;margin-right:6px;}
+  h2{font-size:20px;margin:44px 0 6px;padding-top:10px;}
+  h2 .n{color:var(--lb);font-variant-numeric:tabular-nums;}
+  h3{font-size:15.5px;margin:26px 0 8px;}
+  p{margin:10px 0;}
+  .lead{font-size:16px;}
+  .hemi{color:var(--lb);font-weight:650;}
+  .hemi.r{color:var(--rb);}
+  .card{background:var(--card);border:1px solid var(--line2);border-radius:12px;padding:16px 18px;margin:18px 0;}
+  .callout{background:#fbfcfe;border:1px solid var(--line2);border-left:3px solid var(--lb);border-radius:8px;padding:12px 16px;margin:16px 0;font-size:14px;}
+  ol,ul{margin:10px 0;padding-left:22px;}
+  li{margin:5px 0;}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin:14px 0;}
+  th,td{text-align:left;padding:6px 9px;border-bottom:1px solid var(--line);vertical-align:top;}
+  th{font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink2);border-bottom:1.5px solid var(--line2);}
+  td code{background:#f2f4f7;padding:1px 5px;border-radius:4px;font-size:12px;}
+  .muted{color:var(--ink2);}
+  .dn{color:var(--warn);font-weight:600;} .up{color:var(--ok);font-weight:600;}
+  .pill{font-size:11px;font-weight:600;padding:1px 8px;border-radius:999px;white-space:nowrap;}
+  .p-lo{background:#fdf1e3;color:var(--warn);} .p-hi{background:#e6f6ef;color:var(--ok);}
+  /* flow diagram */
+  .flow{display:grid;grid-template-columns:1fr 30px 1fr 30px 1fr;align-items:stretch;gap:0;}
+  .fcard{border:1px solid var(--line2);border-radius:12px;padding:12px 14px;background:var(--card);}
+  .fcard.lb{border-top:3px solid var(--lb);} .fcard.rb{border-top:3px solid var(--rb);} .fcard.org{border-top:3px solid var(--org);}
+  .fh{font-weight:650;margin:0 0 2px;} .fh.lb{color:var(--lb);} .fh.rb{color:var(--rb);}
+  .fs{font-size:12px;color:var(--ink2);margin:0 0 8px;}
+  .tags{display:flex;flex-wrap:wrap;gap:5px;}
+  .tag{font-size:11px;border:1px solid var(--line2);border-radius:999px;padding:2px 8px;white-space:nowrap;}
+  .gut{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;}
+  .ar{font-size:15px;color:var(--ink2);line-height:1;}
+  .cap{font-size:9.5px;text-align:center;line-height:1.2;color:var(--ink2);}
+  .cap.f{color:var(--rb);} .cap.b{color:var(--ok);}
+  .finrow{margin-top:10px;text-align:center;font-size:12.5px;color:var(--ink2);}
+  .finrow b{color:var(--ink);}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .node{display:inline-block;font-size:11.5px;border-radius:7px;padding:3px 8px;margin:0 4px 4px 0;border:1px solid #d8c8f2;}
+  .grp{margin-bottom:9px;} .gl{font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink2);margin-bottom:4px;}
+  .bridge{border:1px dashed #cbb6ee;border-radius:10px;padding:8px 10px;margin-top:8px;background:#faf8fe;font-size:13px;}
+  .step{display:flex;align-items:center;gap:8px;padding:4px 0;}
+  .dot{width:18px;height:18px;border-radius:50%;flex:0 0 18px;color:#fff;font-size:11px;display:flex;align-items:center;justify-content:center;background:var(--rb);}
+  /* pipeline */
+  .band{border:1px solid var(--line2);border-top:3px solid var(--lb);border-radius:11px;padding:10px 13px;background:var(--card);}
+  .bl{font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink2);margin:0 0 7px;}
+  .band.fin{border-top-color:var(--ink);}
+  .chip{display:inline-block;font-size:12px;border:1px solid var(--line2);border-radius:8px;padding:4px 9px;margin:0 5px 5px 0;}
+  .chip .f{color:var(--ink2);font-size:10.5px;}
+  .pgut{display:flex;align-items:center;gap:10px;padding:6px 2px;}
+  .pgut .pl{flex:0 0 30px;text-align:center;font-size:16px;color:var(--ink2);}
+  .pgut.beh .pl{color:var(--warn);}
+  .pgut .pt{font-size:12px;color:var(--ink2);} .pgut.beh .pt b{color:var(--warn);}
+  .legend{display:flex;gap:20px;flex-wrap:wrap;margin-top:10px;font-size:11.5px;color:var(--ink2);}
+  .legend span{display:flex;align-items:center;gap:6px;}
+  .s-sol{width:26px;border-top:2px solid var(--ink2);} .s-dash{width:26px;border-top:2px dashed var(--warn);}
+  footer.doc{margin-top:56px;border-top:1px solid var(--line2);padding-top:16px;font-size:12px;color:var(--ink2);}
+  @media (max-width:680px){.flow{grid-template-columns:1fr}.gut{flex-direction:row;padding:6px 0}.grid2{grid-template-columns:1fr}}
+  @media print{body{background:#fff}.card,.fcard,.band{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="doc">
+  <p class="eyebrow">ABI · Product Brief</p>
+  <h1>The ABI Product: A Left Brain and a Right Brain</h1>
+  <p class="sub">A quantitative model of the business, paired with an AI that feeds it and acts on it.</p>
+  <p class="meta"><span class="tagpill">Internal working draft — for discussion</span> Manufactured-goods companies · Aug 2026</p>
+</header>
+
+<section>
+  <p class="lead">For ABI, the product is a combination of a <span class="hemi">left brain</span> and a <span class="hemi r">right brain</span>.</p>
+  <p>The <span class="hemi">left brain</span> is a set of interconnected tables that quantitatively link every number in a manufactured-goods company, ultimately rolling up to the <strong>financial statements</strong>. The connections between the tables represent common-sense business cause-and-effect: if a marketing report indicates competitors are cutting prices, that flows through as reduced sales volume for the impacted products and a reduced topline. Every relationship is expressed in a <strong>stochastic</strong> way, carrying a level of confidence.</p>
+  <p>The <span class="hemi r">right brain</span> is an AI harness built around a <strong>context graph</strong> of the people, process, and systems. It bridges the organization and the left brain: gathering inputs from the organization to <strong>improve confidence</strong> in the picture of financial performance, then prompting <strong>actions</strong> in the organization to improve it. In the competitor example, the right brain prompts marketing to lower price and provide discounts to preserve market share and keep sales up.</p>
+</section>
+
+<h2><span class="n">1.</span> Architecture</h2>
+<p>Two hemispheres form a self-improving model of the company's financial performance.</p>
+<div class="card">
+  <div class="flow">
+    <div class="fcard org">
+      <p class="fh">Organization</p><p class="fs">The front line</p>
+      <div class="tags"><span class="tag">Marketing</span><span class="tag">Sales</span><span class="tag">Pricing</span><span class="tag">Supply chain</span><span class="tag">Finance</span></div>
+    </div>
+    <div class="gut">
+      <div><div class="ar">→</div><div class="cap f">inputs &amp;<br>ground truth</div></div>
+      <div><div class="ar">←</div><div class="cap b">prompted<br>actions</div></div>
+    </div>
+    <div class="fcard rb">
+      <p class="fh rb">Right brain</p><p class="fs">AI harness + context graph</p>
+      <div class="tags"><span class="tag">People</span><span class="tag">Process</span><span class="tag">Systems</span></div>
+    </div>
+    <div class="gut">
+      <div><div class="ar">→</div><div class="cap f">raise<br>confidence</div></div>
+      <div><div class="ar">←</div><div class="cap b">value at risk<br>&amp; gaps</div></div>
+    </div>
+    <div class="fcard lb">
+      <p class="fh lb">Left brain</p><p class="fs">Stochastic business model</p>
+      <div class="tags"><span class="tag">Linked tables</span><span class="tag">Causal links</span><span class="tag">Confidence-weighted</span></div>
+    </div>
+  </div>
+  <div class="finrow">rolls up to → <b>Financial statements</b> · P&amp;L · Balance sheet · Cash flow</div>
+</div>
+
+<h3>How they work together — the loop</h3>
+<ol>
+  <li>The <span class="hemi">left brain</span> holds the current probabilistic picture of financial performance and its drivers.</li>
+  <li>A signal or a low-confidence number appears (e.g. competitors cutting prices).</li>
+  <li>The <span class="hemi r">right brain</span> gathers input via the right person, process, and system to <strong>update the left brain and raise confidence</strong>.</li>
+  <li>The left brain <strong>propagates</strong> the update to the financials, surfacing the value at risk and where confidence is weakest.</li>
+  <li>The right brain selects the <strong>action that most improves expected financial performance</strong> and routes it to the responsible person, in the tools they already use.</li>
+  <li>The outcome is measured; the model updates. Repeat.</li>
+</ol>
+
+<h2><span class="n">2.</span> Cartoon example — a generalized manufactured-goods company</h2>
+<div class="card">
+  <div class="grid2">
+    <div>
+      <p class="bl" style="color:var(--lb)">Left brain — linked tables (competitor cuts price)</p>
+      <div class="step"><span class="dot" style="background:var(--org)">!</span><span><b>Competitor cuts price −5%</b> <span class="muted">(observed)</span></span></div>
+      <table>
+        <tr><td>Demand model → <b>Product A volume</b></td><td class="dn">−4%</td><td><span class="pill p-lo">conf 60%</span></td></tr>
+        <tr><td>Revenue → <b>topline</b></td><td class="dn">−$1.2M</td><td><span class="pill p-lo">conf 60%</span></td></tr>
+        <tr><td class="muted" colspan="3" style="padding-top:8px"><b>Lever</b> (from right brain): cut price −3% + promo</td></tr>
+        <tr><td>Volume recovers</td><td class="up">+3%</td><td><span class="pill p-lo">conf 55%</span></td></tr>
+        <tr><td>Net topline</td><td class="dn">−$0.4M</td><td></td></tr>
+        <tr><td>Gross margin</td><td class="dn">−1.1 pt</td><td></td></tr>
+      </table>
+      <p class="muted" style="font-size:12px">One signal propagates through the linked tables all the way to EBIT — uncertainty carried at every hop.</p>
+    </div>
+    <div>
+      <p class="bl" style="color:var(--rb)">Right brain — context graph (people · process · systems)</p>
+      <div class="grp"><div class="gl">People</div><span class="node">CMO</span><span class="node">Sales Dir</span><span class="node">Pricing Mgr</span><span class="node">CFO</span></div>
+      <div class="grp"><div class="gl">Process</div><span class="node">Pricing review</span><span class="node">S&amp;OP</span><span class="node">Demand planning</span></div>
+      <div class="grp"><div class="gl">Systems</div><span class="node">CRM</span><span class="node">Pricing tool</span><span class="node">SAP IBP</span></div>
+      <div class="bridge">
+        <div class="step"><span class="dot">1</span><span>Market intel from <b>CMO</b> → confirms the signal</span></div>
+        <div class="step"><span class="dot">2</span><span>Updates left-brain driver <b>Product A price/volume</b></span></div>
+        <div class="step"><span class="dot">3</span><span>Prompts <b>Pricing Mgr</b>: "lower price + discount" <span class="muted">in the Pricing tool</span></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<h2><span class="n">3.</span> Left-brain spec — how the tables are structured and linked</h2>
+<p>The left brain is a <strong>causal graph over the P&amp;L</strong>, built from two layers: a <em>node/table layer</em> (the state) and an <em>edge layer</em> (the relationships). The single most important design decision is that edges come in two kinds:</p>
+<div class="callout">
+  <strong>Accounting identities</strong> are exact and deterministic — <code>Revenue = Volume × Net price</code>. Confidence ≈ 100%.<br>
+  <strong>Behavioral links</strong> are stochastic — price elasticity, commodity pass-through. Each is a <em>distribution</em>, not a number. <strong>All the uncertainty lives here</strong>, and is then carried exactly through the accounting structure to the financial statements.
+</div>
+
+<h3>The tables link as a pipeline: drivers in, financial statements out</h3>
+<div class="card">
+  <div class="band">
+    <p class="bl">1 · Input tables — exogenous (sensed or controlled)</p>
+    <span class="chip"><b>Market demand</b> <span class="f">category × mkt × mo</span></span>
+    <span class="chip"><b>Competitor</b> <span class="f">price · promo · avail.</span></span>
+    <span class="chip"><b>Our levers</b> <span class="f">list price · discount · spend</span></span>
+    <span class="chip"><b>Commodity costs</b> <span class="f">material × mo</span></span>
+    <span class="chip"><b>Ops params</b> <span class="f">capacity · yield</span></span>
+  </div>
+  <div class="pgut beh"><span class="pl">⇣</span><span class="pt"><b>Behavioral links — where uncertainty enters:</b> own- &amp; cross-price elasticity, promo lift, marketing response — each a distribution with a confidence level</span></div>
+  <div class="band">
+    <p class="bl">2 · Commercial (derived)</p>
+    <span class="chip"><b>Share &amp; Volume</b> <span class="f">SKU × channel × mo</span></span>
+    <span class="chip"><b>Net price</b> <span class="f">list − discount − trade</span></span>
+    <span class="chip"><b>Unit cost</b> <span class="f">Σ BOM×commodity + conversion</span></span>
+  </div>
+  <div class="pgut"><span class="pl">↓</span><span class="pt"><b>Accounting identities (exact):</b> Volume × Net price · Volume × Unit cost</span></div>
+  <div class="band">
+    <p class="bl">3 · Revenue &amp; cost</p>
+    <span class="chip"><b>Revenue</b> <span class="f">= volume × net price</span></span>
+    <span class="chip"><b>COGS</b> <span class="f">= volume × unit cost</span></span>
+    <span class="chip"><b>Opex</b> <span class="f">marketing + SG&amp;A</span></span>
+    <span class="chip"><b>Working capital</b> <span class="f">inv · AR · AP</span></span>
+  </div>
+  <div class="pgut"><span class="pl">↓</span><span class="pt"><b>Accounting:</b> Revenue − COGS = Gross margin · − Opex = EBIT</span></div>
+  <div class="band fin">
+    <p class="bl">4 · Financial statements (sinks)</p>
+    <span class="chip"><b>P&amp;L</b> <span class="f">Revenue → GM → EBIT</span></span>
+    <span class="chip"><b>Balance sheet</b> <span class="f">working capital · assets</span></span>
+    <span class="chip"><b>Cash flow</b> <span class="f">EBIT + ΔWC − capex</span></span>
+  </div>
+  <div class="legend">
+    <span><span class="s-sol"></span> accounting identity — exact (≈100%)</span>
+    <span><span class="s-dash"></span> behavioral link — stochastic, carries confidence</span>
+  </div>
+</div>
+
+<h3>Table catalog</h3>
+<table>
+  <thead><tr><th>Table</th><th>Grain</th><th>Layer</th><th>Uncertainty</th></tr></thead>
+  <tbody>
+    <tr><td>Market demand</td><td>category × market × month</td><td>input (sensed)</td><td>med–high</td></tr>
+    <tr><td>Competitor</td><td>product-family × market × month</td><td>input (sensed)</td><td>high</td></tr>
+    <tr><td>Our levers</td><td>SKU × channel × month</td><td>input (controlled)</td><td>effect uncertain</td></tr>
+    <tr><td>Commodity costs</td><td>material × month</td><td>input (sensed)</td><td>low spot / med fwd</td></tr>
+    <tr><td>Ops params</td><td>plant-line × month</td><td>input (structural)</td><td>low–med</td></tr>
+    <tr><td>Product master / BOM / cost structure</td><td>SKU (× material)</td><td>structural</td><td>very low</td></tr>
+    <tr><td>Share &amp; Volume</td><td>SKU × channel × month</td><td>derived (behavioral)</td><td>med–high</td></tr>
+    <tr><td>Net price</td><td>SKU × channel × month</td><td>derived (accounting)</td><td>low</td></tr>
+    <tr><td>Unit cost</td><td>SKU × month</td><td>derived (mostly accounting)</td><td>low–med</td></tr>
+    <tr><td>Revenue / COGS</td><td>SKU (× channel) × month</td><td>derived (accounting)</td><td>inherits</td></tr>
+    <tr><td>Opex</td><td>function × month</td><td>derived (mixed)</td><td>low–med</td></tr>
+    <tr><td>Working capital</td><td>entity × month</td><td>derived (behavioral params)</td><td>med</td></tr>
+    <tr><td><b>P&amp;L / Balance sheet / Cash flow</b></td><td>entity × month</td><td><b>financial sinks</b></td><td>inherits</td></tr>
+  </tbody>
+</table>
+<p class="muted" style="font-size:13px">Start aggregated (category, not SKU) and refine — the SKU×channel×geo×month grain explodes fast.</p>
+
+<h3>Edge catalog — the behavioral links that carry the uncertainty</h3>
+<table>
+  <thead><tr><th>Link</th><th>Functional form</th><th>Example parameter</th><th>Source</th></tr></thead>
+  <tbody>
+    <tr><td>Own-price → volume</td><td><code>Vol %Δ = −ε · NetPrice %Δ</code></td><td>ε ~ Normal(1.2, 0.4)</td><td>prior → fit → human</td></tr>
+    <tr><td>Competitor price → volume</td><td><code>Vol %Δ = +εc · CompPrice %Δ</code></td><td>εc ~ Normal(0.6, 0.3)</td><td>prior → fit → human</td></tr>
+    <tr><td>Promo depth → volume</td><td><code>Vol ×(1 + λ · depth)</code></td><td>λ ~ Normal(1.5, 0.5)</td><td>fit to promo history</td></tr>
+    <tr><td>Marketing spend → demand</td><td>saturating (Hill / adstock)</td><td>half-sat, slope priors</td><td>MMM-style fit</td></tr>
+    <tr><td>Commodity → unit material cost</td><td><code>Σ BOM_qty × price</code></td><td>exact given BOM</td><td>ERP / BOM</td></tr>
+    <tr><td>Cost → our price (pass-through)</td><td><code>Price %Δ = ρ · Cost %Δ</code></td><td>ρ ~ Beta (≈0.5)</td><td>prior → human</td></tr>
+    <tr><td>Revenue / COGS / GM / EBIT</td><td>accounting identities</td><td>exact</td><td>chart of accounts</td></tr>
+  </tbody>
+</table>
+
+<h3>Confidence propagation</h3>
+<ul>
+  <li><strong>Monte Carlo over the graph.</strong> Sample every stochastic input/parameter, evaluate the exact identities per draw, and get a distribution over every P&amp;L line (mean + credible interval).</li>
+  <li><strong>Variance attribution.</strong> Decompose each output's range back to the input edges — this reveals <em>which</em> uncertainty is driving the range, and therefore <strong>which input is most worth confirming</strong>. This is the formal bridge to the right brain: "low confidence in a number" becomes "who to ask."</li>
+</ul>
+
+<h3>Calibration</h3>
+<p>Reconcile to the general ledger at t₀ so the model reproduces the actual P&amp;L, then forecast deltas. Behavioral parameters come from (1) <strong>priors</strong> (benchmarks — the simple version ships on these), (2) <strong>fit to history</strong> where data exists, and (3) <strong>human input</strong> gathered by the right brain, which Bayesian-updates the prior. Confidence is the posterior spread, tightening as evidence accumulates. Every parameter carries its provenance — which is what makes the model auditable.</p>
+
+<h3>v0 — start simple</h3>
+<p>One category, one channel; ~8 tables; <strong>4 behavioral edges</strong> (own- &amp; cross-price elasticity, promo lift, commodity pass-through) — the rest accounting. Priors from benchmarks, Monte Carlo for ranges, reconciled to the last actual P&amp;L (even wrapping an existing S&amp;OP forecast as the volume prior). Shipping the <em>ranges plus "what would tighten them"</em> is already differentiated.</p>
+
+<h3>Worked example — competitor cuts price 5%</h3>
+<table>
+  <thead><tr><th>Step</th><th>Edge</th><th>Result (mean, range)</th><th>Confidence</th></tr></thead>
+  <tbody>
+    <tr><td>Competitor −5% → volume</td><td>εc ~ N(0.6, 0.3)</td><td class="dn">−3% (−1.5% to −4.5%)</td><td><span class="pill p-lo">60%</span></td></tr>
+    <tr><td>→ revenue</td><td>accounting</td><td class="dn">−$1.2M (−$0.6M to −$1.8M)</td><td>inherits</td></tr>
+    <tr><td><em>Lever:</em> our price −3% → volume</td><td>ε ~ N(1.2, 0.4)</td><td class="up">+3.6% (recovers)</td><td><span class="pill p-lo">55%</span></td></tr>
+    <tr><td>→ net revenue / margin</td><td>accounting</td><td>topline −$0.4M; GM −1.1 pt</td><td>inherits</td></tr>
+  </tbody>
+</table>
+<p>Variance attribution shows the <strong>competitor cross-elasticity</strong> drives most of the EBIT range — so the right brain prioritizes confirming the competitor move and that elasticity (highest value of information).</p>
+
+<footer class="doc">
+  ABI — Product Architecture &amp; Left-Brain Spec · Internal working draft for discussion · generalized manufactured-goods example. Figures are illustrative.
+</footer>
+
+</div>
+</body>
+</html>

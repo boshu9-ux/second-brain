@@ -1,0 +1,229 @@
+<svg viewBox="0 0 1540 1100" xmlns="http://www.w3.org/2000/svg" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2b3038"/>
+    </marker>
+    <marker id="arrowhot" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#c2410c"/>
+    </marker>
+    <marker id="arrowlight" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#6b7280"/>
+    </marker>
+    <style>
+      .hdr { font-size: 17px; font-weight: 600; fill: #2b3038; text-anchor: middle; }
+      .subhdr { font-size: 14px; font-weight: 600; fill: #2b3038; text-anchor: middle; }
+      .tbl { font-family: 'SF Mono', Menlo, Consolas, monospace; font-size: 12.5px; fill: #2b3038; text-anchor: middle; }
+      .src { font-size: 12.5px; fill: #2b3038; text-anchor: middle; }
+      .gate { font-size: 12.5px; fill: #2b3038; text-anchor: middle; }
+      .tool { font-size: 11.5px; fill: #4b5563; text-anchor: middle; font-style: italic; }
+      .cap { font-size: 11.5px; fill: #6b7280; text-anchor: middle; }
+      .lane { font-size: 15px; font-weight: 700; }
+      .band { font-size: 14px; font-weight: 600; fill: #2b3038; }
+      .bandsub { font-size: 12.5px; fill: #4b5563; }
+      .link { stroke: #2b3038; stroke-width: 1.6; fill: none; }
+      .hot { stroke: #c2410c; stroke-width: 2.2; fill: none; }
+      .linklight { stroke: #6b7280; stroke-width: 1.4; fill: none; }
+      .container { fill: none; stroke: #9aa1ab; stroke-width: 1.4; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1540" height="1100" fill="#ffffff"/>
+
+  <!-- ===== Lanes ===== -->
+  <rect x="720" y="170" width="740" height="160" rx="16" fill="#fdf3ee" stroke="#c2410c" stroke-width="1.6"/>
+  <text class="lane" x="738" y="196" fill="#c2410c">Speed path · seconds</text>
+
+  <rect x="720" y="400" width="740" height="480" rx="16" fill="#f3f6f8" stroke="#64748b" stroke-width="1.6"/>
+  <text class="lane" x="738" y="426" fill="#475569">Batch path · minutes to hours</text>
+
+  <!-- ===== Gate 1 (shared by both paths) ===== -->
+  <rect x="608" y="18" width="168" height="62" rx="12" fill="#ffffff" stroke="#2b3038" stroke-width="1.6"/>
+  <text class="gate" x="692" y="40">watermark · dedup</text>
+  <text class="gate" x="692" y="57">conform · quality</text>
+  <text class="gate" x="692" y="74">expectations</text>
+  <line x1="692" y1="80" x2="692" y2="880" stroke="#2b3038" stroke-width="1.6"/>
+
+  <!-- ===== Gate 2 (batch path only) ===== -->
+  <line x1="962" y1="470" x2="962" y2="872" stroke="#2b3038" stroke-width="1.6"/>
+  <g transform="translate(962, 680) rotate(-90)">
+    <rect x="-95" y="-19" width="190" height="38" fill="#f3f6f8"/>
+    <text class="gate" x="0" y="-3">business logic</text>
+    <text class="gate" x="0" y="14">aggregation</text>
+  </g>
+
+  <!-- ===== Column headers ===== -->
+  <rect x="40" y="100" width="175" height="42" rx="10" fill="#f4f5f6" stroke="#9aa1ab" stroke-width="1.3"/>
+  <text class="hdr" x="127" y="121">Sources</text>
+  <text class="cap" x="127" y="136">fleet telemetry + reference</text>
+
+  <rect x="255" y="100" width="175" height="42" rx="10" fill="#f4f5f6" stroke="#9aa1ab" stroke-width="1.3"/>
+  <text class="hdr" x="343" y="127">Ingestion</text>
+
+  <rect x="470" y="100" width="195" height="42" rx="10" fill="#f0e3d0" stroke="#b08d57" stroke-width="1.3"/>
+  <text class="hdr" x="568" y="127">Bronze</text>
+
+  <!-- ===== Containers ===== -->
+  <rect class="container" x="40" y="170" width="175" height="710" rx="18"/>
+  <rect x="255" y="170" width="175" height="710" rx="18" fill="#fafafa" stroke="#9aa1ab" stroke-width="1.4" stroke-dasharray="5 4"/>
+  <rect class="container" x="470" y="170" width="195" height="710" rx="18"/>
+
+  <!-- ===== Sources ===== -->
+  <rect x="55" y="222" width="145" height="60" rx="10" fill="#ffffff" stroke="#c2410c" stroke-width="1.8"/>
+  <text class="src" x="127" y="245">Truck IoT sensors</text>
+  <text class="src" x="127" y="261">GPS · temp · engine</text>
+  <text class="cap" x="127" y="276">~5k events/sec</text>
+
+  <rect x="55" y="442" width="145" height="56" rx="10" fill="#ffffff" stroke="#2b3038" stroke-width="1.4"/>
+  <text class="src" x="127" y="468">Fleet registry</text>
+  <text class="src" x="127" y="484">(ERP)</text>
+
+  <rect x="55" y="592" width="145" height="56" rx="10" fill="#ffffff" stroke="#2b3038" stroke-width="1.4"/>
+  <text class="src" x="127" y="618">Route &amp; dispatch</text>
+  <text class="src" x="127" y="634">plans</text>
+
+  <rect x="55" y="742" width="145" height="56" rx="10" fill="#ffffff" stroke="#2b3038" stroke-width="1.4"/>
+  <text class="src" x="127" y="768">Maintenance</text>
+  <text class="src" x="127" y="784">logs</text>
+
+  <!-- ===== Source -> Bronze ===== -->
+  <line class="hot" x1="202" y1="252" x2="478" y2="252" marker-end="url(#arrowhot)"/>
+  <line class="link" x1="202" y1="470" x2="478" y2="470" marker-end="url(#arrow)"/>
+  <line class="link" x1="202" y1="620" x2="478" y2="620" marker-end="url(#arrow)"/>
+  <line class="link" x1="202" y1="770" x2="478" y2="770" marker-end="url(#arrow)"/>
+
+  <text class="tool" x="343" y="235" fill="#c2410c">Kafka → Auto Loader</text>
+  <text class="tool" x="343" y="452">Lakeflow Connect (CDC)</text>
+  <text class="tool" x="343" y="602">Lakeflow Connect</text>
+  <text class="tool" x="343" y="752">Auto Loader (file drop)</text>
+
+  <!-- ===== Bronze ===== -->
+  <rect x="482" y="222" width="171" height="60" rx="10" fill="#f7ecdd" stroke="#c2410c" stroke-width="1.8"/>
+  <text class="tbl" x="568" y="245">telemetry_raw</text>
+  <text class="cap" x="568" y="261">Delta · append-only</text>
+  <text class="cap" x="568" y="276">read by BOTH paths</text>
+
+  <rect x="482" y="444" width="171" height="52" rx="10" fill="#f7ecdd" stroke="#b08d57" stroke-width="1.4"/>
+  <text class="tbl" x="568" y="466">vehicle_raw</text>
+  <text class="cap" x="568" y="483">append-only</text>
+
+  <rect x="482" y="594" width="171" height="52" rx="10" fill="#f7ecdd" stroke="#b08d57" stroke-width="1.4"/>
+  <text class="tbl" x="568" y="616">route_plan_raw</text>
+  <text class="cap" x="568" y="633">append-only</text>
+
+  <rect x="482" y="744" width="171" height="52" rx="10" fill="#f7ecdd" stroke="#b08d57" stroke-width="1.4"/>
+  <text class="tbl" x="568" y="766">maint_log_raw</text>
+  <text class="cap" x="568" y="783">append-only</text>
+
+  <!-- ===== HOT PATH ===== -->
+  <rect x="748" y="222" width="185" height="72" rx="10" fill="#ffffff" stroke="#c2410c" stroke-width="1.8"/>
+  <text class="src" x="840" y="245">Structured Streaming</text>
+  <text class="cap" x="840" y="262">temp threshold + watermark</text>
+  <text class="cap" x="840" y="277">stateful dedup per truck</text>
+
+  <rect x="990" y="222" width="190" height="72" rx="10" fill="#ffffff" stroke="#c2410c" stroke-width="1.8"/>
+  <text class="tbl" x="1085" y="248">alerts_cold_chain</text>
+  <text class="cap" x="1085" y="266">Delta sink — every alert</text>
+  <text class="cap" x="1085" y="281">logged and auditable</text>
+
+  <rect x="1250" y="222" width="190" height="72" rx="10" fill="#ffffff" stroke="#c2410c" stroke-width="1.8"/>
+  <text class="src" x="1345" y="248">Dispatcher console</text>
+  <text class="cap" x="1345" y="266">SMS / page / ops app</text>
+  <text class="cap" x="1345" y="281">&lt; 10s end to end</text>
+
+  <line class="hot" x1="655" y1="252" x2="740" y2="256" marker-end="url(#arrowhot)"/>
+  <line class="hot" x1="933" y1="258" x2="982" y2="258" marker-end="url(#arrowhot)"/>
+  <line class="hot" x1="1180" y1="258" x2="1242" y2="258" marker-end="url(#arrowhot)"/>
+
+  <!-- ===== The fork callout ===== -->
+  <rect x="720" y="340" width="740" height="44" rx="10" fill="#ffffff" stroke="#64748b" stroke-width="1.3" stroke-dasharray="5 4"/>
+  <text x="740" y="358" font-size="12.5" font-weight="600" fill="#2b3038">One Delta table, two readers.</text>
+  <text x="908" y="358" font-size="12.5" fill="#4b5563">Both paths read telemetry_raw — no dual code base,</text>
+  <text x="740" y="375" font-size="12.5" fill="#4b5563">which is the classic Lambda-architecture criticism this sidesteps. Same source of truth, two service levels.</text>
+
+  <line class="linklight" x1="568" y1="286" x2="568" y2="440" marker-end="url(#arrowlight)"/>
+
+  <!-- ===== COLD PATH sub-headers ===== -->
+  <rect x="748" y="440" width="185" height="34" rx="9" fill="#e7eaec" stroke="#7f878f" stroke-width="1.3"/>
+  <text class="subhdr" x="840" y="462">Silver</text>
+
+  <rect x="990" y="440" width="190" height="34" rx="9" fill="#f6e7b8" stroke="#c9a227" stroke-width="1.3"/>
+  <text class="subhdr" x="1085" y="462">Gold</text>
+
+  <rect x="1250" y="440" width="190" height="34" rx="9" fill="#ffffff" stroke="#9aa1ab" stroke-width="1.3"/>
+  <text class="subhdr" x="1345" y="462">Consumption</text>
+
+  <!-- ===== Silver ===== -->
+  <rect x="748" y="496" width="185" height="56" rx="10" fill="#eceff1" stroke="#7f878f" stroke-width="1.4"/>
+  <text class="tbl" x="840" y="519">fct_telemetry_10min</text>
+  <text class="cap" x="840" y="536">windowed · exactly-once</text>
+
+  <rect x="748" y="602" width="185" height="56" rx="10" fill="#eceff1" stroke="#7f878f" stroke-width="1.4"/>
+  <text class="tbl" x="840" y="625">dim_vehicle</text>
+  <text class="cap" x="840" y="642">SCD type 2</text>
+
+  <rect x="748" y="708" width="185" height="56" rx="10" fill="#eceff1" stroke="#7f878f" stroke-width="1.4"/>
+  <text class="tbl" x="840" y="731">dim_route</text>
+  <text class="cap" x="840" y="748">planned vs actual</text>
+
+  <rect x="748" y="798" width="185" height="56" rx="10" fill="#eceff1" stroke="#7f878f" stroke-width="1.4"/>
+  <text class="tbl" x="840" y="821">fct_maintenance</text>
+  <text class="cap" x="840" y="838">per vehicle event</text>
+
+  <!-- Bronze -> Silver -->
+  <line class="link" x1="655" y1="270" x2="740" y2="512" marker-end="url(#arrow)"/>
+  <line class="link" x1="655" y1="470" x2="740" y2="618" marker-end="url(#arrow)"/>
+  <line class="link" x1="655" y1="620" x2="740" y2="730" marker-end="url(#arrow)"/>
+  <line class="link" x1="655" y1="770" x2="740" y2="820" marker-end="url(#arrow)"/>
+
+  <!-- ===== Gold ===== -->
+  <rect x="990" y="516" width="190" height="56" rx="10" fill="#faf0cf" stroke="#c9a227" stroke-width="1.4"/>
+  <text class="tbl" x="1085" y="539">route_efficiency_daily</text>
+  <text class="cap" x="1085" y="556">2 yrs history</text>
+
+  <rect x="990" y="646" width="190" height="56" rx="10" fill="#faf0cf" stroke="#c9a227" stroke-width="1.4"/>
+  <text class="tbl" x="1085" y="669">cold_chain_compliance</text>
+  <text class="cap" x="1085" y="686">spoilage &amp; audit</text>
+
+  <rect x="990" y="776" width="190" height="56" rx="10" fill="#faf0cf" stroke="#c9a227" stroke-width="1.4"/>
+  <text class="tbl" x="1085" y="799">maintenance_risk</text>
+  <text class="cap" x="1085" y="816">predictive features</text>
+
+  <!-- Silver -> Gold -->
+  <line class="link" x1="933" y1="516" x2="982" y2="538" marker-end="url(#arrow)"/>
+  <line class="link" x1="933" y1="530" x2="982" y2="666" marker-end="url(#arrow)"/>
+  <line class="link" x1="933" y1="544" x2="982" y2="792" marker-end="url(#arrow)"/>
+  <line class="link" x1="933" y1="624" x2="982" y2="678" marker-end="url(#arrow)"/>
+  <line class="link" x1="933" y1="640" x2="982" y2="806" marker-end="url(#arrow)"/>
+  <line class="link" x1="933" y1="730" x2="982" y2="552" marker-end="url(#arrow)"/>
+  <line class="link" x1="933" y1="826" x2="982" y2="818" marker-end="url(#arrow)"/>
+
+  <!-- alerts table feeds compliance reporting -->
+  <path class="hot" d="M 1085 296 C 1085 330, 1215 340, 1215 500 C 1215 600, 1185 640, 1185 664" stroke-dasharray="6 4" marker-end="url(#arrowhot)"/>
+  <text class="cap" x="1232" y="400" fill="#c2410c" text-anchor="start">alert history</text>
+  <text class="cap" x="1232" y="416" fill="#c2410c" text-anchor="start">feeds compliance</text>
+
+  <!-- ===== Consumption ===== -->
+  <rect x="1250" y="536" width="190" height="60" rx="10" fill="#ffffff" stroke="#2b3038" stroke-width="1.4"/>
+  <text class="src" x="1345" y="560">Databricks SQL</text>
+  <text class="cap" x="1345" y="577">ops &amp; exec dashboards</text>
+
+  <rect x="1250" y="700" width="190" height="60" rx="10" fill="#ffffff" stroke="#2b3038" stroke-width="1.4"/>
+  <text class="src" x="1345" y="724">Notebooks &amp; ML</text>
+  <text class="cap" x="1345" y="741">route opt · failure pred.</text>
+
+  <line class="linklight" x1="1180" y1="544" x2="1242" y2="556" marker-end="url(#arrowlight)"/>
+  <line class="linklight" x1="1180" y1="560" x2="1242" y2="712" marker-end="url(#arrowlight)"/>
+  <line class="linklight" x1="1180" y1="674" x2="1242" y2="576" marker-end="url(#arrowlight)"/>
+  <line class="linklight" x1="1180" y1="804" x2="1242" y2="740" marker-end="url(#arrowlight)"/>
+
+  <!-- ===== Cross-cutting bands ===== -->
+  <line x1="40" y1="912" x2="1460" y2="912" stroke="#2b3038" stroke-width="1.8"/>
+
+  <rect x="200" y="934" width="1100" height="56" rx="12" fill="#ffffff" stroke="#2b3038" stroke-width="1.6"/>
+  <text class="band" x="230" y="958">Unity Catalog</text>
+  <text class="bandsub" x="230" y="978">lineage · access control · driver-location masking · discovery — spans both paths</text>
+
+  <rect x="200" y="1008" width="1100" height="56" rx="12" fill="#ffffff" stroke="#2b3038" stroke-width="1.6"/>
+  <text class="band" x="230" y="1032">Lakeflow Declarative Pipelines</text>
+  <text class="bandsub" x="230" y="1052">orchestration · expectations · checkpoints &amp; retries · streaming job monitoring</text>
+</svg>

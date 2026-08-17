@@ -1,0 +1,61 @@
+8 signal types
+
+a) gov't done
+b) ucc liens ready
+c) building permits - bo?
+
+
+mca done
+
+all 8 for mvp scope? seems like a lot
+
+we're using P1s to PX
+
+there are 9, one is missing? we can choose higher priority
+
+based off of chart that was made (top right) of the grid
+
+real estate -> needs an exclusive signal there... building permits is quite important
+
+2/3 brokers are real estate focused
+
+
+identity access management systems (don't see this in scope)
+-> login/multitenant system
+
+per broker -> authentication management build... mvp vs later; simplest; email + password; 
+
+
+
+1) signals
+different identifier; business dientifer; doesn't explain how meridian steel -> ucc ??? resolution. 
+
+same business; same business id
+
+
+2) broker view
+3) reveal
+4) tracking analytics
+5) out of scope
+6) loan amount
+
+elaine shelly
+
+
+
+Things that speak louder than a resume / cover letter:
+
+- a bulleted list of things you've done that directly relate to what you'd do in the role
+- your personal POV on why this role matters
+- a 30-60-90 day plan of what you'd do if you were hired tomorrow
+
+
+use enigma... to see if we can find names?
+
+outreach people on linkedin inbox
+
+
+add description
+
+
+

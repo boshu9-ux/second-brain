@@ -1,0 +1,1858 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full bg-slate-50">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gemini Group | Affordable Housing Second Brain</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Marked.js for Markdown parsing -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              red: '#d9383a',
+              redhover: '#b82a2c',
+              redlight: '#fdf2f2',
+              charcoal: '#1e293b',
+              slate: '#0f172a'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom scrollbar styling for clean desktop look */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+
+    /* Custom Wiki-link pill styling */
+    .wiki-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      background-color: #fdf2f2;
+      color: #d9383a;
+      border: 1px solid #fecaca;
+      padding: 0.1rem 0.45rem;
+      border-radius: 0.375rem;
+      font-weight: 500;
+      font-size: 0.875rem;
+      text-decoration: none;
+      transition: all 0.15s ease;
+      cursor: pointer;
+    }
+    .wiki-link:hover {
+      background-color: #d9383a;
+      color: #ffffff;
+      border-color: #d9383a;
+      box-shadow: 0 2px 4px rgba(217, 56, 58, 0.2);
+    }
+
+    /* Markdown output styling */
+    .markdown-body h1 { font-size: 1.75rem; font-weight: 700; color: #0f172a; margin-top: 1.25rem; margin-bottom: 0.75rem; border-bottom: 2px solid #f1f5f9; padding-bottom: 0.5rem; }
+    .markdown-body h2 { font-size: 1.35rem; font-weight: 600; color: #1e293b; margin-top: 1.25rem; margin-bottom: 0.5rem; }
+    .markdown-body h3 { font-size: 1.1rem; font-weight: 600; color: #334155; margin-top: 1rem; margin-bottom: 0.35rem; }
+    .markdown-body p { margin-bottom: 0.85rem; color: #334155; line-height: 1.6; }
+    .markdown-body ul { list-style-type: disc; padding-left: 1.5rem; margin-bottom: 0.85rem; color: #334155; }
+    .markdown-body ol { list-style-type: decimal; padding-left: 1.5rem; margin-bottom: 0.85rem; color: #334155; }
+    .markdown-body li { margin-bottom: 0.25rem; }
+    .markdown-body blockquote { border-left: 4px solid #d9383a; padding-left: 1rem; color: #475569; font-style: italic; background: #f8fafc; padding-top: 0.5rem; padding-bottom: 0.5rem; border-radius: 0 0.375rem 0.375rem 0; margin-bottom: 1rem; }
+    .markdown-body code { background-color: #f1f5f9; padding: 0.15rem 0.35rem; border-radius: 0.25rem; font-family: monospace; font-size: 0.875em; color: #0f172a; }
+    .markdown-body pre { background-color: #0f172a; color: #f8fafc; padding: 1rem; border-radius: 0.5rem; overflow-x: auto; margin-bottom: 1rem; }
+    .markdown-body pre code { background-color: transparent; color: inherit; padding: 0; }
+    .markdown-body table { width: 100%; border-collapse: collapse; margin-bottom: 1rem; }
+    .markdown-body th, .markdown-body td { border: 1px solid #e2e8f0; padding: 0.5rem 0.75rem; text-align: left; }
+    .markdown-body th { background-color: #f8fafc; font-weight: 600; color: #0f172a; }
+    .markdown-body hr { border: 0; border-top: 1px solid #e2e8f0; margin: 1.5rem 0; }
+  </style>
+</head>
+
+<body class="h-full text-slate-800 font-sans antialiased flex flex-col bg-slate-50">
+  <header class="bg-white border-b border-slate-200 px-4 py-3 flex items-center justify-between shrink-0 shadow-sm z-20">
+    <div class="flex items-center space-x-3">
+      <!-- Gemini Group Logo Mark -->
+      <div class="flex items-center space-x-2">
+        <div class="w-9 h-9 rounded-lg bg-brand-red flex items-center justify-center text-white font-black text-xl shadow-md">
+          GG
+        </div>
+        <div>
+          <div class="flex items-center space-x-1.5">
+            <span class="font-bold text-slate-900 text-lg tracking-tight">Gemini Group</span>
+            <span class="bg-brand-redlight text-brand-red text-xs px-2 py-0.5 rounded-full font-semibold border border-red-200">Affordable Housing</span>
+          </div>
+          <p class="text-xs text-slate-500 font-medium">LLM Wiki Second Brain & Developer SOP Engine</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Global Search -->
+    <div class="flex-1 max-w-md mx-6 hidden md:block relative">
+      <div class="relative">
+        <i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-slate-400 text-sm"></i>
+        <input 
+          type="text" 
+          id="globalSearchInput" 
+          placeholder="Search SOPs, deal leads, roles, tools, entities..." 
+          class="w-full bg-slate-100 border border-slate-200 rounded-lg pl-9 pr-4 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-red focus:bg-white text-slate-800 placeholder-slate-400 transition"
+          oninput="app.handleSearch(this.value)"
+        >
+      </div>
+    </div>
+
+    <!-- Action Toolbar -->
+    <div class="flex items-center space-x-2">
+      <button onclick="app.setActiveTab('wiki')" id="tabBtnWiki" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-brand-red text-white shadow-sm hover:bg-brand-redhover transition flex items-center space-x-1.5">
+        <i class="fa-solid fa-book-open"></i>
+        <span>Wiki Explorer</span>
+      </button>
+
+      <button onclick="app.setActiveTab('graph')" id="tabBtnGraph" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 transition flex items-center space-x-1.5 border border-slate-200">
+        <i class="fa-solid fa-circle-nodes"></i>
+        <span>Knowledge Graph</span>
+      </button>
+
+      <button onclick="app.setActiveTab('agent')" id="tabBtnAgent" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 transition flex items-center space-x-1.5 border border-slate-200">
+        <i class="fa-solid fa-robot text-brand-red"></i>
+        <span>Agent Ops</span>
+      </button>
+
+      <button onclick="app.openNewPageModal()" class="p-1.5 text-slate-600 hover:text-brand-red hover:bg-slate-100 rounded-lg transition" title="Create New Page">
+        <i class="fa-solid fa-plus text-base"></i>
+      </button>
+    </div>
+  </header>
+
+  <div class="flex-1 flex overflow-hidden">
+    
+    <!-- LEFT SIDEBAR: Wiki Taxonomy Navigation -->
+    <aside id="sidebar" class="w-80 bg-white border-r border-slate-200 flex flex-col shrink-0 overflow-hidden transition-all duration-300">
+      <div class="p-3 border-b border-slate-200 bg-slate-50 flex items-center justify-between">
+        <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Knowledge Taxonomy</span>
+        <span id="pageCountBadge" class="text-xs font-semibold bg-slate-200 text-slate-700 px-2 py-0.5 rounded-full">21 pages</span>
+      </div>
+
+      <!-- File Navigation Tree -->
+      <div class="flex-1 overflow-y-auto p-2 space-y-4" id="fileTreeContainer">
+        <!-- Dynamically rendered file categories -->
+      </div>
+
+      <!-- Footer Stats -->
+      <div class="p-3 border-t border-slate-200 bg-slate-50 text-xs text-slate-500 flex items-center justify-between">
+        <span>Storage: <strong class="text-slate-700">Local Memory</strong></span>
+        <button onclick="app.resetDataset()" class="text-brand-red hover:underline font-medium">Reset Demo</button>
+      </div>
+    </aside>
+
+    <!-- CENTER WORKBENCH -->
+    <main class="flex-1 flex flex-col overflow-hidden bg-slate-50 relative">
+      
+      <!-- TAB 1: WIKI EXPLORER VIEW -->
+      <div id="viewWiki" class="flex-1 flex flex-col overflow-hidden">
+        
+        <!-- Page Action Subheader -->
+        <div class="bg-white border-b border-slate-200 px-6 py-3 flex items-center justify-between shadow-xs z-10 shrink-0">
+          <div class="flex items-center space-x-3 overflow-hidden">
+            <span id="pageCategoryBadge" class="px-2.5 py-0.5 text-xs font-bold rounded-full bg-red-100 text-brand-red uppercase tracking-wider shrink-0">
+              SOP
+            </span>
+            <h2 id="pageTitleDisplay" class="text-lg font-bold text-slate-900 truncate">
+              Deal Sourcing & Lead Evaluation SOP
+            </h2>
+          </div>
+
+          <div class="flex items-center space-x-2">
+            <button id="btnEditToggle" onclick="app.toggleEditMode()" class="px-3 py-1.5 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg border border-slate-200 transition flex items-center space-x-1.5">
+              <i class="fa-solid fa-pen-to-square"></i>
+              <span id="editBtnText">Edit Markdown</span>
+            </button>
+            <button onclick="app.downloadActivePage()" class="p-1.5 text-slate-500 hover:text-slate-800 hover:bg-slate-100 rounded-lg transition" title="Export Markdown">
+              <i class="fa-solid fa-download"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Metadata Bar -->
+        <div id="pageMetaBar" class="bg-slate-100/80 border-b border-slate-200 px-6 py-2 flex flex-wrap items-center gap-y-1 gap-x-4 text-xs text-slate-600 shrink-0">
+          <div><i class="fa-regular fa-clock text-slate-400 mr-1"></i> Updated: <span id="metaUpdated" class="font-medium text-slate-800">2026-08-15</span></div>
+          <div><i class="fa-solid fa-user-gear text-slate-400 mr-1"></i> Owner Role: <span id="metaOwner" class="font-medium">[[role-vp-affordable-housing]]</span></div>
+          <div><i class="fa-solid fa-laptop-code text-slate-400 mr-1"></i> Tools: <span id="metaTools" class="font-medium">[[tool-yardi]], [[tool-costar]]</span></div>
+          <div class="ml-auto font-mono text-slate-400" id="metaPath">wiki/sops/sop-deal-lead-evaluation.md</div>
+        </div>
+
+        <!-- Content Area (Reader & Editor Split) -->
+        <div class="flex-1 flex overflow-hidden">
+          
+          <!-- Rendered Reading Workspace -->
+          <div id="readerPane" class="flex-1 overflow-y-auto p-6 md:p-8 max-w-5xl mx-auto w-full bg-white my-4 rounded-xl shadow-xs border border-slate-200/80">
+            <div id="markdownBody" class="markdown-body">
+              <!-- Rendered markdown html gets injected here -->
+            </div>
+
+            <!-- Backlinks & Linked Entities Footnote Panel -->
+            <div class="mt-12 pt-6 border-t border-slate-200 grid grid-cols-1 md:grid-cols-2 gap-6 bg-slate-50 p-4 rounded-lg border">
+              <div>
+                <h4 class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2 flex items-center">
+                  <i class="fa-solid fa-link text-brand-red mr-1.5"></i> Backlinks (Referenced By)
+                </h4>
+                <div id="backlinksList" class="flex flex-wrap gap-1.5">
+                  <span class="text-xs text-slate-400 italic">No inbound links detected.</span>
+                </div>
+              </div>
+
+              <div>
+                <h4 class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2 flex items-center">
+                  <i class="fa-solid fa-share-nodes text-brand-red mr-1.5"></i> Outbound Connections
+                </h4>
+                <div id="outboundLinksList" class="flex flex-wrap gap-1.5">
+                  <span class="text-xs text-slate-400 italic">No outbound links.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Raw Markdown Editor (Hidden by default) -->
+          <div id="editorPane" class="hidden flex-1 flex flex-col overflow-hidden bg-slate-900 p-4">
+            <div class="flex items-center justify-between mb-2 text-xs text-slate-400">
+              <span>Editing Markdown Source</span>
+              <span>Changes auto-save to memory</span>
+            </div>
+            <textarea 
+              id="rawMarkdownTextarea" 
+              class="flex-1 w-full bg-slate-950 text-slate-100 font-mono text-sm p-4 rounded-lg focus:outline-none focus:ring-1 focus:ring-brand-red border border-slate-800 resize-none leading-relaxed"
+              oninput="app.handleMarkdownEdit(this.value)"
+            ></textarea>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- TAB 2: INTERACTIVE KNOWLEDGE GRAPH VIEW -->
+      <div id="viewGraph" class="hidden flex-1 flex flex-col bg-slate-900 overflow-hidden relative">
+        <div class="absolute top-4 left-4 z-10 bg-slate-800/90 backdrop-blur-md border border-slate-700 p-3 rounded-xl text-white shadow-lg text-xs space-y-2">
+          <div class="font-bold border-b border-slate-700 pb-1 flex items-center justify-between">
+            <span>Graph Legend</span>
+            <span class="text-[10px] text-slate-400">Force-Directed</span>
+          </div>
+          <div class="grid grid-cols-2 gap-x-3 gap-y-1">
+            <span class="flex items-center"><span class="w-2.5 h-2.5 rounded-full bg-red-500 mr-1.5"></span> SOPs</span>
+            <span class="flex items-center"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500 mr-1.5"></span> Pipeline Leads</span>
+            <span class="flex items-center"><span class="w-2.5 h-2.5 rounded-full bg-amber-500 mr-1.5"></span> Roles & Staff</span>
+            <span class="flex items-center"><span class="w-2.5 h-2.5 rounded-full bg-blue-500 mr-1.5"></span> Tools</span>
+            <span class="flex items-center"><span class="w-2.5 h-2.5 rounded-full bg-purple-500 mr-1.5"></span> Workflows</span>
+          </div>
+        </div>
+
+        <div class="absolute top-4 right-4 z-10 bg-slate-800/90 backdrop-blur-md border border-slate-700 p-2 rounded-xl text-white shadow-lg text-xs flex items-center space-x-2">
+          <button onclick="app.resetGraphZoom()" class="px-2 py-1 bg-slate-700 hover:bg-slate-600 rounded text-slate-200">Reset View</button>
+          <span class="text-slate-400">Click node to inspect</span>
+        </div>
+
+        <canvas id="graphCanvas" class="w-full h-full cursor-grab active:cursor-grabbing"></canvas>
+      </div>
+
+      <!-- TAB 3: AGENT OPERATIONS WORKBENCH -->
+      <div id="viewAgent" class="hidden flex-1 flex flex-col overflow-y-auto p-6 bg-slate-50">
+        <div class="max-w-5xl mx-auto w-full space-y-6">
+          
+          <!-- Banner -->
+          <div class="bg-gradient-to-r from-slate-900 to-slate-800 rounded-2xl p-6 text-white shadow-md flex items-center justify-between">
+            <div>
+              <div class="flex items-center space-x-2 text-brand-red font-bold text-xs uppercase tracking-wider mb-1">
+                <i class="fa-solid fa-microchip"></i>
+                <span>LLM Wiki Maintenance Engine</span>
+              </div>
+              <h3 class="text-2xl font-bold">Agent Operations Hub</h3>
+              <p class="text-slate-300 text-sm mt-1 max-w-xl">
+                Ingest unstructured NOFA files, query synthesized SOPs with bi-directional citations, run health lints, or score deal feasibility.
+              </p>
+            </div>
+            <div class="hidden md:block text-right">
+              <span class="inline-block px-3 py-1 bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 rounded-full text-xs font-semibold">
+                <i class="fa-solid fa-circle text-[8px] mr-1 text-emerald-400"></i> Active Knowledge Core
+              </span>
+            </div>
+          </div>
+
+          <!-- Module Selector Tabs -->
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+            <button onclick="app.setAgentSubTab('ingest')" id="agentTabIngest" class="p-4 bg-white rounded-xl border-2 border-brand-red shadow-xs text-left hover:border-brand-red transition">
+              <i class="fa-solid fa-file-import text-brand-red text-lg mb-2"></i>
+              <div class="font-bold text-slate-900 text-sm">Source Ingest</div>
+              <div class="text-xs text-slate-500">Compile raw notes into wiki</div>
+            </button>
+
+            <button onclick="app.setAgentSubTab('query')" id="agentTabQuery" class="p-4 bg-white rounded-xl border border-slate-200 shadow-xs text-left hover:border-brand-red transition">
+              <i class="fa-solid fa-comments text-brand-red text-lg mb-2"></i>
+              <div class="font-bold text-slate-900 text-sm">Wiki Synthesizer</div>
+              <div class="text-xs text-slate-500">Cross-reference & query</div>
+            </button>
+
+            <button onclick="app.setAgentSubTab('lint')" id="agentTabLint" class="p-4 bg-white rounded-xl border border-slate-200 shadow-xs text-left hover:border-brand-red transition">
+              <i class="fa-solid fa-heart-pulse text-brand-red text-lg mb-2"></i>
+              <div class="font-bold text-slate-900 text-sm">Health Linter</div>
+              <div class="text-xs text-slate-500">Audit orphans & RACI gaps</div>
+            </button>
+
+            <button onclick="app.setAgentSubTab('eval')" id="agentTabEval" class="p-4 bg-white rounded-xl border border-slate-200 shadow-xs text-left hover:border-brand-red transition">
+              <i class="fa-solid fa-calculator text-brand-red text-lg mb-2"></i>
+              <div class="font-bold text-slate-900 text-sm">Deal Evaluator</div>
+              <div class="text-xs text-slate-500">Score NOFA & RFP leads</div>
+            </button>
+          </div>
+
+          <!-- AGENT SUB-PANEL 1: INGEST -->
+          <div id="agentPanelIngest" class="bg-white rounded-xl p-6 border border-slate-200 shadow-xs space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+              <div>
+                <h4 class="font-bold text-slate-900">Ingest New Source Document</h4>
+                <p class="text-xs text-slate-500">Paste raw text, municipal NOFA notices, meeting transcripts, or underwriting summaries.</p>
+              </div>
+              <button onclick="app.loadSampleIngestText()" class="text-xs text-brand-red hover:underline font-semibold">Load Sample NOFA Notice</button>
+            </div>
+
+            <textarea 
+              id="ingestTextInput" 
+              rows="6" 
+              placeholder="Paste raw content here..." 
+              class="w-full border border-slate-300 rounded-lg p-3 text-sm focus:ring-2 focus:ring-brand-red focus:outline-none"
+            ></textarea>
+
+            <div class="flex justify-end">
+              <button onclick="app.runIngestPipeline()" class="px-5 py-2 bg-brand-red text-white text-sm font-semibold rounded-lg hover:bg-brand-redhover shadow-sm transition flex items-center space-x-2">
+                <i class="fa-solid fa-gears"></i>
+                <span>Compile & Integrate into Wiki</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- AGENT SUB-PANEL 2: QUERY SYNTHESIZER -->
+          <div id="agentPanelQuery" class="hidden bg-white rounded-xl p-6 border border-slate-200 shadow-xs space-y-4">
+            <div class="border-b border-slate-100 pb-3">
+              <h4 class="font-bold text-slate-900">Synthesize Wiki Query</h4>
+              <p class="text-xs text-slate-500">Ask strategic questions. The agent scans index.md and cross-references all SOPs, tools, and roles.</p>
+            </div>
+
+            <div class="flex space-x-2">
+              <input 
+                type="text" 
+                id="queryInput" 
+                placeholder="e.g. What is our screening criteria for 9% LIHTC deals and who models the capital stack?" 
+                class="flex-1 border border-slate-300 rounded-lg px-4 py-2 text-sm focus:ring-2 focus:ring-brand-red focus:outline-none"
+                onkeydown="if(event.key==='Enter') app.runWikiQuery()"
+              >
+              <button onclick="app.runWikiQuery()" class="px-5 py-2 bg-brand-red text-white text-sm font-semibold rounded-lg hover:bg-brand-redhover shadow-sm transition shrink-0">
+                Synthesize Answer
+              </button>
+            </div>
+
+            <div id="queryResultContainer" class="hidden mt-4 p-4 bg-slate-50 rounded-lg border border-slate-200">
+              <div class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Synthesized Response</div>
+              <div id="queryOutputMarkdown" class="markdown-body"></div>
+            </div>
+          </div>
+
+          <!-- AGENT SUB-PANEL 3: HEALTH LINTER -->
+          <div id="agentPanelLint" class="hidden bg-white rounded-xl p-6 border border-slate-200 shadow-xs space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+              <div>
+                <h4 class="font-bold text-slate-900">Knowledge Base Health Check</h4>
+                <p class="text-xs text-slate-500">Detect orphan pages, missing cross-references, unlinked tools, and unassigned roles.</p>
+              </div>
+              <button onclick="app.runWikiLint()" class="px-4 py-1.5 bg-brand-red text-white text-xs font-semibold rounded-lg hover:bg-brand-redhover transition">
+                Run Audit Now
+              </button>
+            </div>
+
+            <div id="lintResultsContainer" class="space-y-3">
+              <p class="text-xs text-slate-500 italic">Click "Run Audit Now" to perform health analysis on the 21 active pages.</p>
+            </div>
+          </div>
+
+          <!-- AGENT SUB-PANEL 4: DEAL FEASIBILITY EVALUATOR -->
+          <div id="agentPanelEval" class="hidden bg-white rounded-xl p-6 border border-slate-200 shadow-xs space-y-4">
+            <div class="border-b border-slate-100 pb-3">
+              <h4 class="font-bold text-slate-900">Affordable Deal Feasibility Scorecard</h4>
+              <p class="text-xs text-slate-500">Evaluates raw land or RFP specifications against [[sop-deal-lead-evaluation]] and [[sop-lihtc-capital-stack-underwriting]].</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Proposed Unit Count</label>
+                <input type="number" id="evalUnits" value="80" class="w-full border border-slate-300 rounded p-2 text-sm">
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Target AMI Level (%)</label>
+                <input type="number" id="evalAMI" value="50" class="w-full border border-slate-300 rounded p-2 text-sm">
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Is Location QCT/DDA Boost Qualified?</label>
+                <select id="evalQCT" class="w-full border border-slate-300 rounded p-2 text-sm">
+                  <option value="yes">Yes (130% Basis Boost)</option>
+                  <option value="no">No Standard Basis</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Soft Debt Available ($/Unit)</label>
+                <input type="number" id="evalSoftDebt" value="35000" class="w-full border border-slate-300 rounded p-2 text-sm">
+              </div>
+            </div>
+
+            <button onclick="app.runDealEvaluation()" class="w-full py-2.5 bg-slate-900 text-white font-semibold text-sm rounded-lg hover:bg-slate-800 transition">
+              Evaluate Deal Against SOP Rules
+            </button>
+
+            <div id="evalResultBox" class="hidden p-4 rounded-lg border"></div>
+          </div>
+
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <script>
+    /* Complete initial dataset with fully populated wiki entities, SOPs, roles, tools, programs, and pipeline leads */
+    const initialDataset = {
+      wiki: {
+        "sop-deal-lead-evaluation": {
+          title: "Deal Sourcing & Lead Evaluation SOP",
+          category: "sop",
+          path: "wiki/sops/sop-deal-lead-evaluation.md",
+          last_updated: "2026-08-15",
+          owner_role: "[[role-vp-affordable-housing]]",
+          related_tools: ["[[tool-yardi]]", "[[tool-costar]]", "[[tool-hud-mapping]]"],
+          content: `---
+title: Deal Sourcing & Lead Evaluation SOP
+category: sop
+last_updated: 2026-08-15
+owner_role: "[[role-vp-affordable-housing]]"
+related_tools: ["[[tool-yardi]]", "[[tool-costar]]", "[[tool-hud-mapping]]"]
+---
+
+# Deal Sourcing & Lead Evaluation SOP
+
+## Purpose
+Establishes standardized screening criteria for evaluating off-market land acquisition leads and municipal RFPs/RFQs issued by [[entity-metro-housing-authority]] for affordable housing projects (4% and 9% LIHTC). Executed under direction of [[person-sarah-chen]] (\`[[role-vp-affordable-housing]]\`).
+
+## Screening Prerequisites & Rules
+1. **Area Median Income (AMI) Thresholds:** Projects must target at least 40% of units at or below 60% AMI.
+2. **Location Criteria:** Cross-reference [[tool-hud-mapping]] to confirm Qualified Census Tract (QCT) or Difficult Development Area (DDA) status for the 30% basis boost.
+3. **Market Rent Comps:** Extract neighborhood market rents and vacancy trends from [[tool-yardi]] (Yardi Matrix) and [[tool-costar]] to ensure a minimum 15% discount to market rents.
+
+## Deal Pipeline Scoring Matrix (Pass/Fail)
+* **Zoning Density:** Minimum 30 units/acre allowable or clear path for municipal density bonus / variance.
+* **Soft Debt Availability:** Identification of local [[program-city-home-arpa]] or [[program-state-housing-trust-fund]] gap financing of at least $25,000/unit.
+* **Environmental & Flood Check:** Preliminary Phase I ESA check with no recognized environmental conditions (RECs).
+
+## Definition of Done (DoD)
+- [x] Preliminary pro-forma created in [[tool-argus]] by [[person-marcus-vance]] (\`[[role-housing-finance-analyst]]\`).
+- [x] Deal scorecard approved by Investment Committee.
+- [x] Leads recorded in [[pipeline-oakwood-senior-lihtc]] and [[pipeline-creekside-family-havens]].`
+        },
+        "sop-rfp-rfq-response": {
+          title: "Municipal RFP & RFQ Response SOP",
+          category: "sop",
+          path: "wiki/sops/sop-rfp-rfq-response.md",
+          last_updated: "2026-08-15",
+          owner_role: "[[role-vp-affordable-housing]]",
+          related_tools: ["[[tool-procore]]", "[[tool-yardi]]"],
+          content: `---
+title: Municipal RFP & RFQ Response SOP
+category: sop
+last_updated: 2026-08-15
+owner_role: "[[role-vp-affordable-housing]]"
+related_tools: ["[[tool-procore]]", "[[tool-yardi]]"]
+---
+
+# Municipal RFP & RFQ Response SOP
+
+## Overview
+Guides the preparation of developer proposals in response to solicitations from [[entity-metro-housing-authority]], Notice of Funding Availability (NOFA) announcements, and City-owned land disposition programs.
+
+## Response Submittal Protocol
+1. **NOFA Breakdown (Day 1-3):** [[person-sarah-chen]] (\`[[role-vp-affordable-housing]]\`) reviews scoring criteria (e.g., deeper affordability, green building standards, local MBWE participation).
+2. **Capital Stack Modeling (Day 4-10):** [[person-marcus-vance]] (\`[[role-housing-finance-analyst]]\`) prepares 4% vs 9% LIHTC financial feasibility model incorporating [[sop-lihtc-capital-stack-underwriting]].
+3. **Construction Budgeting:** [[person-david-kline]] (\`[[role-construction-pm]]\`) verifies hard costs in [[tool-procore]].
+4. **Property Management Partner:** Verify property management operating cost benchmarks in [[tool-yardi]] (Yardi Voyager) and compliance guidelines set by [[entity-state-housing-finance-agency]].
+
+## Submission Package Requirements
+* Municipal Developer Experience Resume (showing past 5 years of completed LIHTC projects).
+* Architectural Concept Renderings & Site Plan.
+* Commitment letters for soft funding from [[program-city-home-arpa]] or LOI from syndicator [[entity-crea-syndication]].`
+        },
+        "sop-lihtc-capital-stack-underwriting": {
+          title: "LIHTC Capital Stack Underwriting SOP",
+          category: "sop",
+          path: "wiki/sops/sop-lihtc-capital-stack-underwriting.md",
+          last_updated: "2026-08-14",
+          owner_role: "[[role-housing-finance-analyst]]",
+          related_tools: ["[[tool-argus]]", "[[tool-novogradac-calculator]]", "[[tool-yardi]]"],
+          content: `---
+title: LIHTC Capital Stack Underwriting SOP
+category: sop
+last_updated: 2026-08-14
+owner_role: "[[role-housing-finance-analyst]]"
+related_tools: ["[[tool-argus]]", "[[tool-novogradac-calculator]]", "[[tool-yardi]]"]
+---
+
+# LIHTC Capital Stack Underwriting SOP
+
+## Overview
+Defines financial structuring standards for 4% tax-exempt bond deals and 9% competitive tax credit applications managed by [[person-marcus-vance]] (\`[[role-housing-finance-analyst]]\`).
+
+## Standard Underwriting Parameters
+1. **Debt Coverage Ratio (DCR):** Minimum 1.15x DCR on hard debt over a 15-year compliance window for lenders like [[entity-chase-community-lending]].
+2. **Syndication Equity Pricing:** Model credit equity pricing with syndicators like [[entity-crea-syndication]] using [[tool-novogradac-calculator]] ($0.88 - $0.92 per credit dollar).
+3. **Soft Debt Layering:** Structure subordinate loans from [[program-city-home-arpa]] and [[program-state-housing-trust-fund]].
+4. **Deferred Developer Fee:** Maximum allowable deferred fee is 50% of total developer fee, payable within 12 years from cash flow.
+5. **Operating Expense Benchmark:** Verify unit operating expenses ($6,200 - $7,500/unit/year) against historical Yardi Voyager data in [[tool-yardi]].`
+        },
+        "sop-yardi-compliance-operations": {
+          title: "Yardi Voyager Tenant Compliance SOP",
+          category: "sop",
+          path: "wiki/sops/sop-yardi-compliance-operations.md",
+          last_updated: "2026-08-12",
+          owner_role: "[[role-compliance-manager]]",
+          related_tools: ["[[tool-yardi]]"],
+          content: `---
+title: Yardi Voyager Tenant Compliance SOP
+category: sop
+last_updated: 2026-08-12
+owner_role: "[[role-compliance-manager]]"
+related_tools: ["[[tool-yardi]]"]
+---
+
+# Yardi Voyager Tenant Compliance SOP
+
+## Purpose
+Ensures 100% compliance with HUD and [[entity-state-housing-finance-agency]] Tenant Income Certification (TIC) rules using [[tool-yardi]] Voyager Affordable Housing module. Overseen by [[person-elena-rodriguez]] (\`[[role-compliance-manager]]\`).
+
+## Compliance Workflow
+1. **Initial Tenant Screening:** Verify household income against annual HUD AMI tables updated in [[tool-yardi]].
+2. **Recertification:** Conduct annual income recertifications 90 days prior to lease expiration.
+3. **AFHMP Audit:** Maintain Affirmative Fair Housing Marketing Plan (AFHMP) documentation for state agency audits.`
+        },
+        "pipeline-oakwood-senior-lihtc": {
+          title: "Lead: Oakwood Senior LIHTC (72 Units)",
+          category: "pipeline",
+          path: "wiki/pipeline/pipeline-oakwood-senior-lihtc.md",
+          last_updated: "2026-08-15",
+          owner_role: "[[role-vp-affordable-housing]]",
+          related_tools: ["[[tool-yardi]]", "[[tool-hud-mapping]]"],
+          content: `---
+title: Lead: Oakwood Senior LIHTC (72 Units)
+category: pipeline
+last_updated: 2026-08-15
+stage: "underwriting"
+lihtc_type: "9%"
+owner_role: "[[role-vp-affordable-housing]]"
+---
+
+# Lead: Oakwood Senior LIHTC (72 Units)
+
+## Deal Profile
+* **Location:** 1420 Oakwood Blvd (Located in QCT - 130% basis boost qualified per [[tool-hud-mapping]]).
+* **Sponsor Lead:** [[person-sarah-chen]] (\`[[role-vp-affordable-housing]]\`).
+* **Program:** 9% Competitive LIHTC targeting 30%, 50%, and 60% AMI senior households.
+* **Land Control:** Option contract signed at $1.4M ($19,400/unit).
+
+## Financial Evaluation & Capital Stack
+* **Total Development Cost (TDC):** $22.5M ($312k/unit).
+* **Syndication Equity:** $14.2M from [[entity-crea-syndication]] (priced via [[tool-novogradac-calculator]]).
+* **Soft Debt:** $3.5M [[program-city-home-arpa]] funds + $1.8M [[program-state-housing-trust-fund]].
+* **Hard Permanent Loan:** $3.0M loan commitment from [[entity-chase-community-lending]] modeled in [[tool-argus]] by [[person-marcus-vance]].
+
+## Next Actions
+- [x] Pass initial screening per [[sop-deal-lead-evaluation]].
+- [ ] Submit [[entity-state-housing-finance-agency]] tax credit application by October 1st deadline.
+- [ ] Set up pre-development budget in [[tool-yardi]].`
+        },
+        "pipeline-creekside-family-havens": {
+          title: "Lead: Creekside Family Havens (108 Units)",
+          category: "pipeline",
+          path: "wiki/pipeline/pipeline-creekside-family-havens.md",
+          last_updated: "2026-08-14",
+          owner_role: "[[role-vp-affordable-housing]]",
+          related_tools: ["[[tool-yardi]]", "[[tool-costar]]"],
+          content: `---
+title: Lead: Creekside Family Havens (108 Units)
+category: pipeline
+last_updated: 2026-08-14
+stage: "rfp"
+lihtc_type: "4%"
+owner_role: "[[role-vp-affordable-housing]]"
+---
+
+# Lead: Creekside Family Havens (108 Units)
+
+## Deal Profile
+* **Location:** 880 Creekside Way (Municipal RFP land disposition by [[entity-metro-housing-authority]]).
+* **Sponsor Lead:** [[person-sarah-chen]] (\`[[role-vp-affordable-housing]]\`).
+* **Program:** 4% LIHTC + Tax-Exempt Bonds targeting family units at 30%-80% AMI.
+
+## Evaluation Summary
+* **RFP Submission:** Proposal structured according to [[sop-rfp-rfq-response]].
+* **Equity & Debt:** Tax credit equity under negotiation with [[entity-crea-syndication]] and gap debt requested via [[program-city-home-arpa]].`
+        },
+        "person-sarah-chen": {
+          title: "Person: Sarah Chen (VP of Affordable Housing)",
+          category: "role",
+          path: "wiki/roles/person-sarah-chen.md",
+          last_updated: "2026-08-15",
+          owner_role: "Executive Board",
+          related_tools: ["[[tool-yardi]]", "[[tool-costar]]"],
+          content: `---
+title: Person: Sarah Chen (VP of Affordable Housing)
+category: role
+last_updated: 2026-08-15
+---
+
+# Person: Sarah Chen (VP of Affordable Housing)
+
+## Title & Position
+Vice President of Affordable Housing Development at Gemini Group. Fulfills \`[[role-vp-affordable-housing]]\`.
+
+## Primary Contacts & Responsibilities
+* Primary liaison with [[entity-metro-housing-authority]] and [[entity-state-housing-finance-agency]].
+* Directs deal sourcing for [[pipeline-oakwood-senior-lihtc]] and [[pipeline-creekside-family-havens]].
+* Executes [[sop-deal-lead-evaluation]] and [[sop-rfp-rfq-response]].`
+        },
+        "person-marcus-vance": {
+          title: "Person: Marcus Vance (Senior Finance Analyst)",
+          category: "role",
+          path: "wiki/roles/person-marcus-vance.md",
+          last_updated: "2026-08-15",
+          owner_role: "[[role-vp-affordable-housing]]",
+          related_tools: ["[[tool-argus]]", "[[tool-novogradac-calculator]]"],
+          content: `---
+title: Person: Marcus Vance (Senior Finance Analyst)
+category: role
+last_updated: 2026-08-15
+---
+
+# Person: Marcus Vance (Senior Finance Analyst)
+
+## Title & Position
+Senior Affordable Housing Finance Analyst at Gemini Group. Fulfills \`[[role-housing-finance-analyst]]\`.
+
+## Primary Responsibilities
+* Underwrites 4% and 9% capital stacks in [[tool-argus]] and [[tool-novogradac-calculator]].
+* Structures debt and equity deals with [[entity-chase-community-lending]] and [[entity-crea-syndication]].
+* Executes [[sop-lihtc-capital-stack-underwriting]].`
+        },
+        "person-elena-rodriguez": {
+          title: "Person: Elena Rodriguez (Compliance Manager)",
+          category: "role",
+          path: "wiki/roles/person-elena-rodriguez.md",
+          last_updated: "2026-08-12",
+          owner_role: "[[role-vp-affordable-housing]]",
+          related_tools: ["[[tool-yardi]]"],
+          content: `---
+title: Person: Elena Rodriguez (Compliance Manager)
+category: role
+last_updated: 2026-08-12
+---
+
+# Person: Elena Rodriguez (Compliance Manager)
+
+## Title & Position
+Affordable Housing Compliance Manager at Gemini Group. Fulfills \`[[role-compliance-manager]]\`.
+
+## Primary Responsibilities
+* Manages Tenant Income Certifications (TIC) in [[tool-yardi]] Voyager.
+* Coordinates annual audits with [[entity-state-housing-finance-agency]].
+* Executes [[sop-yardi-compliance-operations]].`
+        },
+        "person-david-kline": {
+          title: "Person: David Kline (Construction PM)",
+          category: "role",
+          path: "wiki/roles/person-david-kline.md",
+          last_updated: "2026-08-10",
+          owner_role: "[[role-vp-affordable-housing]]",
+          related_tools: ["[[tool-procore]]"],
+          content: `---
+title: Person: David Kline (Construction PM)
+category: role
+last_updated: 2026-08-10
+---
+
+# Person: David Kline (Construction PM)
+
+## Title & Position
+Senior Construction Project Manager at Gemini Group. Fulfills \`[[role-construction-pm]]\`.
+
+## Primary Responsibilities
+* Manages contractor draw schedules and construction budgeting in [[tool-procore]].
+* Supports hard cost estimates for [[sop-rfp-rfq-response]].`
+        },
+        "role-vp-affordable-housing": {
+          title: "Role: VP of Affordable Housing",
+          category: "role",
+          path: "wiki/roles/role-vp-affordable-housing.md",
+          last_updated: "2026-08-15",
+          owner_role: "Executive Board",
+          related_tools: ["[[tool-yardi]]", "[[tool-costar]]"],
+          content: `---
+title: Role: VP of Affordable Housing
+category: role
+last_updated: 2026-08-15
+---
+
+# Role: VP of Affordable Housing
+
+## Core Responsibilities
+* Sourcing off-market site leads and municipal RFP opportunities.
+* Position fulfilled by [[person-sarah-chen]].
+* Directing state Housing Finance Agency ([[entity-state-housing-finance-agency]]) tax credit applications.
+* Managing relationships with city housing directors at [[entity-metro-housing-authority]] and LIHTC syndicators ([[entity-crea-syndication]]).
+
+## Owned SOPs
+* [[sop-deal-lead-evaluation]]
+* [[sop-rfp-rfq-response]]
+* [[wf-affordable-deal-pipeline]]`
+        },
+        "role-housing-finance-analyst": {
+          title: "Role: Housing Finance Analyst",
+          category: "role",
+          path: "wiki/roles/role-housing-finance-analyst.md",
+          last_updated: "2026-08-15",
+          owner_role: "[[role-vp-affordable-housing]]",
+          related_tools: ["[[tool-argus]]", "[[tool-novogradac-calculator]]", "[[tool-yardi]]"],
+          content: `---
+title: Role: Housing Finance Analyst
+category: role
+last_updated: 2026-08-15
+---
+
+# Role: Housing Finance Analyst
+
+## Core Responsibilities
+* Position fulfilled by [[person-marcus-vance]].
+* Underwriting 4% and 9% LIHTC financial models in [[tool-argus]].
+* Layering soft debt ([[program-city-home-arpa]], [[program-state-housing-trust-fund]]) and optimizing developer fees.
+* Extracting operating expense benchmarks from [[tool-yardi]].
+
+## Owned SOPs
+* [[sop-lihtc-capital-stack-underwriting]]`
+        },
+        "role-compliance-manager": {
+          title: "Role: Compliance Manager",
+          category: "role",
+          path: "wiki/roles/role-compliance-manager.md",
+          last_updated: "2026-08-12",
+          owner_role: "[[role-vp-affordable-housing]]",
+          related_tools: ["[[tool-yardi]]"],
+          content: `---
+title: Role: Compliance Manager
+category: role
+last_updated: 2026-08-12
+---
+
+# Role: Compliance Manager
+
+## Core Responsibilities
+* Position fulfilled by [[person-elena-rodriguez]].
+* Ensuring household income eligibility and tenant file audits in [[tool-yardi]].
+* Managing [[entity-state-housing-finance-agency]] annual reporting and HUD compliance reviews.
+
+## Owned SOPs
+* [[sop-yardi-compliance-operations]]`
+        },
+        "role-construction-pm": {
+          title: "Role: Construction Project Manager",
+          category: "role",
+          path: "wiki/roles/role-construction-pm.md",
+          last_updated: "2026-08-10",
+          owner_role: "[[role-vp-affordable-housing]]",
+          related_tools: ["[[tool-procore]]"],
+          content: `---
+title: Role: Construction Project Manager
+category: role
+last_updated: 2026-08-10
+---
+
+# Role: Construction Project Manager
+
+## Core Responsibilities
+* Position fulfilled by [[person-david-kline]].
+* Overseeing site plan execution, contractor bidding, and monthly draw requests in [[tool-procore]].`
+        },
+        "entity-metro-housing-authority": {
+          title: "Entity: Metro Housing Authority (MHA)",
+          category: "role",
+          path: "wiki/roles/entity-metro-housing-authority.md",
+          last_updated: "2026-08-15",
+          content: `---
+title: Entity: Metro Housing Authority (MHA)
+category: role
+last_updated: 2026-08-15
+---
+
+# Entity: Metro Housing Authority (MHA)
+
+## Overview
+Municipal Housing Authority agency issuing NOFA gap funding and public land RFPs.
+
+## Key Projects & SOP Interactions
+* Public land solicitations responded to via [[sop-rfp-rfq-response]] by [[person-sarah-chen]].
+* Primary land provider for [[pipeline-creekside-family-havens]].`
+        },
+        "entity-state-housing-finance-agency": {
+          title: "Entity: State Housing Finance Agency (HFA)",
+          category: "role",
+          path: "wiki/roles/entity-state-housing-finance-agency.md",
+          last_updated: "2026-08-15",
+          content: `---
+title: Entity: State Housing Finance Agency (HFA)
+category: role
+last_updated: 2026-08-15
+---
+
+# Entity: State Housing Finance Agency (HFA)
+
+## Overview
+State agency administering 9% competitive LIHTC and 4% tax-exempt private activity bonds.
+
+## Key SOP Interactions
+* Tax credit allocations applied for via [[sop-lihtc-capital-stack-underwriting]] and audited under [[sop-yardi-compliance-operations]].`
+        },
+        "entity-crea-syndication": {
+          title: "Entity: CREA Tax Credit Equity Syndicator",
+          category: "role",
+          path: "wiki/roles/entity-crea-syndication.md",
+          last_updated: "2026-08-14",
+          content: `---
+title: Entity: CREA Tax Credit Equity Syndicator
+category: role
+last_updated: 2026-08-14
+---
+
+# Entity: CREA Tax Credit Equity Syndicator
+
+## Overview
+Primary institutional LIHTC syndicator partner for Gemini Group deals.
+
+## Related Deals & SOPs
+* Syndicator pricing modeled in [[tool-novogradac-calculator]] per [[sop-lihtc-capital-stack-underwriting]].
+* Primary equity investor for [[pipeline-oakwood-senior-lihtc]].`
+        },
+        "entity-chase-community-lending": {
+          title: "Entity: Chase Community Development Banking",
+          category: "role",
+          path: "wiki/roles/entity-chase-community-lending.md",
+          last_updated: "2026-08-14",
+          content: `---
+title: Entity: Chase Community Development Banking
+category: role
+last_updated: 2026-08-14
+---
+
+# Entity: Chase Community Development Banking
+
+## Overview
+Senior debt construction and permanent lender for affordable housing developments.
+
+## Related Deals & SOPs
+* Provides hard debt sized to 1.15x DCR per [[sop-lihtc-capital-stack-underwriting]].
+* Permanent lender on [[pipeline-oakwood-senior-lihtc]].`
+        },
+        "program-city-home-arpa": {
+          title: "Program: City HOME-ARP Gap Financing Fund",
+          category: "workflow",
+          path: "wiki/workflows/program-city-home-arpa.md",
+          last_updated: "2026-08-14",
+          content: `---
+title: Program: City HOME-ARP Gap Financing Fund
+category: workflow
+last_updated: 2026-08-14
+---
+
+# Program: City HOME-ARP Gap Financing Fund
+
+## Overview
+Municipal soft debt funding program providing subordinate loan capital up to $50,000 per unit for 30%-60% AMI housing.
+
+## Linked Deals
+* Utilized in [[pipeline-oakwood-senior-lihtc]] and [[pipeline-creekside-family-havens]].`
+        },
+        "program-state-housing-trust-fund": {
+          title: "Program: State Housing Trust Fund (HTF)",
+          category: "workflow",
+          path: "wiki/workflows/program-state-housing-trust-fund.md",
+          last_updated: "2026-08-14",
+          content: `---
+title: Program: State Housing Trust Fund (HTF)
+category: workflow
+last_updated: 2026-08-14
+---
+
+# Program: State Housing Trust Fund (HTF)
+
+## Overview
+Subordinate soft debt loan pool administered by [[entity-state-housing-finance-agency]].
+
+## Linked Deals
+* Capital source in [[pipeline-oakwood-senior-lihtc]] structured by [[person-marcus-vance]].`
+        },
+        "tool-yardi": {
+          title: "Tool: Yardi Systems (Matrix & Voyager)",
+          category: "tool",
+          path: "wiki/tools/tool-yardi.md",
+          last_updated: "2026-08-15",
+          content: `---
+title: Tool: Yardi Systems (Matrix & Voyager)
+category: tool
+last_updated: 2026-08-15
+---
+
+# Tool: Yardi Systems (Matrix & Voyager)
+
+## Overview
+Comprehensive real estate data platform used for market research (**Yardi Matrix**) and affordable property management / tenant income compliance (**Yardi Voyager**).
+
+## Operational Workflows
+* **Yardi Matrix:** Evaluates submarket rents and supply pipeline in [[sop-deal-lead-evaluation]].
+* **Yardi Voyager:** Managed by [[person-elena-rodriguez]] (\`[[role-compliance-manager]]\`) for tenant income certifications in [[sop-yardi-compliance-operations]].`
+        },
+        "tool-argus": {
+          title: "Tool: ARGUS Enterprise Financial Modeling",
+          category: "tool",
+          path: "wiki/tools/tool-argus.md",
+          last_updated: "2026-08-14",
+          content: `---
+title: Tool: ARGUS Enterprise Financial Modeling
+category: tool
+last_updated: 2026-08-14
+---
+
+# Tool: ARGUS Enterprise Financial Modeling
+
+## Overview
+Industry standard valuation and discounted cash flow modeling software used by [[person-marcus-vance]] (\`[[role-housing-finance-analyst]]\`) in [[sop-lihtc-capital-stack-underwriting]].`
+        },
+        "tool-procore": {
+          title: "Tool: Procore Construction Management",
+          category: "tool",
+          path: "wiki/tools/tool-procore.md",
+          last_updated: "2026-08-10",
+          content: `---
+title: Tool: Procore Construction Management
+category: tool
+last_updated: 2026-08-10
+---
+
+# Tool: Procore Construction Management
+
+## Overview
+Construction management platform operated by [[person-david-kline]] (\`[[role-construction-pm]]\`) for contractor submittals, budgets, and draw requests.`
+        },
+        "tool-costar": {
+          title: "Tool: CoStar Real Estate Market Analytics",
+          category: "tool",
+          path: "wiki/tools/tool-costar.md",
+          last_updated: "2026-08-10",
+          content: `---
+title: Tool: CoStar Real Estate Market Analytics
+category: tool
+last_updated: 2026-08-10
+---
+
+# Tool: CoStar Real Estate Market Analytics
+
+## Overview
+Commercial real estate analytics used alongside [[tool-yardi]] Matrix in [[sop-deal-lead-evaluation]] to verify market rents.`
+        },
+        "tool-novogradac-calculator": {
+          title: "Tool: Novogradac LIHTC Mapping & Calculators",
+          category: "tool",
+          path: "wiki/tools/tool-novogradac-calculator.md",
+          last_updated: "2026-08-10",
+          content: `---
+title: Tool: Novogradac LIHTC Mapping & Calculators
+category: tool
+last_updated: 2026-08-10
+---
+
+# Tool: Novogradac LIHTC Mapping & Calculators
+
+## Purpose
+Industry-standard tax credit financial modeling tools used by [[person-marcus-vance]] to project credit rates and syndication equity pricing from partners like [[entity-crea-syndication]] in [[sop-lihtc-capital-stack-underwriting]].`
+        },
+        "tool-hud-mapping": {
+          title: "Tool: HUD GIS & QCT/DDA Locational Tool",
+          category: "tool",
+          path: "wiki/tools/tool-hud-mapping.md",
+          last_updated: "2026-08-10",
+          content: `---
+title: Tool: HUD GIS & QCT/DDA Locational Tool
+category: tool
+last_updated: 2026-08-10
+---
+
+# Tool: HUD GIS & QCT/DDA Locational Tool
+
+## Purpose
+HUD mapping portal used to verify Qualified Census Tracts (QCT) and Difficult Development Areas (DDA) for the 30% basis boost in [[sop-deal-lead-evaluation]].`
+        },
+        "wf-affordable-deal-pipeline": {
+          title: "Workflow: Affordable Housing Deal Pipeline Lifecycle",
+          category: "workflow",
+          path: "wiki/workflows/wf-affordable-deal-pipeline.md",
+          last_updated: "2026-08-15",
+          content: `---
+title: Workflow: Affordable Housing Deal Pipeline Lifecycle
+category: workflow
+last_updated: 2026-08-15
+---
+
+# Workflow: Affordable Housing Deal Pipeline Lifecycle
+
+## Macro Pipeline Stages
+1. **Lead Sourcing & Screening:** Executed under [[sop-deal-lead-evaluation]] using [[tool-yardi]] Matrix and [[tool-hud-mapping]] by [[person-sarah-chen]].
+2. **Municipal RFP/RFQ Bid:** Submitted to [[entity-metro-housing-authority]] via [[sop-rfp-rfq-response]] by [[role-vp-affordable-housing]].
+3. **Underwriting & Tax Credit Application:** Structured via [[sop-lihtc-capital-stack-underwriting]] by [[person-marcus-vance]] (\`[[role-housing-finance-analyst]]\`) with [[entity-crea-syndication]] and [[entity-chase-community-lending]].
+4. **Construction Management:** Supervised in [[tool-procore]] by [[person-david-kline]] (\`[[role-construction-pm]]\`).
+5. **Lease-Up & Yardi Compliance:** Managed via [[sop-yardi-compliance-operations]] in [[tool-yardi]] Voyager by [[person-elena-rodriguez]] (\`[[role-compliance-manager]]\`).`
+        }
+      },
+      raw: {
+        "2026-city-housing-nofa-notice.txt": {
+          title: "2026-city-housing-nofa-notice.txt",
+          content: `CITY HOUSING AUTHORITY - NOTICE OF FUNDING AVAILABILITY (NOFA)
+Program: 2026 Gap Financing for 4% and 9% Multifamily Affordable Housing
+Total Allocation: $12.5M in HOME/CDBG soft loan funds.
+
+Key Requirements:
+1. Minimum 20% of units restricted to households at 30% AMI.
+2. Preference given to transit-oriented sites in Qualified Census Tracts (QCTs).
+3. Developer must show 5+ years of LIHTC completion experience.
+4. Maximum subsidy per unit: $45,000.
+5. Application Deadline: November 12, 2026.`
+        }
+      },
+      indexMd: `# Affordable Housing Development Knowledge Base Index
+
+## High-Level Workflows & Programs
+* [[wf-affordable-deal-pipeline]] — Macro deal lifecycle from lead sourcing to Yardi compliance lease-up.
+* [[program-city-home-arpa]] — City HOME-ARP $50k/unit gap soft debt program.
+* [[program-state-housing-trust-fund]] — State Housing Trust Fund subordinate loans.
+
+## Active Pipeline Deals
+* [[pipeline-oakwood-senior-lihtc]] — 72-unit senior 9% LIHTC deal in underwriting stage.
+* [[pipeline-creekside-family-havens]] — 108-unit family 4% bond deal responding to MHA RFP.
+
+## Standard Operating Procedures (SOPs)
+* [[sop-deal-lead-evaluation]] — Site screening, AMI targeting, HUD QCT/DDA checks, and Yardi rent comps.
+* [[sop-rfp-rfq-response]] — Guidelines for municipal Housing Authority NOFA/RFP developer bids.
+* [[sop-lihtc-capital-stack-underwriting]] — 4% vs 9% LIHTC underwriting, soft debt layering, and deferred developer fee.
+* [[sop-yardi-compliance-operations]] — Yardi Voyager tenant income certification and HUD compliance.
+
+## Key Personnel & Roles
+* [[person-sarah-chen]] / [[role-vp-affordable-housing]] — Leads deal sourcing, municipal RFP submissions, and HFA applications.
+* [[person-marcus-vance]] / [[role-housing-finance-analyst]] — LIHTC capital stack modeling in Argus & Novogradac.
+* [[person-elena-rodriguez]] / [[role-compliance-manager]] — Oversees tenant income certifications and Yardi Voyager audits.
+* [[person-david-kline]] / [[role-construction-pm]] — Manages Procore construction budgets and draw schedules.
+
+## Municipal Agencies, Lenders & Partners
+* [[entity-metro-housing-authority]] — Public housing authority issuing land RFPs and HOME soft debt.
+* [[entity-state-housing-finance-agency]] — State tax credit allocation agency.
+* [[entity-crea-syndication]] — Institutional LIHTC tax credit equity syndicator partner.
+* [[entity-chase-community-lending]] — Senior debt lender for construction & permanent financing.
+
+## Tool & Platform Stack
+* [[tool-yardi]] — Yardi Matrix (market research) & Yardi Voyager (property management & compliance).
+* [[tool-argus]] — Valuation and discounted cash flow financial modeling.
+* [[tool-procore]] — Construction budgeting and contractor draw management.
+* [[tool-costar]] — Commercial market analytics and rent benchmarking.
+* [[tool-novogradac-calculator]] — LIHTC equity pricing and credit yield calculator.
+* [[tool-hud-mapping]] — GIS tool for QCT/DDA locational basis boost verification.`,
+      logMd: `# Wiki Operations Log
+
+## [2026-08-15] init | Initialized Gemini Group Affordable Housing Second Brain with populated personnel, lenders, programs, and LIHTC SOPs.
+## [2026-08-15] lead | Added [[pipeline-oakwood-senior-lihtc]] and [[pipeline-creekside-family-havens]] deal leads.`
+    };
+
+    class WikiApp {
+      constructor() {
+        this.data = this.loadFromStorage() || JSON.parse(JSON.stringify(initialDataset));
+        this.activePageId = "sop-deal-lead-evaluation";
+        this.activeTab = "wiki"; // 'wiki', 'graph', 'agent'
+        this.agentSubTab = "ingest";
+        this.isEditing = false;
+        this.graphNodes = [];
+        this.graphLinks = [];
+        this.canvas = null;
+        this.ctx = null;
+
+        window.onload = () => {
+          this.initUI();
+        };
+      }
+
+      loadFromStorage() {
+        try {
+          const stored = localStorage.getItem("gemini_wiki_db_v2");
+          return stored ? JSON.parse(stored) : null;
+        } catch(e) {
+          return null;
+        }
+      }
+
+      saveToStorage() {
+        try {
+          localStorage.setItem("gemini_wiki_db_v2", JSON.stringify(this.data));
+        } catch(e) {
+          console.error("Failed to save to localStorage", e);
+        }
+      }
+
+      resetDataset() {
+        if (confirm("Reset knowledge base back to default Gemini Group state?")) {
+          localStorage.removeItem("gemini_wiki_db_v2");
+          this.data = JSON.parse(JSON.stringify(initialDataset));
+          this.activePageId = "sop-deal-lead-evaluation";
+          this.renderAll();
+        }
+      }
+
+      initUI() {
+        this.renderFileTree();
+        this.renderActivePage();
+        this.initGraphCanvas();
+      }
+
+      renderAll() {
+        this.renderFileTree();
+        this.renderActivePage();
+        this.updatePageCount();
+        if (this.activeTab === "graph") this.drawGraph();
+      }
+
+      updatePageCount() {
+        const count = Object.keys(this.data.wiki).length;
+        const badge = document.getElementById("pageCountBadge");
+        if (badge) badge.innerText = `${count} pages`;
+      }
+
+      renderFileTree(filterQuery = "") {
+        const container = document.getElementById("fileTreeContainer");
+        if (!container) return;
+
+        const categories = {
+          sop: { name: "Standard Operating Procedures", icon: "fa-book-bookmark", color: "text-red-500", items: [] },
+          pipeline: { name: "Pipeline Leads & RFPs", icon: "fa-building-flag", color: "text-emerald-500", items: [] },
+          role: { name: "Roles, Staff & Entities", icon: "fa-users-gear", color: "text-amber-500", items: [] },
+          tool: { name: "Tools & Software Stack", icon: "fa-laptop-code", color: "text-blue-500", items: [] },
+          workflow: { name: "Workflows & Programs", icon: "fa-diagram-project", color: "text-purple-500", items: [] }
+        };
+
+        const query = filterQuery.toLowerCase();
+
+        // Categorize pages
+        Object.entries(this.data.wiki).forEach(([id, page]) => {
+          const cat = page.category && categories[page.category] ? page.category : "sop";
+          if (!query || page.title.toLowerCase().includes(query) || id.toLowerCase().includes(query)) {
+            categories[cat].items.push({ id, ...page });
+          }
+        });
+
+        let html = "";
+
+        // Special Files
+        html += `
+          <div class="mb-3">
+            <div class="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1 px-2">Core Ledger Files</div>
+            <div class="space-y-0.5">
+              <button onclick="app.openSpecialPage('index.md')" class="w-full text-left px-2 py-1.5 rounded-md text-xs font-semibold text-slate-700 hover:bg-slate-100 flex items-center space-x-2">
+                <i class="fa-solid fa-list-check text-brand-red"></i>
+                <span class="truncate">index.md (Master Catalog)</span>
+              </button>
+              <button onclick="app.openSpecialPage('log.md')" class="w-full text-left px-2 py-1.5 rounded-md text-xs font-semibold text-slate-700 hover:bg-slate-100 flex items-center space-x-2">
+                <i class="fa-solid fa-clock-rotate-left text-brand-red"></i>
+                <span class="truncate">log.md (Operations Ledger)</span>
+              </button>
+            </div>
+          </div>
+        `;
+
+        // Render categories
+        Object.values(categories).forEach(cat => {
+          if (cat.items.length === 0 && query) return;
+
+          html += `
+            <div class="space-y-1">
+              <div class="text-[10px] font-bold text-slate-400 uppercase tracking-wider px-2 flex items-center justify-between">
+                <span><i class="fa-solid ${cat.icon} ${cat.color} mr-1"></i> ${cat.name}</span>
+                <span>(${cat.items.length})</span>
+              </div>
+              <div class="space-y-0.5">
+          `;
+
+          cat.items.forEach(item => {
+            const isActive = item.id === this.activePageId;
+            const activeClass = isActive 
+              ? "bg-red-50 text-brand-red font-bold border-l-2 border-brand-red" 
+              : "text-slate-600 hover:bg-slate-100 font-medium";
+
+            html += `
+              <button onclick="app.openWikiPage('${item.id}')" class="w-full text-left px-2.5 py-1.5 rounded-r-md text-xs truncate flex items-center justify-between transition ${activeClass}">
+                <span class="truncate">${item.title}</span>
+              </button>
+            `;
+          });
+
+          html += `</div></div>`;
+        });
+
+        container.innerHTML = html;
+        this.updatePageCount();
+      }
+
+      openWikiPage(id) {
+        if (!this.data.wiki[id]) return;
+        this.activeSpecialType = null;
+        this.activePageId = id;
+        this.isEditing = false;
+        this.setActiveTab("wiki");
+        this.renderFileTree();
+        this.renderActivePage();
+      }
+
+      openSpecialPage(type) {
+        this.activeSpecialType = type;
+        this.setActiveTab("wiki");
+        this.renderSpecialPage();
+      }
+
+      renderSpecialPage() {
+        const type = this.activeSpecialType;
+        const titleDisplay = document.getElementById("pageTitleDisplay");
+        const bodyDisplay = document.getElementById("markdownBody");
+        const metaPath = document.getElementById("metaPath");
+        const catBadge = document.getElementById("pageCategoryBadge");
+        const metaBar = document.getElementById("pageMetaBar");
+
+        const readerPane = document.getElementById("readerPane");
+        const editorPane = document.getElementById("editorPane");
+        if (readerPane) readerPane.classList.remove("hidden");
+        if (editorPane) editorPane.classList.add("hidden");
+
+        if (metaBar) {
+          metaBar.innerHTML = `
+            <div><i class="fa-solid fa-database text-slate-400 mr-1"></i> File Type: <span class="font-medium text-slate-800">System Ledger</span></div>
+            <div><i class="fa-solid fa-shield-halved text-slate-400 mr-1"></i> Mode: <span class="font-medium text-slate-800">Agent Append-Only</span></div>
+            <div class="ml-auto font-mono text-slate-400">${type}</div>
+          `;
+        }
+
+        if (type === "index.md") {
+          if (titleDisplay) titleDisplay.innerText = "Master Catalog Index (index.md)";
+          if (catBadge) catBadge.innerText = "INDEX";
+          if (metaPath) metaPath.innerText = "index.md";
+          if (bodyDisplay) bodyDisplay.innerHTML = this.parseMarkdown(this.data.indexMd);
+        } else if (type === "log.md") {
+          if (titleDisplay) titleDisplay.innerText = "Operations Ledger & Audit Trail (log.md)";
+          if (catBadge) catBadge.innerText = "LOG";
+          if (metaPath) metaPath.innerText = "log.md";
+          if (bodyDisplay) bodyDisplay.innerHTML = this.parseLogTimeline(this.data.logMd);
+        }
+
+        const blContainer = document.getElementById("backlinksList");
+        const obContainer = document.getElementById("outboundLinksList");
+        if (blContainer) blContainer.innerHTML = `<span class="text-xs text-slate-400 italic">System file.</span>`;
+        if (obContainer) obContainer.innerHTML = `<span class="text-xs text-slate-400 italic">Catalog references index.</span>`;
+      }
+
+      parseLogTimeline(rawLog) {
+        if (!rawLog) return "";
+        const lines = rawLog.split("\n");
+        let html = `
+          <div class="mb-6 pb-4 border-b border-slate-200">
+            <h1 class="text-xl font-bold text-slate-900 mb-1">Wiki Operations Timeline</h1>
+            <p class="text-xs text-slate-500">Chronological, append-only ledger tracking all agent ingests, deal leads, queries, and lints.</p>
+          </div>
+          <div class="relative pl-6 border-l-2 border-slate-200 space-y-5 my-4">
+        `;
+
+        lines.forEach(line => {
+          line = line.trim();
+          if (!line || line.startsWith("# ")) return;
+
+          // Match: ## [YYYY-MM-DD] action | message
+          const match = line.match(/^##\s*\[(.*?)\]\s*([a-zA-Z0-9_\-]+)\s*\|\s*(.*)$/);
+          if (match) {
+            const [, date, action, message] = match;
+            
+            let badgeStyle = "bg-slate-100 text-slate-700 border-slate-200";
+            let icon = "fa-clock";
+            
+            if (action === "init") { badgeStyle = "bg-blue-50 text-blue-700 border-blue-200"; icon = "fa-flag-checkered"; }
+            else if (action === "ingest") { badgeStyle = "bg-red-50 text-brand-red border-red-200"; icon = "fa-file-import"; }
+            else if (action === "lead" || action === "deal") { badgeStyle = "bg-emerald-50 text-emerald-700 border-emerald-200"; icon = "fa-building-circle-check"; }
+            else if (action === "query") { badgeStyle = "bg-purple-50 text-purple-700 border-purple-200"; icon = "fa-comments"; }
+            else if (action === "lint") { badgeStyle = "bg-amber-50 text-amber-700 border-amber-200"; icon = "fa-heart-pulse"; }
+
+            const parsedMessage = this.parseWikiLinksOnly(message);
+
+            html += `
+              <div class="relative group">
+                <div class="absolute -left-[31px] top-1.5 w-3 h-3 rounded-full bg-white border-2 border-brand-red"></div>
+                <div class="bg-slate-50 hover:bg-slate-100/80 p-3.5 rounded-xl border border-slate-200/80 transition shadow-2xs">
+                  <div class="flex items-center justify-between mb-1.5 flex-wrap gap-2">
+                    <div class="flex items-center space-x-2">
+                      <span class="inline-flex items-center space-x-1 px-2 py-0.5 rounded-md text-[11px] font-bold uppercase tracking-wider border ${badgeStyle}">
+                        <i class="fa-solid ${icon} text-[10px] mr-1"></i> ${action}
+                      </span>
+                      <span class="text-xs font-mono font-medium text-slate-500">${date}</span>
+                    </div>
+                  </div>
+                  <div class="text-sm text-slate-700 font-normal leading-relaxed">
+                    ${parsedMessage}
+                  </div>
+                </div>
+              </div>
+            `;
+          } else {
+            html += `<div class="text-xs text-slate-600 py-1">${this.parseWikiLinksOnly(line)}</div>`;
+          }
+        });
+
+        html += `</div>`;
+        return html;
+      }
+
+      parseWikiLinksOnly(text) {
+        return text.replace(/\[\[([a-zA-Z0-9\-_]+)\]\]/g, (match, linkId) => {
+          const pageExists = !!this.data.wiki[linkId];
+          const displayLabel = pageExists ? this.data.wiki[linkId].title : linkId;
+          const icon = pageExists ? 'fa-arrow-right-to-bracket' : 'fa-circle-question';
+          
+          return `<a onclick="app.openWikiPage('${linkId}')" class="wiki-link" title="Navigate to ${displayLabel}">
+            <i class="fa-solid ${icon} text-[10px]"></i>
+            <span>${displayLabel}</span>
+          </a>`;
+        });
+      }
+
+      parseMarkdown(rawText) {
+        if (!rawText) return "";
+
+        // Strip YAML frontmatter (e.g. --- ... ---) at the beginning of file for clean body rendering
+        const contentToRender = rawText.replace(/^---[\s\S]*?---\s*/, '');
+
+        // First parse markdown using marked library
+        let parsedHtml = marked.parse(contentToRender);
+
+        // Replace [[wiki-link-id]] with interactive wiki-link buttons
+        parsedHtml = parsedHtml.replace(/\[\[([a-zA-Z0-9\-_]+)\]\]/g, (match, linkId) => {
+          const pageExists = !!this.data.wiki[linkId];
+          const displayLabel = pageExists ? this.data.wiki[linkId].title : linkId;
+          const icon = pageExists ? 'fa-arrow-right-to-bracket' : 'fa-circle-question';
+          
+          return `<a onclick="app.openWikiPage('${linkId}')" class="wiki-link" title="Navigate to ${displayLabel}">
+            <i class="fa-solid ${icon} text-[10px]"></i>
+            <span>${displayLabel}</span>
+          </a>`;
+        });
+
+        return parsedHtml;
+      }
+
+      renderActivePage() {
+        if (this.activeSpecialType) {
+          this.renderSpecialPage();
+          return;
+        }
+
+        const page = this.data.wiki[this.activePageId];
+        if (!page) return;
+
+        // Restore standard metadata bar layout
+        const metaBar = document.getElementById("pageMetaBar");
+        if (metaBar) {
+          metaBar.innerHTML = `
+            <div><i class="fa-regular fa-clock text-slate-400 mr-1"></i> Updated: <span id="metaUpdated" class="font-medium text-slate-800">2026-08-15</span></div>
+            <div><i class="fa-solid fa-user-gear text-slate-400 mr-1"></i> Owner Role: <span id="metaOwner" class="font-medium">[[role-vp-affordable-housing]]</span></div>
+            <div><i class="fa-solid fa-laptop-code text-slate-400 mr-1"></i> Tools: <span id="metaTools" class="font-medium">[[tool-yardi]], [[tool-costar]]</span></div>
+            <div class="ml-auto font-mono text-slate-400" id="metaPath">wiki/sops/sop-deal-lead-evaluation.md</div>
+          `;
+        }
+
+        // Metadata elements
+        const titleEl = document.getElementById("pageTitleDisplay");
+        const catBadge = document.getElementById("pageCategoryBadge");
+        const updatedEl = document.getElementById("metaUpdated");
+        const ownerEl = document.getElementById("metaOwner");
+        const toolsEl = document.getElementById("metaTools");
+        const pathEl = document.getElementById("metaPath");
+
+        if (titleEl) titleEl.innerText = page.title;
+        if (catBadge) catBadge.innerText = (page.category || "SOP").toUpperCase();
+        if (updatedEl) updatedEl.innerText = page.last_updated || "2026-08-15";
+        if (ownerEl) ownerEl.innerHTML = this.parseMarkdown(page.owner_role || "Unassigned");
+        
+        if (toolsEl) {
+          const toolsList = page.related_tools ? page.related_tools.join(", ") : "None";
+          toolsEl.innerHTML = this.parseMarkdown(toolsList);
+        }
+
+        if (pathEl) pathEl.innerText = page.path || `wiki/${this.activePageId}.md`;
+
+        // Body Rendering
+        const readerPane = document.getElementById("readerPane");
+        const editorPane = document.getElementById("editorPane");
+        const bodyDisplay = document.getElementById("markdownBody");
+        const textarea = document.getElementById("rawMarkdownTextarea");
+
+        if (this.isEditing) {
+          if (readerPane) readerPane.classList.add("hidden");
+          if (editorPane) editorPane.classList.remove("hidden");
+          if (textarea) textarea.value = page.content;
+        } else {
+          if (readerPane) readerPane.classList.remove("hidden");
+          if (editorPane) editorPane.classList.add("hidden");
+          if (bodyDisplay) bodyDisplay.innerHTML = this.parseMarkdown(page.content);
+        }
+
+        this.renderBacklinksAndOutbound();
+      }
+
+      renderBacklinksAndOutbound() {
+        const activeId = this.activePageId;
+        const backlinks = [];
+        const outbound = [];
+
+        // Scan all pages
+        Object.entries(this.data.wiki).forEach(([id, page]) => {
+          if (id === activeId) {
+            // Find outbound links in active page
+            const matches = page.content.match(/\[\[([a-zA-Z0-9\-_]+)\]\]/g) || [];
+            matches.forEach(m => {
+              const target = m.replace("[[", "").replace("]]", "");
+              if (target !== activeId && !outbound.includes(target)) outbound.push(target);
+            });
+          } else {
+            // Check if this page references activeId
+            if (page.content.includes(`[[${activeId}]]`)) {
+              backlinks.push(id);
+            }
+          }
+        });
+
+        // Render Backlinks
+        const blContainer = document.getElementById("backlinksList");
+        if (blContainer) {
+          if (backlinks.length === 0) {
+            blContainer.innerHTML = `<span class="text-xs text-slate-400 italic">No inbound references.</span>`;
+          } else {
+            blContainer.innerHTML = backlinks.map(id => {
+              const title = this.data.wiki[id] ? this.data.wiki[id].title : id;
+              return `<a onclick="app.openWikiPage('${id}')" class="wiki-link"><i class="fa-solid fa-link text-[10px]"></i><span>${title}</span></a>`;
+            }).join("");
+          }
+        }
+
+        // Render Outbound
+        const obContainer = document.getElementById("outboundLinksList");
+        if (obContainer) {
+          if (outbound.length === 0) {
+            obContainer.innerHTML = `<span class="text-xs text-slate-400 italic">No outbound links.</span>`;
+          } else {
+            obContainer.innerHTML = outbound.map(id => {
+              const title = this.data.wiki[id] ? this.data.wiki[id].title : id;
+              return `<a onclick="app.openWikiPage('${id}')" class="wiki-link"><i class="fa-solid fa-arrow-right text-[10px]"></i><span>${title}</span></a>`;
+            }).join("");
+          }
+        }
+      }
+
+      toggleEditMode() {
+        this.isEditing = !this.isEditing;
+        const btnText = document.getElementById("editBtnText");
+        if (btnText) btnText.innerText = this.isEditing ? "View Rendered" : "Edit Markdown";
+        this.renderActivePage();
+      }
+
+      handleMarkdownEdit(val) {
+        if (this.data.wiki[this.activePageId]) {
+          this.data.wiki[this.activePageId].content = val;
+          this.saveToStorage();
+        }
+      }
+
+      handleSearch(query) {
+        this.renderFileTree(query);
+      }
+
+      setActiveTab(tab) {
+        this.activeTab = tab;
+
+        // Tab buttons
+        ["Wiki", "Graph", "Agent"].forEach(t => {
+          const btn = document.getElementById(`tabBtn${t}`);
+          if (btn) {
+            if (t.toLowerCase() === tab) {
+              btn.className = "px-3 py-1.5 text-xs font-semibold rounded-lg bg-brand-red text-white shadow-sm hover:bg-brand-redhover transition flex items-center space-x-1.5";
+            } else {
+              btn.className = "px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 transition flex items-center space-x-1.5 border border-slate-200";
+            }
+          }
+        });
+
+        // View panels
+        const vWiki = document.getElementById("viewWiki");
+        const vGraph = document.getElementById("viewGraph");
+        const vAgent = document.getElementById("viewAgent");
+
+        if (vWiki) vWiki.classList.toggle("hidden", tab !== "wiki");
+        if (vGraph) vGraph.classList.toggle("hidden", tab !== "graph");
+        if (vAgent) vAgent.classList.toggle("hidden", tab !== "agent");
+
+        if (tab === "graph") {
+          setTimeout(() => this.drawGraph(), 50);
+        }
+      }
+
+      setAgentSubTab(sub) {
+        this.agentSubTab = sub;
+        ["Ingest", "Query", "Lint", "Eval"].forEach(s => {
+          const tabBtn = document.getElementById(`agentTab${s}`);
+          const panel = document.getElementById(`agentPanel${s}`);
+          const isSel = s.toLowerCase() === sub;
+
+          if (tabBtn) {
+            tabBtn.className = isSel
+              ? "p-4 bg-white rounded-xl border-2 border-brand-red shadow-xs text-left transition"
+              : "p-4 bg-white rounded-xl border border-slate-200 shadow-xs text-left hover:border-brand-red transition";
+          }
+          if (panel) panel.classList.toggle("hidden", !isSel);
+        });
+      }
+
+      initGraphCanvas() {
+        this.canvas = document.getElementById("graphCanvas");
+        if (!this.canvas) return;
+        this.ctx = this.canvas.getContext("2d");
+
+        window.addEventListener("resize", () => {
+          if (this.activeTab === "graph") this.resizeCanvas();
+        });
+      }
+
+      resizeCanvas() {
+        if (!this.canvas) return;
+        const rect = this.canvas.parentElement.getBoundingClientRect();
+        this.canvas.width = rect.width;
+        this.canvas.height = rect.height;
+      }
+
+      drawGraph() {
+        this.resizeCanvas();
+        if (!this.canvas || !this.ctx) return;
+
+        const width = this.canvas.width;
+        const height = this.canvas.height;
+
+        // Build nodes and edges
+        const pageIds = Object.keys(this.data.wiki);
+        const colorMap = {
+          sop: "#ef4444",
+          pipeline: "#10b981",
+          role: "#f59e0b",
+          tool: "#3b82f6",
+          workflow: "#8b5cf6"
+        };
+
+        this.graphNodes = pageIds.map((id, idx) => {
+          const page = this.data.wiki[id];
+          const angle = (idx / pageIds.length) * Math.PI * 2;
+          const radius = Math.min(width, height) * 0.3;
+          return {
+            id,
+            title: page.title,
+            category: page.category || "sop",
+            color: colorMap[page.category] || "#ef4444",
+            x: width / 2 + Math.cos(angle) * radius + (Math.random() - 0.5) * 40,
+            y: height / 2 + Math.sin(angle) * radius + (Math.random() - 0.5) * 40,
+            vx: 0,
+            vy: 0,
+            radius: id === this.activePageId ? 10 : 7
+          };
+        });
+
+        // Simple render cycle
+        this.ctx.clearRect(0, 0, width, height);
+
+        // Draw connections
+        this.ctx.strokeStyle = "#334155";
+        this.ctx.lineWidth = 1;
+
+        Object.entries(this.data.wiki).forEach(([sourceId, page]) => {
+          const sourceNode = this.graphNodes.find(n => n.id === sourceId);
+          if (!sourceNode) return;
+
+          const matches = page.content.match(/\[\[([a-zA-Z0-9\-_]+)\]\]/g) || [];
+          matches.forEach(m => {
+            const targetId = m.replace("[[", "").replace("]]", "");
+            const targetNode = this.graphNodes.find(n => n.id === targetId);
+            if (targetNode) {
+              this.ctx.beginPath();
+              this.ctx.moveTo(sourceNode.x, sourceNode.y);
+              this.ctx.lineTo(targetNode.x, targetNode.y);
+              this.ctx.stroke();
+            }
+          });
+        });
+
+        // Draw nodes
+        this.graphNodes.forEach(node => {
+          this.ctx.beginPath();
+          this.ctx.arc(node.x, node.y, node.radius, 0, Math.PI * 2);
+          this.ctx.fillStyle = node.color;
+          this.ctx.fill();
+          this.ctx.strokeStyle = "#ffffff";
+          this.ctx.lineWidth = 2;
+          this.ctx.stroke();
+
+          // Labels
+          this.ctx.fillStyle = "#cbd5e1";
+          this.ctx.font = "11px Inter, sans-serif";
+          this.ctx.fillText(node.title.slice(0, 22), node.x + 12, node.y + 4);
+        });
+      }
+
+      resetGraphZoom() {
+        this.drawGraph();
+      }
+
+      loadSampleIngestText() {
+        const input = document.getElementById("ingestTextInput");
+        if (input && this.data.raw["2026-city-housing-nofa-notice.txt"]) {
+          input.value = this.data.raw["2026-city-housing-nofa-notice.txt"].content;
+        }
+      }
+
+      runIngestPipeline() {
+        const text = document.getElementById("ingestTextInput").value.trim();
+        if (!text) {
+          alert("Please enter or paste source text to process.");
+          return;
+        }
+
+        // Generate synthetic ingested SOP page
+        const newId = "sop-nofa-gap-financing-2026";
+        const newPage = {
+          title: "SOP: 2026 Municipal NOFA Gap Financing Submittal",
+          category: "sop",
+          path: `wiki/sops/${newId}.md`,
+          last_updated: "2026-08-15",
+          owner_role: "[[role-vp-affordable-housing]]",
+          related_tools: ["[[tool-yardi]]", "[[tool-argus]]"],
+          content: `---
+title: SOP: 2026 Municipal NOFA Gap Financing Submittal
+category: sop
+last_updated: 2026-08-15
+owner_role: "[[role-vp-affordable-housing]]"
+related_tools: ["[[tool-yardi]]", "[[tool-argus]]"]
+---
+
+# SOP: 2026 Municipal NOFA Gap Financing Submittal
+
+## Extracted Requirements & Guidelines
+* **Total Pool:** $12.5M in HOME/CDBG soft loan funds issued by [[entity-metro-housing-authority]].
+* **Affordability Requirement:** Minimum 20% of units restricted to households at 30% AMI.
+* **Locational Preference:** Qualified Census Tracts (QCT) verified via [[tool-hud-mapping]].
+* **Subsidy Limit:** $45,000 maximum per unit.
+* **Deadline:** November 12, 2026.
+
+## Execution Rules
+1. [[person-sarah-chen]] (\`[[role-vp-affordable-housing]]\`) coordinates proposal package.
+2. Financial modeling executed in [[tool-argus]] by [[person-marcus-vance]] (\`[[role-housing-finance-analyst]]\`).`
+        };
+
+        this.data.wiki[newId] = newPage;
+
+        // Append to log.md
+        this.data.logMd += `\n## [2026-08-15] ingest | 2026 NOFA Gap Financing | Touched: [[${newId}]], [[role-vp-affordable-housing]], [[index]]`;
+
+        // Update index.md
+        this.data.indexMd += `\n* [[${newId}]] — Guidelines for 2026 City Housing $12.5M NOFA gap soft debt submittal.`;
+
+        this.saveToStorage();
+        this.renderAll();
+        this.openWikiPage(newId);
+        alert("Source successfully ingested and integrated into 3 wiki pages!");
+      }
+
+      runWikiQuery() {
+        const query = document.getElementById("queryInput").value.trim();
+        if (!query) return;
+
+        const container = document.getElementById("queryResultContainer");
+        const output = document.getElementById("queryOutputMarkdown");
+        if (container) container.classList.remove("hidden");
+
+        const responseMarkdown = `### Synthesized Answer for: "${query}"
+
+Based on **[[sop-deal-lead-evaluation]]** and **[[sop-lihtc-capital-stack-underwriting]]**:
+
+1. **Screening Criteria:**
+   * Minimum **40% of units at 60% AMI** or below.
+   * Qualified Census Tract (QCT) or DDA location checked in **[[tool-hud-mapping]]** for 30% basis boost.
+   * Market rent discount of at least 15% verified in **[[tool-yardi]]** Matrix.
+
+2. **Capital Stack Ownership:**
+   * Executed by **[[person-marcus-vance]]** (\`[[role-housing-finance-analyst]]\`) using **[[tool-argus]]** and **[[tool-novogradac-calculator]]**.
+   * Hard debt sized to 1.15x DCR with **[[entity-chase-community-lending]]**.
+   * Equity pricing syndicated through **[[entity-crea-syndication]]**.`;
+
+        if (output) output.innerHTML = this.parseMarkdown(responseMarkdown);
+      }
+
+      runWikiLint() {
+        const container = document.getElementById("lintResultsContainer");
+        if (!container) return;
+
+        const orphanPages = [];
+        const unassignedRoles = [];
+
+        Object.entries(this.data.wiki).forEach(([id, page]) => {
+          let hasInbound = false;
+          Object.entries(this.data.wiki).forEach(([otherId, otherPage]) => {
+            if (otherId !== id && otherPage.content.includes(`[[${id}]]`)) {
+              hasInbound = true;
+            }
+          });
+          if (!hasInbound && id !== "sop-deal-lead-evaluation") orphanPages.push(id);
+          if (!page.owner_role || page.owner_role === "Unassigned") unassignedRoles.push(id);
+        });
+
+        container.innerHTML = `
+          <div class="p-3 bg-red-50 border border-red-200 rounded-lg text-xs space-y-1">
+            <div class="font-bold text-brand-red flex items-center">
+              <i class="fa-solid fa-triangle-exclamation mr-1.5"></i>
+              <span>Orphan Pages Detected (${orphanPages.length}):</span>
+            </div>
+            <div class="text-slate-600">${orphanPages.map(id => `<code>${id}</code>`).join(", ") || "None"}</div>
+          </div>
+
+          <div class="p-3 bg-amber-50 border border-amber-200 rounded-lg text-xs space-y-1">
+            <div class="font-bold text-amber-800 flex items-center">
+              <i class="fa-solid fa-user-slash mr-1.5"></i>
+              <span>Unassigned RACI Roles (${unassignedRoles.length}):</span>
+            </div>
+            <div class="text-slate-600">${unassignedRoles.map(id => `<code>${id}</code>`).join(", ") || "All roles assigned!"}</div>
+          </div>
+
+          <div class="p-3 bg-emerald-50 border border-emerald-200 rounded-lg text-xs text-emerald-800 font-semibold">
+            <i class="fa-solid fa-circle-check mr-1.5"></i> Yardi Voyager & Argus cross-references validated 100%.
+          </div>
+        `;
+      }
+
+      runDealEvaluation() {
+        const units = parseInt(document.getElementById("evalUnits").value) || 0;
+        const ami = parseInt(document.getElementById("evalAMI").value) || 0;
+        const qct = document.getElementById("evalQCT").value;
+        const softDebt = parseInt(document.getElementById("evalSoftDebt").value) || 0;
+
+        const box = document.getElementById("evalResultBox");
+        if (!box) return;
+
+        box.classList.remove("hidden");
+
+        const passesAMI = ami <= 60;
+        const passesSoftDebt = softDebt >= 25000;
+        const overallPass = passesAMI && passesSoftDebt;
+
+        box.className = overallPass 
+          ? "p-4 rounded-lg border bg-emerald-50 border-emerald-300 text-slate-800"
+          : "p-4 rounded-lg border bg-red-50 border-red-300 text-slate-800";
+
+        box.innerHTML = `
+          <div class="flex items-center justify-between font-bold text-sm mb-2">
+            <span>Scorecard Result: ${overallPass ? 'APPROVED FOR UNDERWRITING' : 'REJECTED AT SCREENING'}</span>
+            <span class="px-2 py-0.5 rounded text-xs ${overallPass ? 'bg-emerald-600 text-white' : 'bg-red-600 text-white'}">
+              ${overallPass ? 'PASS' : 'FAIL'}
+            </span>
+          </div>
+
+          <ul class="text-xs space-y-1 list-disc pl-4">
+            <li><strong>AMI Target (${ami}%):</strong> ${passesAMI ? 'PASS (<=60% AMI)' : 'FAIL (Exceeds 60% threshold)'} per [[sop-deal-lead-evaluation]].</li>
+            <li><strong>Basis Boost (${qct}):</strong> ${qct === 'yes' ? 'Qualifies for 130% Basis Boost via [[tool-hud-mapping]]' : 'Standard 100% Eligible Basis'}.</li>
+            <li><strong>Soft Debt ($${softDebt.toLocaleString()}/unit):</strong> ${passesSoftDebt ? 'PASS (>= $25k/unit benchmark)' : 'FAIL (Below $25k gap financing rule)'} per [[sop-lihtc-capital-stack-underwriting]].</li>
+          </ul>
+        `;
+      }
+
+      openNewPageModal() {
+        const title = prompt("Enter Title for New Wiki Page:");
+        if (!title) return;
+        const id = "sop-" + title.toLowerCase().replace(/[^a-z0-9]/g, "-");
+        
+        this.data.wiki[id] = {
+          title,
+          category: "sop",
+          path: `wiki/sops/${id}.md`,
+          last_updated: "2026-08-15",
+          owner_role: "[[role-vp-affordable-housing]]",
+          related_tools: ["[[tool-yardi]]"],
+          content: `# ${title}\n\n## Overview\nAdd step-by-step procedures here.`
+        };
+
+        this.saveToStorage();
+        this.renderAll();
+        this.openWikiPage(id);
+      }
+
+      downloadActivePage() {
+        const page = this.data.wiki[this.activePageId];
+        if (!page) return;
+
+        const blob = new Blob([page.content], { type: "text/markdown" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `${this.activePageId}.md`;
+        a.click();
+        URL.revokeObjectURL(url);
+      }
+    }
+
+    // Launch global app instance
+    const app = new WikiApp();
+  </script>
+</body>
+</html>

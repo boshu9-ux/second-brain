@@ -1,0 +1,63 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "OKF Ontology Schema",
+  "description": "Ontological constraint definitions for Second Brain OKF notes",
+  "type": "object",
+  "required": ["type", "created", "owner"],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "concept",
+        "framework",
+        "sop",
+        "metric",
+        "policy",
+        "data_asset",
+        "decision_trace",
+        "index",
+        "clipping"
+      ]
+    },
+    "created": {
+      "type": "string",
+      "format": "date"
+    },
+    "updated": {
+      "type": "string",
+      "format": "date"
+    },
+    "owner": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["draft", "in_review", "verified", "deprecated", "distilled"]
+    },
+    "tags": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "sources": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "stale_after": {
+      "type": "string"
+    },
+    "upstream": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "downstream": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}

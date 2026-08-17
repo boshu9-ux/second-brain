@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1450 720" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" markerWidth="10" markerHeight="8" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L9,3 L0,6 z" fill="#333333"/>
+    </marker>
+    <marker id="arrG" markerWidth="10" markerHeight="8" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L9,3 L0,6 z" fill="#888888"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1450" height="720" fill="#ffffff"/>
+
+  <!-- audio in -->
+  <text x="60" y="330" font-size="17" font-weight="bold" fill="#333333">User audio</text>
+  <text x="60" y="353" font-size="17" font-weight="bold" fill="#333333">stream</text>
+  <line x1="60" y1="375" x2="254" y2="375" stroke="#333333" stroke-width="2.5" marker-end="url(#arr)"/>
+
+  <!-- stack container -->
+  <rect x="260" y="60" width="640" height="600" rx="14" fill="none" stroke="#999999" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="580" y="96" font-size="20" font-weight="bold" text-anchor="middle" fill="#888888">Turn-detection stack</text>
+
+  <!-- Layer 1 -->
+  <rect x="300" y="120" width="560" height="110" rx="12" fill="#E4F1DC" stroke="#82B366" stroke-width="2"/>
+  <text x="320" y="155" font-size="19" font-weight="bold" fill="#333333">Layer 1: VAD (Silero)</text>
+  <text x="320" y="184" font-size="15" fill="#555555">acoustic silence detection &#8226; fires after ~200ms of silence</text>
+  <text x="320" y="208" font-size="15" fill="#555555">tiny model, always on, runs on CPU</text>
+
+  <line x1="580" y1="230" x2="580" y2="284" stroke="#333333" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="596" y="264" font-size="15" font-style="italic" fill="#777777">silence detected &#8212; but is the user done?</text>
+
+  <!-- Layer 2 -->
+  <rect x="300" y="288" width="560" height="110" rx="12" fill="#DAE8FC" stroke="#6C8EBF" stroke-width="2"/>
+  <text x="320" y="323" font-size="19" font-weight="bold" fill="#333333">Layer 2: Semantic endpoint model</text>
+  <text x="320" y="352" font-size="15" fill="#555555">native-audio model scores utterance completeness</text>
+  <text x="320" y="376" font-size="15" fill="#555555">prosody + content ("my number is..." &#8594; keep waiting)</text>
+
+  <line x1="580" y1="398" x2="580" y2="452" stroke="#333333" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="596" y="432" font-size="15" font-style="italic" fill="#777777">ambiguous / low confidence</text>
+
+  <!-- Layer 3 -->
+  <rect x="300" y="456" width="560" height="110" rx="12" fill="#FDEBD3" stroke="#E8A33D" stroke-width="2"/>
+  <text x="320" y="491" font-size="19" font-weight="bold" fill="#333333">Layer 3: LLM completeness tag</text>
+  <text x="320" y="520" font-size="15" fill="#555555">classify the transcript with a single output token:</text>
+  <text x="320" y="544" font-size="15" font-family="Courier New, monospace" fill="#555555">&lt;done&gt; / &lt;not_done&gt;</text>
+
+  <!-- to decision -->
+  <line x1="900" y1="375" x2="984" y2="375" stroke="#333333" stroke-width="2.5" marker-end="url(#arr)"/>
+
+  <!-- decision diamond -->
+  <polygon points="1110,295 1240,375 1110,455 980,375" fill="#FFF2CC" stroke="#D6B656" stroke-width="2"/>
+  <text x="1110" y="368" font-size="18" font-weight="bold" text-anchor="middle" fill="#333333">End of</text>
+  <text x="1110" y="392" font-size="18" font-weight="bold" text-anchor="middle" fill="#333333">turn?</text>
+
+  <!-- yes -->
+  <polyline points="1110,295 1110,215" fill="none" stroke="#333333" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="1126" y="258" font-size="15" font-style="italic" fill="#777777">yes</text>
+  <rect x="990" y="140" width="240" height="70" rx="12" fill="#E4F1DC" stroke="#82B366" stroke-width="2"/>
+  <text x="1110" y="169" font-size="18" font-weight="bold" text-anchor="middle" fill="#333333">Respond</text>
+  <text x="1110" y="194" font-size="14" text-anchor="middle" fill="#555555">trigger LLM generation</text>
+
+  <!-- no -->
+  <polyline points="1110,455 1110,535" fill="none" stroke="#333333" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="1126" y="502" font-size="15" font-style="italic" fill="#777777">no</text>
+  <rect x="990" y="539" width="240" height="70" rx="12" fill="#F5F5F5" stroke="#666666" stroke-width="2"/>
+  <text x="1110" y="568" font-size="18" font-weight="bold" text-anchor="middle" fill="#333333">Keep listening</text>
+  <text x="1110" y="593" font-size="14" text-anchor="middle" fill="#555555">hold up to N ms, re-check</text>
+
+  <!-- loop back -->
+  <polyline points="990,574 580,690 580,664" fill="none" stroke="#888888" stroke-width="2" stroke-dasharray="6 5"/>
+  <polyline points="583,668 580,660 577,668" fill="none" stroke="#888888" stroke-width="2"/>
+  <text x="800" y="668" font-size="14" font-style="italic" text-anchor="middle" fill="#888888">audio keeps streaming in</text>
+</svg>

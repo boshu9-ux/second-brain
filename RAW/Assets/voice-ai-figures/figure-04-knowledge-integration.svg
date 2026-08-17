@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 740" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" markerWidth="10" markerHeight="8" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L9,3 L0,6 z" fill="#333333"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1500" height="740" fill="#ffffff"/>
+
+  <!-- Knowledge path group -->
+  <rect x="40" y="40" width="1420" height="290" rx="14" fill="none" stroke="#999999" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="60" y="74" font-size="19" font-weight="bold" fill="#888888">Knowledge path (RAG)</text>
+
+  <!-- docs cylinder -->
+  <path d="M90,140 v130 a70,15 0 0 0 140,0 v-130" fill="#FFF2CC" stroke="#D6B656" stroke-width="2"/>
+  <ellipse cx="160" cy="140" rx="70" ry="15" fill="#FFF2CC" stroke="#D6B656" stroke-width="2"/>
+  <text x="160" y="205" font-size="16" font-weight="bold" text-anchor="middle" fill="#333333">Support docs</text>
+  <text x="160" y="228" font-size="16" font-weight="bold" text-anchor="middle" fill="#333333">&amp; policies</text>
+
+  <line x1="230" y1="205" x2="314" y2="205" stroke="#333333" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="272" y="190" font-size="14" font-style="italic" text-anchor="middle" fill="#777777">parse</text>
+
+  <rect x="320" y="170" width="180" height="70" rx="10" fill="#FFF2CC" stroke="#D6B656" stroke-width="2"/>
+  <text x="410" y="199" font-size="18" font-weight="bold" text-anchor="middle" fill="#333333">Chunking</text>
+  <text x="410" y="223" font-size="14" text-anchor="middle" fill="#555555">policy-aware splits</text>
+
+  <line x1="500" y1="205" x2="584" y2="205" stroke="#333333" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="542" y="190" font-size="14" font-style="italic" text-anchor="middle" fill="#777777">embed</text>
+
+  <rect x="590" y="170" width="210" height="70" rx="10" fill="#DAE8FC" stroke="#6C8EBF" stroke-width="2"/>
+  <text x="695" y="199" font-size="18" font-weight="bold" text-anchor="middle" fill="#333333">Embedding model</text>
+  <text x="695" y="223" font-size="14" text-anchor="middle" fill="#555555">text &#8594; vectors</text>
+
+  <line x1="800" y1="205" x2="884" y2="205" stroke="#333333" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="842" y="190" font-size="14" font-style="italic" text-anchor="middle" fill="#777777">index</text>
+
+  <!-- vector index cylinder -->
+  <path d="M890,140 v130 a70,15 0 0 0 140,0 v-130" fill="#FFF2CC" stroke="#D6B656" stroke-width="2"/>
+  <ellipse cx="960" cy="140" rx="70" ry="15" fill="#FFF2CC" stroke="#D6B656" stroke-width="2"/>
+  <text x="960" y="212" font-size="16" font-weight="bold" text-anchor="middle" fill="#333333">Vector index</text>
+
+  <line x1="1030" y1="205" x2="1144" y2="205" stroke="#333333" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="1087" y="190" font-size="14" font-style="italic" text-anchor="middle" fill="#777777">top-k retrieval</text>
+
+  <rect x="1150" y="165" width="250" height="80" rx="12" fill="#E4F1DC" stroke="#82B366" stroke-width="2"/>
+  <text x="1275" y="198" font-size="18" font-weight="bold" text-anchor="middle" fill="#333333">FAQ / RAG state</text>
+  <text x="1275" y="224" font-size="14" text-anchor="middle" fill="#555555">state machine node</text>
+
+  <!-- Action path group -->
+  <rect x="40" y="380" width="1420" height="320" rx="14" fill="none" stroke="#999999" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="60" y="414" font-size="19" font-weight="bold" fill="#888888">Action path (function calling)</text>
+
+  <rect x="90" y="450" width="380" height="190" rx="12" fill="#E1D5E7" stroke="#9673A6" stroke-width="2"/>
+  <text x="280" y="485" font-size="18" font-weight="bold" text-anchor="middle" fill="#333333">Typed function schemas</text>
+  <text x="115" y="527" font-size="15" font-family="Courier New, monospace" fill="#333333">get_order_status(order_id)</text>
+  <text x="115" y="560" font-size="15" font-family="Courier New, monospace" fill="#333333">process_refund(id, amt &#8804; $500)</text>
+  <text x="115" y="593" font-size="15" font-family="Courier New, monospace" fill="#333333">update_address(cust_id, addr)</text>
+  <text x="115" y="624" font-size="13" font-style="italic" fill="#777777">gated per state &#8226; validated before execution</text>
+
+  <line x1="470" y1="545" x2="594" y2="545" stroke="#333333" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="532" y="530" font-size="14" font-style="italic" text-anchor="middle" fill="#777777">typed calls</text>
+
+  <rect x="600" y="505" width="190" height="80" rx="10" fill="#F5F5F5" stroke="#666666" stroke-width="2"/>
+  <text x="695" y="538" font-size="18" font-weight="bold" text-anchor="middle" fill="#333333">API Gateway</text>
+  <text x="695" y="563" font-size="14" text-anchor="middle" fill="#555555">auth &#8226; rate limits &#8226; audit</text>
+
+  <!-- fan-out arrows to systems -->
+  <polyline points="790,525 850,525 850,480 884,480" fill="none" stroke="#333333" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="790" y1="545" x2="1084" y2="545" stroke="#333333" stroke-width="2" marker-end="url(#arr)"/>
+  <polyline points="790,565 850,565 850,610 1284,610" fill="none" stroke="#333333" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- CRM cylinder -->
+  <path d="M890,450 v70 a58,13 0 0 0 116,0 v-70" fill="#FFF2CC" stroke="#D6B656" stroke-width="2"/>
+  <ellipse cx="948" cy="450" rx="58" ry="13" fill="#FFF2CC" stroke="#D6B656" stroke-width="2"/>
+  <text x="948" y="495" font-size="16" font-weight="bold" text-anchor="middle" fill="#333333">CRM</text>
+
+  <!-- OMS cylinder -->
+  <path d="M1090,515 v70 a58,13 0 0 0 116,0 v-70" fill="#FFF2CC" stroke="#D6B656" stroke-width="2"/>
+  <ellipse cx="1148" cy="515" rx="58" ry="13" fill="#FFF2CC" stroke="#D6B656" stroke-width="2"/>
+  <text x="1148" y="560" font-size="16" font-weight="bold" text-anchor="middle" fill="#333333">OMS</text>
+
+  <!-- Payments cylinder -->
+  <path d="M1290,580 v70 a58,13 0 0 0 116,0 v-70" fill="#FFF2CC" stroke="#D6B656" stroke-width="2"/>
+  <ellipse cx="1348" cy="580" rx="58" ry="13" fill="#FFF2CC" stroke="#D6B656" stroke-width="2"/>
+  <text x="1348" y="625" font-size="16" font-weight="bold" text-anchor="middle" fill="#333333">Payments</text>
+</svg>

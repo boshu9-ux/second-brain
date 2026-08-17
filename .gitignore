@@ -1,0 +1,53 @@
+# ===================================================================
+# 3-Drawer Second Brain (Google OKF) - Generic Starter Kit .gitignore
+# ===================================================================
+
+# Operating System & IDE
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+*.log
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+env/
+venv/
+
+# Obsidian Workspace Layout (Keeps community plugins, ignores window state)
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/cache/
+
+# Agent Scratchpad & Temporary Analysis Scripts
+scratch/*
+
+# -------------------------------------------------------------------
+# Personal & Confidential Data (Keeps repo generic & shareable)
+# -------------------------------------------------------------------
+RAW/Data-Trackers/*
+!RAW/Data-Trackers/.gitkeep
+
+RAW/Career/*
+!RAW/Career/.gitkeep
+
+RAW/Legal-Admin/*
+!RAW/Legal-Admin/.gitkeep
+
+RAW/Hiring/*
+!RAW/Hiring/.gitkeep
+
+Archive/*
+!Archive/.gitkeep
+
+# Ignore large binary document formats in personal ingestion
+*.docx
+*.xlsx
+*.csv
+*.pptx
+Clippings/Research/*.pdf

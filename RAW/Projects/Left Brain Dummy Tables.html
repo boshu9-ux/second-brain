@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ABI Left Brain — Worked Dummy Tables (FMCG)</title>
+<style>
+  :root{--ink:#1f2328;--ink2:#5b6572;--line:#e5e7eb;--line2:#d9dce1;--lb:#2563eb;--warn:#d97706;
+    --ok:#0e9f6e;--red:#dc2626;--rb:#7c3aed;--bg:#f7f8fa;--card:#fff;}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:15px;line-height:1.55;}
+  .wrap{max-width:920px;margin:0 auto;padding:40px 24px 72px;}
+  header.doc{border-bottom:2px solid var(--ink);padding-bottom:18px;margin-bottom:26px;}
+  .eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);margin:0 0 6px;}
+  h1{font-size:26px;line-height:1.2;margin:0 0 8px;}
+  .sub{color:var(--ink2);margin:0;}
+  .meta{margin-top:12px;font-size:12.5px;color:var(--ink2);}
+  .tagpill{display:inline-block;border:1px solid var(--line2);border-radius:999px;padding:2px 10px;margin:0 6px 4px 0;}
+  h2{font-size:19px;margin:38px 0 4px;padding-top:8px;}
+  h2 .n{color:var(--lb);}
+  h3{font-size:14px;margin:20px 0 4px;color:var(--ink);}
+  h3 .fx{font-weight:400;color:var(--ink2);font-family:ui-monospace,monospace;font-size:12.5px;margin-left:6px;}
+  p{margin:9px 0;} .lead{font-size:16px;}
+  .hier{margin:10px 0 4px;}
+  table{width:100%;border-collapse:collapse;font-size:12.5px;margin:6px 0 4px;background:var(--card);border:1px solid var(--line2);border-radius:8px;overflow:hidden;}
+  th,td{text-align:left;padding:6px 10px;border-bottom:1px solid var(--line);}
+  th{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--ink2);background:#fbfcfd;}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;}
+  tr:last-child td{border-bottom:none;}
+  .beh{border-left:3px solid var(--warn);} .acct{border-left:3px solid var(--lb);}
+  .cap{font-size:11.5px;color:var(--ink2);margin:2px 0 0;}
+  .pill{font-size:10.5px;font-weight:600;padding:1px 7px;border-radius:999px;white-space:nowrap;}
+  .p-lo{background:#fdf1e3;color:var(--warn);} .p-hi{background:#e6f6ef;color:var(--ok);}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .legend{display:flex;gap:18px;flex-wrap:wrap;margin:8px 0 0;font-size:11.5px;color:var(--ink2);}
+  .legend span{display:flex;align-items:center;gap:6px;}
+  .sw{width:20px;height:0;border-top:3px solid var(--lb);} .sw.b{border-top-color:var(--warn);}
+  .audit{background:#faf8fe;border:1px solid #e5d9f7;border-left:3px solid var(--rb);border-radius:10px;padding:14px 16px;margin:14px 0;}
+  .audit .k{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--rb);margin:0 0 6px;}
+  .dn{color:var(--red);font-weight:600;} .up{color:var(--ok);font-weight:600;} .same{color:var(--ink2);}
+  .impact{background:#fff;border:1px solid var(--line2);border-radius:10px;padding:14px 16px;margin:12px 0;}
+  .impact .big{font-size:22px;font-weight:700;}
+  .flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12.5px;color:var(--ink2);margin:6px 0;}
+  .flow b{color:var(--ink);}
+  .flow .a{color:var(--ink2);}
+  footer.doc{margin-top:48px;border-top:1px solid var(--line2);padding-top:14px;font-size:12px;color:var(--ink2);}
+  @media(max-width:680px){.grid2{grid-template-columns:1fr}}
+  @media print{body{background:#fff}table,.audit,.impact{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="doc">
+  <p class="eyebrow">ABI · Left Brain · Worked Example</p>
+  <h1>The Left Brain as Filled-In Tables — an FMCG Example</h1>
+  <p class="sub">Dummy data for every table in the gross-profit model, and how one retail-audit reading ripples through them.</p>
+  <p class="meta"><span class="tagpill">Illustrative dummy data</span><span class="tagpill">Focal product: a biscuit brand</span><span class="tagpill">Month: Jun 2026</span></p>
+</header>
+
+<section>
+  <p class="lead">The left brain is a set of interconnected tables. Below, each table is filled with dummy numbers for a typical FMCG product — a sandwich-biscuit brand — for one month. The numbers are constructed to tie out exactly, so you can follow a change from any input all the way to gross profit.</p>
+  <p class="hier"><b>Where this product sits (rollup path):</b>
+    <span class="tagpill">SKU: Sandwich Biscuit 12&times;45g</span>→
+    <span class="tagpill">Line: Biscuit Line 2</span>→
+    <span class="tagpill">Category: Biscuits</span>→
+    <span class="tagpill">Brand: "Sunbite" (dummy)</span>→
+    <span class="tagpill">Business unit: Biscuits Co.</span></p>
+  <div class="legend">
+    <span><span class="sw"></span> accounting identity — exact</span>
+    <span><span class="sw b"></span> behavioral driver — stochastic, carries a confidence level</span>
+  </div>
+</section>
+
+<h2><span class="n">1.</span> The tables (dummy data, Jun 2026)</h2>
+
+<div class="grid2">
+  <div>
+    <h3>Market size <span class="fx">category demand</span></h3>
+    <table class="beh"><tr><th>Category</th><th>Market</th><th class="num">Size (units/mo)</th><th class="num">Season idx</th><th>Conf.</th></tr>
+      <tr><td>Biscuits</td><td>Home region</td><td class="num">10,000,000</td><td class="num">1.00</td><td><span class="pill p-lo">60%</span></td></tr></table>
+    <p class="cap">Behavioral / estimate before the audit lands.</p>
+
+    <h3>Market share <span class="fx">our share of category</span></h3>
+    <table class="beh"><tr><th>Brand</th><th class="num">Our share</th><th class="num">Top competitor</th><th>Source</th><th>Conf.</th></tr>
+      <tr><td>Sunbite</td><td class="num">20.0%</td><td class="num">24.0%</td><td>estimate</td><td><span class="pill p-lo">55%</span></td></tr></table>
+    <p class="cap">The hardest edge. ±3 pts before measurement.</p>
+
+    <h3>Net price <span class="fx">list − discount</span></h3>
+    <table class="acct"><tr><th>SKU</th><th class="num">List</th><th class="num">Disc.</th><th class="num">Net price</th></tr>
+      <tr><td>Biscuit 12&times;45g</td><td class="num">$0.500</td><td class="num">10%</td><td class="num">$0.450</td></tr></table>
+
+    <h3>Commodity prices <span class="fx">input costs</span></h3>
+    <table class="beh"><tr><th>Material</th><th class="num">Price</th><th>Unit</th><th>Conf.</th></tr>
+      <tr><td>Wheat flour</td><td class="num">$0.60</td><td>/kg</td><td><span class="pill p-hi">90%</span></td></tr>
+      <tr><td>Sugar</td><td class="num">$0.70</td><td>/kg</td><td><span class="pill p-hi">90%</span></td></tr>
+      <tr><td>Vegetable oil</td><td class="num">$1.20</td><td>/kg</td><td><span class="pill p-hi">88%</span></td></tr></table>
+
+    <h3>BOM <span class="fx">recipe per unit</span></h3>
+    <table class="acct"><tr><th>Material</th><th class="num">Qty/unit</th><th class="num">Cost/unit</th></tr>
+      <tr><td>Wheat flour</td><td class="num">0.20 kg</td><td class="num">$0.120</td></tr>
+      <tr><td>Sugar</td><td class="num">0.08 kg</td><td class="num">$0.056</td></tr>
+      <tr><td>Vegetable oil</td><td class="num">0.05 kg</td><td class="num">$0.060</td></tr>
+      <tr><td>Packaging</td><td class="num">1</td><td class="num">$0.034</td></tr>
+      <tr><td><b>Material cost</b></td><td class="num"></td><td class="num"><b>$0.270</b></td></tr></table>
+  </div>
+
+  <div>
+    <h3>Quantity <span class="fx">= market size × share</span></h3>
+    <table class="acct"><tr><th>Brand</th><th class="num">Size</th><th class="num">Share</th><th class="num">Quantity</th></tr>
+      <tr><td>Sunbite</td><td class="num">10,000,000</td><td class="num">20.0%</td><td class="num">2,000,000</td></tr></table>
+
+    <h3>Revenue <span class="fx">= net price × quantity</span></h3>
+    <table class="acct"><tr><th>Brand</th><th class="num">Net price</th><th class="num">Quantity</th><th class="num">Revenue</th></tr>
+      <tr><td>Sunbite</td><td class="num">$0.450</td><td class="num">2,000,000</td><td class="num">$900,000</td></tr></table>
+
+    <h3>Unit cost <span class="fx">materials + conversion + logistics</span></h3>
+    <table class="acct"><tr><th>Component</th><th class="num">$/unit</th></tr>
+      <tr><td>Material (from BOM)</td><td class="num">$0.270</td></tr>
+      <tr><td>Conversion (labor, energy, o/h)</td><td class="num">$0.050</td></tr>
+      <tr><td>Logistics</td><td class="num">$0.030</td></tr>
+      <tr><td><b>Unit cost</b></td><td class="num"><b>$0.350</b></td></tr></table>
+
+    <h3>Gross margin <span class="fx">= 1 − unit cost / net price</span></h3>
+    <table class="acct"><tr><th class="num">Net price</th><th class="num">Unit cost</th><th class="num">GP / unit</th><th class="num">GM %</th></tr>
+      <tr><td class="num">$0.450</td><td class="num">$0.350</td><td class="num">$0.100</td><td class="num">22.2%</td></tr></table>
+
+    <h3>Gross profit <span class="fx">= revenue × GM% (rolls up)</span></h3>
+    <table class="acct"><tr><th>Level</th><th class="num">Quantity</th><th class="num">Gross profit</th></tr>
+      <tr><td>SKU 12&times;45g</td><td class="num">2,000,000</td><td class="num">$200,000</td></tr>
+      <tr><td>→ Brand: Sunbite</td><td class="num">2,000,000</td><td class="num">$200,000</td></tr>
+      <tr><td>→ Category: Biscuits*</td><td class="num">3,050,000</td><td class="num">$317,000</td></tr></table>
+    <p class="cap">*Category = this brand + other dummy brands. GP = $0.10 × 2.0M = $200,000.</p>
+  </div>
+</div>
+
+<h2><span class="n">2.</span> A real reading lands: the Nielsen retail audit for June</h2>
+<div class="audit">
+  <p class="k">Incoming information · retail audit (measured)</p>
+  <p style="margin-top:0">The <b>Nielsen retail audit</b> for June arrives. It <b>measures</b> two things the model had only estimated: the category was slightly bigger than assumed, and <b>our share fell</b> from the estimated 20.0% to an actual <b>18.5%</b> (a competitor gained). Because it is measured, it both <b>revises the value</b> and <b>raises the confidence</b>.</p>
+</div>
+
+<h3>Step 1 — it updates two input tables (value <span style="color:var(--ink2)">and</span> confidence)</h3>
+<table>
+  <tr><th>Table</th><th class="num">Before (estimate)</th><th class="num">After (audit)</th><th class="num">Δ</th><th>Confidence</th></tr>
+  <tr><td>Market size</td><td class="num">10,000,000</td><td class="num">10,200,000</td><td class="num up">+2.0%</td><td><span class="pill p-lo">60%</span> → <span class="pill p-hi">95%</span></td></tr>
+  <tr><td>Market share</td><td class="num">20.0%</td><td class="num">18.5%</td><td class="num dn">−1.5 pt</td><td><span class="pill p-lo">55%</span> → <span class="pill p-hi">92%</span></td></tr>
+</table>
+
+<h3>Step 2 — it propagates through the accounting identities (exact)</h3>
+<div class="flow">
+  <span><b>Quantity</b> = 10,200,000 × 18.5% = <b>1,887,000</b></span><span class="a">← was 2,000,000</span>
+</div>
+<div class="flow">
+  <span><b>Revenue</b> = $0.450 × 1,887,000 = <b>$849,150</b></span><span class="a">← was $900,000</span>
+</div>
+<div class="flow">
+  <span>Net price &amp; unit cost unchanged → <b>GM% still 22.2%</b>, GP/unit still $0.100</span>
+</div>
+<div class="flow">
+  <span><b>Gross profit</b> = $0.100 × 1,887,000 = <b>$188,700</b></span><span class="a">← was $200,000</span>
+</div>
+
+<table>
+  <tr><th>Line</th><th class="num">Before</th><th class="num">After audit</th><th class="num">Δ</th></tr>
+  <tr><td>Quantity (units)</td><td class="num">2,000,000</td><td class="num">1,887,000</td><td class="num dn">−113,000 (−5.7%)</td></tr>
+  <tr><td>Revenue</td><td class="num">$900,000</td><td class="num">$849,150</td><td class="num dn">−$50,850</td></tr>
+  <tr><td>Gross margin %</td><td class="num">22.2%</td><td class="num">22.2%</td><td class="num same">unchanged</td></tr>
+  <tr><td><b>Gross profit</b></td><td class="num">$200,000</td><td class="num">$188,700</td><td class="num dn">−$11,300 (−5.7%)</td></tr>
+</table>
+
+<div class="impact">
+  <p style="margin:0 0 4px">June gross profit revised to <span class="big dn">$188.7k</span> <span class="same">(from $200.0k)</span></p>
+  <p style="margin:0">And the estimate <b>tightens</b>: the forecast range narrows from roughly <b>±$28k</b> to <b>±$6k</b>, because the two biggest uncertainties (size and share) are now measured, not guessed. The drop is <b>share-driven</b> (20.0% → 18.5%), not a category problem — the category actually grew.</p>
+</div>
+
+<h3>Step 3 — the right brain reads the diagnosis and acts</h3>
+<p>The model attributes the miss to <b>lost share to a competitor</b>, not to market size. The right brain routes that to the owner of the share driver — the marketing / research lead — with a prompted action: <b>investigate the competitor move and evaluate a price/promo response</b> to defend share, sized against the ~$11k/month (and growing) gross-profit leak. One measured reading has updated the picture <em>and</em> triggered a specific, owned action.</p>
+
+<footer class="doc">
+  ABI — Left Brain worked example · all figures are illustrative dummy data for a generic FMCG product · constructed so the arithmetic ties out for teaching purposes.
+</footer>
+
+</div>
+</body>
+</html>

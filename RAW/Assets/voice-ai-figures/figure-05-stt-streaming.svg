@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 660" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" markerWidth="10" markerHeight="8" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L9,3 L0,6 z" fill="#333333"/>
+    </marker>
+    <marker id="arrG" markerWidth="10" markerHeight="8" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L9,3 L0,6 z" fill="#888888"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1500" height="660" fill="#ffffff"/>
+
+  <!-- user audio row -->
+  <text x="60" y="130" font-size="18" font-weight="bold" fill="#333333">User audio</text>
+  <text x="60" y="155" font-size="14" fill="#777777">"Where is my order?"</text>
+  <!-- waveform bars -->
+  <g fill="#6C8EBF">
+    <rect x="260" y="112" width="8" height="26"/><rect x="274" y="100" width="8" height="50"/>
+    <rect x="288" y="118" width="8" height="14"/><rect x="302" y="94" width="8" height="62"/>
+    <rect x="316" y="108" width="8" height="34"/><rect x="330" y="100" width="8" height="50"/>
+    <rect x="344" y="116" width="8" height="18"/><rect x="358" y="96" width="8" height="58"/>
+    <rect x="372" y="110" width="8" height="30"/><rect x="386" y="102" width="8" height="46"/>
+    <rect x="400" y="118" width="8" height="14"/><rect x="414" y="92" width="8" height="66"/>
+    <rect x="428" y="106" width="8" height="38"/><rect x="442" y="98" width="8" height="54"/>
+    <rect x="456" y="114" width="8" height="22"/><rect x="470" y="94" width="8" height="62"/>
+    <rect x="484" y="104" width="8" height="42"/><rect x="498" y="112" width="8" height="26"/>
+    <rect x="512" y="96" width="8" height="58"/><rect x="526" y="106" width="8" height="38"/>
+    <rect x="540" y="100" width="8" height="50"/><rect x="554" y="114" width="8" height="22"/>
+    <rect x="568" y="98" width="8" height="54"/><rect x="582" y="108" width="8" height="34"/>
+    <rect x="596" y="102" width="8" height="46"/><rect x="610" y="116" width="8" height="18"/>
+    <rect x="624" y="96" width="8" height="58"/><rect x="638" y="110" width="8" height="30"/>
+    <rect x="652" y="104" width="8" height="42"/><rect x="666" y="118" width="8" height="14"/>
+    <rect x="680" y="100" width="8" height="50"/><rect x="694" y="112" width="8" height="26"/>
+    <rect x="708" y="106" width="8" height="38"/><rect x="722" y="120" width="8" height="10"/>
+  </g>
+  <line x1="740" y1="125" x2="900" y2="125" stroke="#BBBBBB" stroke-width="3"/>
+  <text x="820" y="112" font-size="13" font-style="italic" text-anchor="middle" fill="#999999">silence</text>
+
+  <!-- end of speech marker -->
+  <line x1="740" y1="80" x2="740" y2="560" stroke="#B85450" stroke-width="2" stroke-dasharray="7 5"/>
+  <text x="752" y="92" font-size="14" font-style="italic" fill="#B85450">end of speech</text>
+
+  <!-- interim transcript boxes -->
+  <rect x="320" y="240" width="150" height="56" rx="10" fill="#FFFFFF" stroke="#888888" stroke-width="2" stroke-dasharray="6 5"/>
+  <text x="395" y="274" font-size="16" text-anchor="middle" fill="#555555">"where"</text>
+  <text x="395" y="318" font-size="13" font-style="italic" text-anchor="middle" fill="#999999">interim @ ~300ms</text>
+
+  <rect x="510" y="240" width="190" height="56" rx="10" fill="#FFFFFF" stroke="#888888" stroke-width="2" stroke-dasharray="6 5"/>
+  <text x="605" y="274" font-size="16" text-anchor="middle" fill="#555555">"where is my or&#8211;"</text>
+  <text x="605" y="318" font-size="13" font-style="italic" text-anchor="middle" fill="#999999">interim @ ~800ms</text>
+
+  <rect x="790" y="240" width="240" height="56" rx="10" fill="#DAE8FC" stroke="#6C8EBF" stroke-width="2.5"/>
+  <text x="910" y="274" font-size="16" font-weight="bold" text-anchor="middle" fill="#333333">"Where is my order?"</text>
+  <text x="910" y="318" font-size="13" font-style="italic" text-anchor="middle" fill="#6C8EBF">final (~150&#8211;300ms after speech ends)</text>
+
+  <!-- arrows to LLM -->
+  <polyline points="395,296 395,420 545,470" fill="none" stroke="#888888" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arrG)"/>
+  <polyline points="605,296 605,400 660,464" fill="none" stroke="#888888" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arrG)"/>
+  <text x="430" y="415" font-size="14" font-style="italic" fill="#888888">prime context, prefetch &#8212; no generation yet</text>
+  <line x1="910" y1="296" x2="820" y2="462" stroke="#333333" stroke-width="2.5" marker-end="url(#arr)"/>
+  <text x="905" y="400" font-size="14" font-style="italic" fill="#333333">final transcript triggers generation</text>
+
+  <!-- LLM box -->
+  <rect x="550" y="466" width="300" height="80" rx="12" fill="#FDEBD3" stroke="#E8A33D" stroke-width="2"/>
+  <text x="700" y="500" font-size="20" font-weight="bold" text-anchor="middle" fill="#333333">LLM</text>
+  <text x="700" y="527" font-size="14" text-anchor="middle" fill="#555555">starts with context already warm</text>
+
+  <!-- annotation -->
+  <rect x="1080" y="240" width="360" height="120" rx="10" fill="#FFFFFF" stroke="#999999" stroke-width="1.5"/>
+  <text x="1100" y="272" font-size="14" fill="#555555">Streaming STT emits partials every</text>
+  <text x="1100" y="296" font-size="14" fill="#555555">~100&#8211;300ms while the user is still</text>
+  <text x="1100" y="320" font-size="14" fill="#555555">talking, so the pipeline never waits</text>
+  <text x="1100" y="344" font-size="14" fill="#555555">for the full utterance to begin work.</text>
+
+  <!-- time axis -->
+  <line x1="100" y1="600" x2="1400" y2="600" stroke="#333333" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="1415" y="605" font-size="15" fill="#333333">t</text>
+  <g stroke="#333333" stroke-width="2">
+    <line x1="260" y1="594" x2="260" y2="606"/><line x1="500" y1="594" x2="500" y2="606"/>
+    <line x1="740" y1="594" x2="740" y2="606"/><line x1="980" y1="594" x2="980" y2="606"/>
+  </g>
+  <g font-size="14" fill="#666666" text-anchor="middle">
+    <text x="260" y="628">0</text><text x="500" y="628">0.6s</text>
+    <text x="740" y="628">1.2s</text><text x="980" y="628">1.8s</text>
+  </g>
+</svg>

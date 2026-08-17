@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 860" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" markerWidth="10" markerHeight="8" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L9,3 L0,6 z" fill="#333333"/>
+    </marker>
+    <marker id="arrRed" markerWidth="10" markerHeight="8" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L9,3 L0,6 z" fill="#B85450"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1500" height="860" fill="#ffffff"/>
+
+  <!-- initial dot -->
+  <circle cx="30" cy="105" r="9" fill="#333333"/>
+  <line x1="39" y1="105" x2="56" y2="105" stroke="#333333" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Row 1 -->
+  <rect x="60" y="70" width="220" height="70" rx="12" fill="#E4F1DC" stroke="#82B366" stroke-width="2"/>
+  <text x="170" y="99" font-size="19" font-weight="bold" text-anchor="middle" fill="#333333">Greeting / Disclosure</text>
+  <text x="170" y="124" font-size="14" text-anchor="middle" fill="#555555">"You're speaking with an AI"</text>
+
+  <line x1="280" y1="105" x2="344" y2="105" stroke="#333333" stroke-width="2" marker-end="url(#arr)"/>
+
+  <rect x="350" y="70" width="220" height="70" rx="12" fill="#DAE8FC" stroke="#6C8EBF" stroke-width="2"/>
+  <text x="460" y="99" font-size="19" font-weight="bold" text-anchor="middle" fill="#333333">Authentication</text>
+  <text x="460" y="124" font-size="14" text-anchor="middle" fill="#555555">verify identity (phone, PIN)</text>
+
+  <!-- auth retry self-loop -->
+  <path d="M400,70 C388,28 532,28 520,70" fill="none" stroke="#333333" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="460" y="32" font-size="15" font-style="italic" text-anchor="middle" fill="#777777">retry &#8804; 3</text>
+
+  <line x1="570" y1="105" x2="634" y2="105" stroke="#333333" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="602" y="93" font-size="15" font-style="italic" text-anchor="middle" fill="#777777">verified</text>
+
+  <rect x="640" y="70" width="240" height="70" rx="12" fill="#FDEBD3" stroke="#E8A33D" stroke-width="2"/>
+  <text x="760" y="99" font-size="19" font-weight="bold" text-anchor="middle" fill="#333333">Intent Classification</text>
+  <text x="760" y="124" font-size="14" text-anchor="middle" fill="#555555">"How can I help you today?"</text>
+
+  <!-- fan-out to subflows -->
+  <polyline points="680,140 680,205 210,205 210,274" fill="none" stroke="#333333" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="255" y="252" font-size="14" font-style="italic" fill="#777777">order status</text>
+  <polyline points="730,140 730,225 490,225 490,274" fill="none" stroke="#333333" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="520" y="260" font-size="14" font-style="italic" fill="#777777">refund</text>
+  <line x1="790" y1="140" x2="790" y2="274" stroke="#333333" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="805" y="232" font-size="14" font-style="italic" fill="#777777">account change</text>
+  <polyline points="850,140 850,225 1060,225 1060,274" fill="none" stroke="#333333" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="1080" y="260" font-size="14" font-style="italic" fill="#777777">question</text>
+
+  <!-- Row 2: subflows -->
+  <rect x="110" y="280" width="200" height="70" rx="12" fill="#DAE8FC" stroke="#6C8EBF" stroke-width="2"/>
+  <text x="210" y="309" font-size="18" font-weight="bold" text-anchor="middle" fill="#333333">Order Status</text>
+  <text x="210" y="333" font-size="14" text-anchor="middle" fill="#555555">get_order_status()</text>
+
+  <rect x="390" y="280" width="200" height="70" rx="12" fill="#FFF2CC" stroke="#D6B656" stroke-width="2"/>
+  <text x="490" y="309" font-size="18" font-weight="bold" text-anchor="middle" fill="#333333">Refund</text>
+  <text x="490" y="333" font-size="14" text-anchor="middle" fill="#555555">process_refund()</text>
+
+  <rect x="670" y="280" width="220" height="70" rx="12" fill="#E1D5E7" stroke="#9673A6" stroke-width="2"/>
+  <text x="780" y="309" font-size="18" font-weight="bold" text-anchor="middle" fill="#333333">Account Change</text>
+  <text x="780" y="333" font-size="14" text-anchor="middle" fill="#555555">update_address()</text>
+
+  <rect x="950" y="280" width="200" height="70" rx="12" fill="#E4F1DC" stroke="#82B366" stroke-width="2"/>
+  <text x="1050" y="309" font-size="18" font-weight="bold" text-anchor="middle" fill="#333333">FAQ / RAG</text>
+  <text x="1050" y="333" font-size="14" text-anchor="middle" fill="#555555">knowledge base answer</text>
+
+  <!-- subflows -> confirmation -->
+  <polyline points="210,350 210,515 514,515" fill="none" stroke="#333333" stroke-width="2" marker-end="url(#arr)"/>
+  <polyline points="490,350 490,420 560,420 560,474" fill="none" stroke="#333333" stroke-width="2" marker-end="url(#arr)"/>
+  <polyline points="780,350 780,420 700,420 700,474" fill="none" stroke="#333333" stroke-width="2" marker-end="url(#arr)"/>
+  <polyline points="1050,350 1050,430 766,500" fill="none" stroke="#333333" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="330" y="505" font-size="14" font-style="italic" fill="#777777">action result</text>
+
+  <!-- Confirmation -->
+  <rect x="520" y="480" width="240" height="70" rx="12" fill="#FDEBD3" stroke="#E8A33D" stroke-width="2"/>
+  <text x="640" y="509" font-size="19" font-weight="bold" text-anchor="middle" fill="#333333">Confirmation</text>
+  <text x="640" y="533" font-size="14" text-anchor="middle" fill="#555555">read back + verify outcome</text>
+
+  <!-- loop back to intent -->
+  <polyline points="620,480 620,180 740,180 740,146" fill="none" stroke="#333333" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="632" y="200" font-size="15" font-style="italic" fill="#777777">"anything else?" &#8594; yes</text>
+
+  <!-- wrap-up -->
+  <line x1="760" y1="515" x2="944" y2="515" stroke="#333333" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="852" y="503" font-size="15" font-style="italic" text-anchor="middle" fill="#777777">no further requests</text>
+  <rect x="950" y="480" width="200" height="70" rx="12" fill="#E4F1DC" stroke="#82B366" stroke-width="2"/>
+  <text x="1050" y="509" font-size="19" font-weight="bold" text-anchor="middle" fill="#333333">Wrap-up</text>
+  <text x="1050" y="533" font-size="14" text-anchor="middle" fill="#555555">summary + CSAT prompt</text>
+
+  <!-- end state -->
+  <line x1="1150" y1="515" x2="1208" y2="515" stroke="#333333" stroke-width="2" marker-end="url(#arr)"/>
+  <circle cx="1230" cy="515" r="13" fill="none" stroke="#333333" stroke-width="2"/>
+  <circle cx="1230" cy="515" r="7" fill="#333333"/>
+  <text x="1230" y="552" font-size="14" text-anchor="middle" fill="#777777">end call</text>
+
+  <!-- Escalation -->
+  <rect x="520" y="680" width="240" height="80" rx="12" fill="#F8CECC" stroke="#B85450" stroke-width="2"/>
+  <text x="640" y="712" font-size="19" font-weight="bold" text-anchor="middle" fill="#333333">Escalation</text>
+  <text x="640" y="738" font-size="14" text-anchor="middle" fill="#555555">warm transfer + summary handoff</text>
+
+  <!-- guarded escalation edges (dashed red) -->
+  <polyline points="420,140 420,240 340,240 340,720 514,720" fill="none" stroke="#B85450" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrRed)"/>
+  <text x="352" y="620" font-size="15" font-style="italic" fill="#B85450">auth failed &#215; 3</text>
+
+  <polyline points="450,350 450,640 560,690" fill="none" stroke="#B85450" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrRed)"/>
+  <text x="460" y="620" font-size="15" font-style="italic" fill="#B85450">refund &gt; $500</text>
+
+  <polyline points="860,140 860,180 920,180 920,720 766,720" fill="none" stroke="#B85450" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrRed)"/>
+  <text x="932" y="620" font-size="15" font-style="italic" fill="#B85450">user requests human /</text>
+  <text x="932" y="642" font-size="15" font-style="italic" fill="#B85450">negative sentiment</text>
+
+  <!-- human agent -->
+  <line x1="640" y1="760" x2="640" y2="802" stroke="#B85450" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrRed)"/>
+  <rect x="540" y="806" width="200" height="44" rx="10" fill="#F5F5F5" stroke="#666666" stroke-width="2"/>
+  <text x="640" y="834" font-size="16" font-weight="bold" text-anchor="middle" fill="#333333">Human agent</text>
+
+  <!-- legend -->
+  <rect x="1240" y="660" width="230" height="112" rx="10" fill="#FFFFFF" stroke="#999999" stroke-width="1.5"/>
+  <line x1="1258" y1="692" x2="1308" y2="692" stroke="#333333" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="1318" y="697" font-size="14" fill="#555555">state transition</text>
+  <line x1="1258" y1="732" x2="1308" y2="732" stroke="#B85450" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrRed)"/>
+  <text x="1318" y="737" font-size="14" fill="#555555">guarded escalation</text>
+</svg>

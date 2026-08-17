@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 640" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" markerWidth="10" markerHeight="8" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L9,3 L0,6 z" fill="#333333"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1500" height="640" fill="#ffffff"/>
+
+  <!-- request marker -->
+  <line x1="290" y1="70" x2="290" y2="540" stroke="#999999" stroke-width="2" stroke-dasharray="7 5"/>
+  <text x="290" y="58" font-size="14" font-style="italic" text-anchor="middle" fill="#888888">LLM request sent</text>
+
+  <!-- Row 1: LLM tokens -->
+  <text x="60" y="140" font-size="18" font-weight="bold" fill="#333333">LLM token</text>
+  <text x="60" y="163" font-size="18" font-weight="bold" fill="#333333">stream</text>
+  <rect x="350" y="115" width="800" height="56" rx="8" fill="#FDEBD3" stroke="#E8A33D" stroke-width="2"/>
+  <line x1="610" y1="115" x2="610" y2="171" stroke="#E8A33D" stroke-width="2" stroke-dasharray="5 4"/>
+  <line x1="880" y1="115" x2="880" y2="171" stroke="#E8A33D" stroke-width="2" stroke-dasharray="5 4"/>
+  <text x="480" y="149" font-size="15" text-anchor="middle" fill="#333333">sentence 1</text>
+  <text x="745" y="149" font-size="15" text-anchor="middle" fill="#333333">sentence 2</text>
+  <text x="1015" y="149" font-size="15" text-anchor="middle" fill="#333333">sentence 3</text>
+  <!-- TTFT bracket -->
+  <path d="M290,96 h60" fill="none" stroke="#333333" stroke-width="2"/>
+  <line x1="290" y1="90" x2="290" y2="102" stroke="#333333" stroke-width="2"/>
+  <line x1="350" y1="90" x2="350" y2="102" stroke="#333333" stroke-width="2"/>
+  <text x="366" y="100" font-size="14" font-style="italic" fill="#555555">TTFT ~300ms</text>
+
+  <!-- sentence 1 handoff -->
+  <line x1="610" y1="171" x2="655" y2="253" stroke="#333333" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="530" y="215" font-size="14" font-style="italic" fill="#777777">sentence 1 complete &#8594; sent to TTS</text>
+
+  <!-- Row 2: TTS synthesis -->
+  <text x="60" y="290" font-size="18" font-weight="bold" fill="#333333">TTS synthesis</text>
+  <rect x="640" y="258" width="150" height="56" rx="8" fill="#E4F1DC" stroke="#82B366" stroke-width="2"/>
+  <text x="715" y="292" font-size="15" text-anchor="middle" fill="#333333">S1</text>
+  <rect x="910" y="258" width="150" height="56" rx="8" fill="#E4F1DC" stroke="#82B366" stroke-width="2"/>
+  <text x="985" y="292" font-size="15" text-anchor="middle" fill="#333333">S2</text>
+  <rect x="1180" y="258" width="150" height="56" rx="8" fill="#E4F1DC" stroke="#82B366" stroke-width="2"/>
+  <text x="1255" y="292" font-size="15" text-anchor="middle" fill="#333333">S3</text>
+  <text x="640" y="340" font-size="14" font-style="italic" fill="#555555">TTFB ~80ms after each sentence arrives</text>
+
+  <!-- Row 3: playback -->
+  <text x="60" y="430" font-size="18" font-weight="bold" fill="#333333">Audio playback</text>
+  <text x="60" y="453" font-size="14" fill="#777777">what the caller hears</text>
+  <rect x="700" y="400" width="240" height="56" rx="8" fill="#DAE8FC" stroke="#6C8EBF" stroke-width="2"/>
+  <text x="820" y="434" font-size="15" text-anchor="middle" fill="#333333">S1</text>
+  <rect x="940" y="400" width="240" height="56" rx="8" fill="#DAE8FC" stroke="#6C8EBF" stroke-width="2"/>
+  <text x="1060" y="434" font-size="15" text-anchor="middle" fill="#333333">S2</text>
+  <rect x="1180" y="400" width="240" height="56" rx="8" fill="#DAE8FC" stroke="#6C8EBF" stroke-width="2"/>
+  <text x="1300" y="434" font-size="15" text-anchor="middle" fill="#333333">S3</text>
+  <text x="1060" y="482" font-size="14" font-style="italic" text-anchor="middle" fill="#555555">contiguous &#8212; no audible gaps</text>
+
+  <!-- first audio marker -->
+  <line x1="700" y1="380" x2="700" y2="480" stroke="#B85450" stroke-width="2.5"/>
+  <polyline points="560,530 700,470" fill="none" stroke="#B85450" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="300" y="530" font-size="15" font-weight="bold" fill="#B85450">first audio heard here:</text>
+  <text x="300" y="554" font-size="14" fill="#B85450">TTFT + sentence-1 tokens + TTS TTFB &#8212;</text>
+  <text x="300" y="576" font-size="14" fill="#B85450">well before the LLM finishes the full reply</text>
+
+  <!-- LLM finish marker -->
+  <line x1="1150" y1="100" x2="1150" y2="480" stroke="#999999" stroke-width="2" stroke-dasharray="7 5"/>
+  <text x="1150" y="88" font-size="14" font-style="italic" text-anchor="middle" fill="#888888">LLM finishes</text>
+  <text x="1290" y="510" font-size="14" font-style="italic" text-anchor="middle" fill="#888888">playback continues after</text>
+
+  <!-- time axis -->
+  <line x1="100" y1="600" x2="1420" y2="600" stroke="#333333" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="1436" y="605" font-size="15" fill="#333333">t</text>
+</svg>

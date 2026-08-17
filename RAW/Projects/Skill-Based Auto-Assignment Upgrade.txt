@@ -1,0 +1,26 @@
+Skill-Based Auto-Assignment: Upgrade from manual selection to Mach-AI’s AI Assistant, which automatically matches tasks to interns based on their specific skill tags 1 2.
+Utilization Risk Tracking: Instead of waiting to "see who is committed," use the Utilization Risk Assessment to forecast intern bandwidth and detect low engagement early 3.
+Portfolio Prioritization: Use RICE or WSJF frameworks in Mach-AI to mathematically prove which "sub apps" are actually low-value before assigning them 4.
+Automated Project Planning: Instead of manual phase-by-phase planning, let the AI Assistant generate the entire 6-phase Gantt chart and critical path analysis instantly 2.
+Spreadsheet Conversion: Convert the "live doc" they are editing into a Mach-AI app to gate intern access and protect the underlying business logic 5.
+
+
+get an approximate idea of skills ahead of time too
+
+docs:
+drop down?
+
+
+UI/UX
+
+
+more ai systems better
+
+who has more data experience?
+
+
+hm, lets get a structure in place
+
+and pump data into it
+
+
